@@ -144,7 +144,7 @@ public abstract class ScalarArray1D<S extends Scalar<S>> extends Array1D<S> impl
 	@Override
 	public ScalarArray1D<S> duplicate()
 	{
-	    ScalarArray1D<S> res = ScalarArray1D.wrapScalar1d(this.factory().create(this.size()));
+	    ScalarArray1D<S> res = ScalarArray1D.wrapScalar1d(this.factory().create(this.shape()));
 	    for (int x = 0; x < this.size0; x++)
 	    {
 	        res.setValue(x, this.getValue(x));

@@ -240,9 +240,9 @@ public class VectorArrayRGB8View implements RGB8Array, Array.View<RGB8>
      * @see net.sci.array.Array#size()
      */
     @Override
-    public int[] size()
+    public int[] shape()
     {
-        return this.array.size();
+        return this.array.shape();
     }
 
 

@@ -73,7 +73,7 @@ public abstract class ArrayND<T> implements Array<T>
 	 * @see net.sci.array.Array#getSize()
 	 */
 	@Override
-	public int[] size()
+	public int[] shape()
 	{
 	    // return a defensive copy of the size array
 		int[] res = new int[this.sizes.length];

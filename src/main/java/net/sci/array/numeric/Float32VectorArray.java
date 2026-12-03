@@ -185,7 +185,7 @@ public interface Float32VectorArray extends VectorArray<Float32Vector, Float32>
     public default Float32VectorArray duplicate()
     {
         // create output array
-        Float32VectorArray result = Float32VectorArray.create(this.size(), this.channelCount());
+        Float32VectorArray result = Float32VectorArray.create(this.shape(), this.channelCount());
 
         for (int[] pos : result.positions())
         {
@@ -511,9 +511,9 @@ public interface Float32VectorArray extends VectorArray<Float32Vector, Float32>
         }
 
         @Override
-        public int[] size()
+        public int[] shape()
         {
-            return array.size();
+            return array.shape();
         }
 
         @Override

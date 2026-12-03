@@ -54,7 +54,7 @@ public class LabelImages
      */
     public static final BinaryArray binarize(IntArray<?> labelMap, int label)
     {
-        BinaryArray res = BinaryArray.create(labelMap.size());
+        BinaryArray res = BinaryArray.create(labelMap.shape());
         res.fillBooleans(pos -> labelMap.getInt(pos) == label);
         return res;
     }
@@ -283,7 +283,7 @@ public class LabelImages
     public static final <I extends Int<I>> IntArray<I> keepLabels(IntArray<I> labelMap,
             Collection<Integer> labelsToKeep)
     {
-        IntArray<I> res = labelMap.newInstance(labelMap.size());
+        IntArray<I> res = labelMap.newInstance(labelMap.shape());
         
         for (int[] pos : res.positions())
         {

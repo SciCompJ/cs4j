@@ -77,7 +77,7 @@ public class ConvertToUInt8 extends AlgoStub implements ArrayOperator
      */
     private UInt8Array processArrayOfUInt8(Array<?> array)
     {
-        UInt8Array result = UInt8Array.create(array.size());
+        UInt8Array result = UInt8Array.create(array.shape());
         for (int[] pos : array.positions())
         {
             result.setByte(pos, ((UInt8) array.get(pos)).getByte());
@@ -103,7 +103,7 @@ public class ConvertToUInt8 extends AlgoStub implements ArrayOperator
             case 3 -> processScalar3d(ScalarArray3D.wrapScalar3d(array));
             default -> {
                 // use generic version (without monitoring)
-                UInt8Array result = UInt8Array.create(array.size());
+                UInt8Array result = UInt8Array.create(array.shape());
                 for (int[] pos : array.positions())
                 {
                     result.setInt(pos, UInt8.convert(array.getValue(pos)));
@@ -188,7 +188,7 @@ public class ConvertToUInt8 extends AlgoStub implements ArrayOperator
         
         // use generic version (without monitoring)
         double k = 256.0 / (maxValue - minValue);
-        UInt8Array result = UInt8Array.create(array.size());
+        UInt8Array result = UInt8Array.create(array.shape());
         for (int[] pos : array.positions())
         {
             result.setInt(pos, (int) ((array.getValue(pos) - minValue) * k));
@@ -267,7 +267,7 @@ public class ConvertToUInt8 extends AlgoStub implements ArrayOperator
         }
         
         // use generic processing
-        UInt8Array result = UInt8Array.create(array.size());
+        UInt8Array result = UInt8Array.create(array.shape());
         for (int[] pos : array.positions())
         {
             result.setInt(pos, array.getGrayValue(pos));

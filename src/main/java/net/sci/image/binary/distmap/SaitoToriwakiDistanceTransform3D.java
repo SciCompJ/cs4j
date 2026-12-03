@@ -46,7 +46,7 @@ public class SaitoToriwakiDistanceTransform3D extends AlgoStub implements ArrayO
     public Result computeResult(BinaryArray array)
     {
         BinaryArray3D array3d = BinaryArray3D.wrap(array);
-        ScalarArray3D<?> output = ScalarArray3D.wrapScalar3d(factory.create(array3d.size()));
+        ScalarArray3D<?> output = ScalarArray3D.wrapScalar3d(factory.create(array3d.shape()));
         
         processStep1(array3d, output);
         processStep2(array3d, output);
@@ -62,7 +62,7 @@ public class SaitoToriwakiDistanceTransform3D extends AlgoStub implements ArrayO
     @Override
     public ScalarArray3D<?> process3d(BinaryArray3D array)
     {
-        ScalarArray3D<?> output = ScalarArray3D.wrapScalar3d(factory.create(array.size()));
+        ScalarArray3D<?> output = ScalarArray3D.wrapScalar3d(factory.create(array.shape()));
         
         processStep1(array, output);
         processStep2(array, output);

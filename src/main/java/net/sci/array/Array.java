@@ -145,7 +145,7 @@ public interface Array<T> extends Iterable<T>, Dimensional
      */
     public default Array<T> duplicate()
     {
-        Array<T> dup = newInstance(size());
+        Array<T> dup = newInstance(shape());
         for (int[] pos : positions())
         {
             dup.set(pos, get(pos));
@@ -290,11 +290,15 @@ public interface Array<T> extends Iterable<T>, Dimensional
     public Class<T> elementClass();
     
     /**
-     * Returns the size of this image, as an array of dimensions.
+     * Returns the shape of this array, as an array of integers representing the
+     * size along each dimension.
      * 
      * @return an array of integer sizes
+     * 
+     * @see #size(int)
+     * @see #ndims()
      */
-    public int[] size();
+    public int[] shape();
     
     /**
      * Returns the size of the image along the specified dimension, starting
@@ -303,26 +307,32 @@ public interface Array<T> extends Iterable<T>, Dimensional
      * @param dim
      *            the dimension, between 0 and dimensionality()-1
      * @return the size along the specified dimension.
+     * 
+     * @see #shape()
+     * @see #ndims()
      */
     public int size(int dim);
     
     /**
      * Counts the elements within the array.
      * 
-     * @see #size()
+     * @see #shape()
      * @see net.sci.util.MathUtils#prod(int...)
      * 
      * @return the number of elements within this array.
      */
     public default long elementCount()
     {
-        return MathUtils.prod(size());
+        return MathUtils.prod(shape());
     }
     
     /**
      * Returns the dimensionality of this array, i.e. the number of dimensions.
      * 
      * @return the dimensionality of the array
+     * 
+     * @see #shape()
+     * @see #size(int)
      */
     public int ndims();
     
@@ -492,7 +502,7 @@ public interface Array<T> extends Iterable<T>, Dimensional
          * @see net.sci.array.Array#getSize()
          */
         @Override
-        public int[] size()
+        public int[] shape()
         {
             return newDims;
         }

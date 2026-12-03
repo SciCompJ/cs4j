@@ -142,7 +142,7 @@ public interface UInt8Array extends IntArray<UInt8>
     public static UInt8Array convert(ScalarArray<?> array, double minValue, double maxValue)
     {
         double k = 255 / (maxValue - minValue);
-        UInt8Array result = UInt8Array.create(array.size());
+        UInt8Array result = UInt8Array.create(array.shape());
         for (int[] pos : array.positions())
         {
             result.setValue(pos, (array.getValue(pos) - minValue) * k);
@@ -344,7 +344,7 @@ public interface UInt8Array extends IntArray<UInt8>
     public default UInt8Array duplicate()
     {
         // create output array
-        UInt8Array result = UInt8Array.create(this.size());
+        UInt8Array result = UInt8Array.create(this.shape());
         
         // copy values into output array
         for (int[] pos : positions())
@@ -662,7 +662,7 @@ public interface UInt8Array extends IntArray<UInt8>
 	     * @see net.sci.array.Array#getSize()
 	     */
 	    @Override
-	    public int[] size()
+	    public int[] shape()
 	    {
 	        return newDims;
 	    }

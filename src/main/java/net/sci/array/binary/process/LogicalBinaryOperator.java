@@ -221,7 +221,7 @@ public class LogicalBinaryOperator extends AlgoStub
         }
         else
         {
-            BinaryArray res = array1.newInstance(array1.size());
+            BinaryArray res = array1.newInstance(array1.shape());
             res.fillBooleans(pos -> fun.apply(array1.getBoolean(pos), array2.getBoolean(pos)));
             return res;
         }

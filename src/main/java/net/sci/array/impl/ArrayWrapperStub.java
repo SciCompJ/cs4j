@@ -45,9 +45,9 @@ public abstract class ArrayWrapperStub<T> implements Array.View<T>
     }
 
     @Override
-    public int[] size()
+    public int[] shape()
     {
-        return array.size();
+        return array.shape();
     }
 
     @Override

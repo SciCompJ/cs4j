@@ -75,7 +75,7 @@ public class MathBinaryOperator extends AlgoStub
      */
     public Array<?> process(Array<?> array1, Array<?> array2)
     {
-        return process(array1, array2, array1.newInstance(array1.size()));
+        return process(array1, array2, array1.newInstance(array1.shape()));
     }
     
     /**
@@ -172,7 +172,7 @@ public class MathBinaryOperator extends AlgoStub
     public ScalarArray<?> processScalar(ScalarArray<?> array1, ScalarArray<?> array2)
     {
         checkSameSize(array1, array2);
-        return processScalar(array1, array2, array1.newInstance(array1.size()));
+        return processScalar(array1, array2, array1.newInstance(array1.shape()));
     }
     
     /**

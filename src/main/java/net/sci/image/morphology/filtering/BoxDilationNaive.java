@@ -92,7 +92,7 @@ public final class BoxDilationNaive extends AlgoStub implements ImageArrayOperat
 	{
 		// get array size (for cropping)
 		int nd = source.ndims();
-		int[] sizes = source.size();
+		int[] sizes = source.shape();
 		
 		// get first two radiuses
 		if (this.diameters.length < source.ndims())
@@ -258,7 +258,7 @@ public final class BoxDilationNaive extends AlgoStub implements ImageArrayOperat
     @Override
     public ScalarArray<?> processScalar(ScalarArray<?> array)
     {
-        ScalarArray<?> output = array.newInstance(array.size());
+        ScalarArray<?> output = array.newInstance(array.shape());
         processScalar(array, output);
         return output;
     }

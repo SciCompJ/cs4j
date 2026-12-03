@@ -61,7 +61,7 @@ public class ApplyFunction extends AlgoStub implements ArrayOperator, ScalarArra
     @Override
     public ScalarArray<?> processScalar(ScalarArray<?> array)
     {
-        ScalarArray<?> res = array.newInstance(array.size());
+        ScalarArray<?> res = array.newInstance(array.shape());
         for (int[] pos : res.positions())
         {
             res.setValue(pos, function.apply(array.getValue(pos)));

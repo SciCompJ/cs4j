@@ -147,7 +147,7 @@ public class SubSample extends AlgoStub implements ArrayOperator
     public int[] outputArraySize(Array<?> array)
     {
         // input array dimensions
-        int[] dims = array.size();
+        int[] dims = array.shape();
         int nd = dims.length;
         
         // check dimensionality consistency

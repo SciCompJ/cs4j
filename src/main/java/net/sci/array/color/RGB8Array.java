@@ -62,7 +62,7 @@ public interface RGB8Array extends IntVectorArray<RGB8,UInt8>, ColorArray<RGB8>
     public static Collection<UInt8Array> splitChannels(RGB8Array array)
     {
         // create result arrays
-        int[] dims = array.size();
+        int[] dims = array.shape();
         UInt8Array redChannel = UInt8Array.create(dims);
         UInt8Array greenChannel = UInt8Array.create(dims);
         UInt8Array blueChannel = UInt8Array.create(dims);
@@ -112,7 +112,7 @@ public interface RGB8Array extends IntVectorArray<RGB8,UInt8>, ColorArray<RGB8>
     public static HashMap<String, UInt8Array> mapChannels(RGB8Array array)
     {
         // create result arrays
-        int[] dims = array.size();
+        int[] dims = array.shape();
         UInt8Array redChannel = UInt8Array.create(dims);
         UInt8Array greenChannel = UInt8Array.create(dims);
         UInt8Array blueChannel = UInt8Array.create(dims);
@@ -256,7 +256,7 @@ public interface RGB8Array extends IntVectorArray<RGB8,UInt8>, ColorArray<RGB8>
         final double gOvr = op1 * overlayColor.intGreen();
         final double bOvr = op1 * overlayColor.intBlue();
         
-        RGB8Array res = RGB8Array.create(baseArray.size());
+        RGB8Array res = RGB8Array.create(baseArray.shape());
         for (int[] pos : res.positions())
         {
             int gray = baseArray.getInt(pos);
@@ -360,7 +360,7 @@ public interface RGB8Array extends IntVectorArray<RGB8,UInt8>, ColorArray<RGB8>
         int nColors = colorMap.size();
 
         // allocate result array
-        RGB8Array res = RGB8Array.create(array.size());
+        RGB8Array res = RGB8Array.create(array.shape());
 
         // iterate over elements of result array
         for (int[] pos : res.positions())
@@ -376,7 +376,7 @@ public interface RGB8Array extends IntVectorArray<RGB8,UInt8>, ColorArray<RGB8>
 
     private static RGB8Array convertArrayOfRGB8(Array<?> array)
     {
-        RGB8Array res = RGB8Array.create(array.size());
+        RGB8Array res = RGB8Array.create(array.shape());
         for (int[] pos : res.positions())
         {
             res.set(pos, (RGB8) array.get(pos));
@@ -386,7 +386,7 @@ public interface RGB8Array extends IntVectorArray<RGB8,UInt8>, ColorArray<RGB8>
 
     private static RGB8Array convertUInt8Array(UInt8Array array)
     {
-        RGB8Array res = RGB8Array.create(array.size());
+        RGB8Array res = RGB8Array.create(array.shape());
         for (int[] pos : res.positions())
         {
             int gray = array.getInt(pos);
@@ -397,7 +397,7 @@ public interface RGB8Array extends IntVectorArray<RGB8,UInt8>, ColorArray<RGB8>
     
 	private static RGB8Array convertBinaryArray(BinaryArray array)
 	{
-        RGB8Array res = RGB8Array.create(array.size());
+        RGB8Array res = RGB8Array.create(array.shape());
         res.fill(pos -> array.getBoolean(pos) ? RGB8.WHITE : RGB8.BLACK);
         return res;
     }
@@ -698,7 +698,7 @@ public interface RGB8Array extends IntVectorArray<RGB8,UInt8>, ColorArray<RGB8>
     public default RGB8Array duplicate()
     {
         // create output array
-        RGB8Array result = RGB8Array.create(this.size());
+        RGB8Array result = RGB8Array.create(this.shape());
 
         for (int[] pos : result.positions())
         {
@@ -853,9 +853,9 @@ public interface RGB8Array extends IntVectorArray<RGB8,UInt8>, ColorArray<RGB8>
         }
 
         @Override
-        public int[] size()
+        public int[] shape()
         {
-            return array.size();
+            return array.shape();
         }
 
         @Override

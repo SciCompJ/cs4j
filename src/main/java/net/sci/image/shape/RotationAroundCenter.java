@@ -147,14 +147,14 @@ public class RotationAroundCenter extends AlgoStub implements ImageArrayOperator
         if (array instanceof ScalarArray<?>)
         {
             ScalarArray2D<?> scalar2d = ScalarArray2D.wrap((ScalarArray<?>) array);
-            ScalarArray2D<?> result = ScalarArray2D.wrap(scalar2d.newInstance(scalar2d.size())); 
+            ScalarArray2D<?> result = ScalarArray2D.wrap(scalar2d.newInstance(scalar2d.shape())); 
             processScalar2d(scalar2d, result);
             return result;
         }
         else if (array instanceof VectorArray<?,?>)
         {
             VectorArray2D<?,?> vector2d = VectorArray2D.wrap((VectorArray<?,?>) array);
-            VectorArray2D<?,?> result = VectorArray2D.wrap(vector2d.newInstance(vector2d.size())); 
+            VectorArray2D<?,?> result = VectorArray2D.wrap(vector2d.newInstance(vector2d.shape())); 
             processVector2d(vector2d, result);
             return result;
         }

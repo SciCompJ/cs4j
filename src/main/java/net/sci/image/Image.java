@@ -210,7 +210,7 @@ public class Image
     {
         // get data infos
         int dataND = this.data.ndims();
-        int[] dataSize = this.data.size();
+        int[] dataSize = this.data.shape();
         
         // compute size of image
         int nd = dataND;

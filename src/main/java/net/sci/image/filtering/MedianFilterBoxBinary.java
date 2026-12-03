@@ -244,7 +244,7 @@ public final class MedianFilterBoxBinary extends AlgoStub implements ImageArrayO
     {
     	// get array size (for cropping)
     	int nd = source.ndims();
-    	int[] sizes = source.size();
+    	int[] sizes = source.shape();
     	
     	// check dimensions
     	if (this.diameters.length < source.ndims())
@@ -292,7 +292,7 @@ public final class MedianFilterBoxBinary extends AlgoStub implements ImageArrayO
 
     public BinaryArray processBinary(BinaryArray array)
     {
-        BinaryArray result = array.newInstance(array.size());
+        BinaryArray result = array.newInstance(array.shape());
         processBinary(array, result);
         return result;
     }

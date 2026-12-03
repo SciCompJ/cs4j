@@ -98,7 +98,7 @@ public class PermuteDimensions extends AlgoStub implements ArrayOperator
 
         // compute new size
         int nd = dimOrder.length;
-        int[] dims = array.size();
+        int[] dims = array.shape();
         int[] newDims = new int[nd];
         for (int d = 0; d < nd; d++)
         {

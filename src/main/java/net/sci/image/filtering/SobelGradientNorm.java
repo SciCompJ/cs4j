@@ -219,7 +219,7 @@ public class SobelGradientNorm extends AlgoStub implements ImageArrayOperator
 
     public ScalarArray<?> createEmptyOutputArray(Array<?> array)
     {
-        return Float32Array.create(array.size());
+        return Float32Array.create(array.shape());
     }
 
     public boolean canProcess(Array<?> array)

@@ -104,7 +104,7 @@ public class FiniteDifferences extends AlgoStub implements ArrayOperator
         }
         
         // create the output array
-        ScalarArray<?> target = factory.create(array.size());
+        ScalarArray<?> target = factory.create(array.shape());
         
         // call the processing method        
         processScalar(source, target);

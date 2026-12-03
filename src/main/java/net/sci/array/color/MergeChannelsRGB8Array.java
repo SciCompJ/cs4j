@@ -234,9 +234,9 @@ public class MergeChannelsRGB8Array implements RGB8Array, Array.View<RGB8>
     }
 
     @Override
-    public int[] size()
+    public int[] shape()
     {
-        return redChannel.size();
+        return redChannel.shape();
     }
 
     @Override

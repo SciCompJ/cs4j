@@ -118,14 +118,14 @@ public interface Float32Array extends ScalarArray<Float32>
     
     private static Float32Array convertArrayOfFloat32(Array<?> array)
     {
-        Float32Array result = Float32Array.create(array.size());
+        Float32Array result = Float32Array.create(array.shape());
         result.fillFloats(pos -> ((Float32) array.get(pos)).floatValue());
         return result;
     }
     
     private static Float32Array convertScalarArray(ScalarArray<?> array)
     {
-        Float32Array result = Float32Array.create(array.size());
+        Float32Array result = Float32Array.create(array.shape());
         result.fillValues(pos -> ((Scalar<?>) array.get(pos)).value());
         return result;
     }
@@ -296,7 +296,7 @@ public interface Float32Array extends ScalarArray<Float32>
 	public default Float32Array duplicate()
 	{
 		// create output array
-		Float32Array result = Float32Array.create(this.size());
+		Float32Array result = Float32Array.create(this.shape());
 	    for (int[] pos : positions())
 	    {
 	    	result.setValue(pos, this.getValue(pos));
@@ -613,7 +613,7 @@ public interface Float32Array extends ScalarArray<Float32>
          * @see net.sci.array.Array#getSize()
          */
         @Override
-        public int[] size()
+        public int[] shape()
         {
             return newDims;
         }

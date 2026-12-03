@@ -32,7 +32,7 @@ public class ArrayMath
 	 */
 	public static final ScalarArray<? extends Scalar<?>> add(ScalarArray<? extends Scalar<?>> array, double value)
 	{
-	    return add(array, value, array.newInstance(array.size()));
+	    return add(array, value, array.newInstance(array.shape()));
 	}
 	
     /**
@@ -74,7 +74,7 @@ public class ArrayMath
     public static final ScalarArray<? extends Scalar<?>> subtract(
             ScalarArray<? extends Scalar<?>> array, double value)
     {
-        return subtract(array, value, array.newInstance(array.size()));
+        return subtract(array, value, array.newInstance(array.shape()));
     }
     
 	/**
@@ -115,7 +115,7 @@ public class ArrayMath
 	 */
 	public static final ScalarArray<? extends Scalar<?>> multiply(ScalarArray<? extends Scalar<?>> array, double value)
 	{
-		return multiply(array, value, array.newInstance(array.size()));
+		return multiply(array, value, array.newInstance(array.shape()));
 	}
 	
     /**
@@ -156,7 +156,7 @@ public class ArrayMath
      */
     public static final ScalarArray<? extends Scalar<?>> divide(ScalarArray<? extends Scalar<?>> array, double value)
     {
-        return divide(array, value, array.newInstance(array.size()));
+        return divide(array, value, array.newInstance(array.shape()));
     }
 
     /**
@@ -197,7 +197,7 @@ public class ArrayMath
      */
     public static final ScalarArray<? extends Scalar<?>> min(ScalarArray<? extends Scalar<?>> array, double value)
     {
-        return add(array, value, array.newInstance(array.size()));
+        return add(array, value, array.newInstance(array.shape()));
     }
     
     /**
@@ -236,7 +236,7 @@ public class ArrayMath
      */
     public static final ScalarArray<? extends Scalar<?>> max(ScalarArray<? extends Scalar<?>> array, double value)
     {
-        return max(array, value, array.newInstance(array.size()));
+        return max(array, value, array.newInstance(array.shape()));
     }
     
     /**

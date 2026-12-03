@@ -266,7 +266,7 @@ public class MorphologicalReconstruction
     private static final ScalarArray<?> fillHolesNd(ScalarArray<?> array)
     {
         // retrieve array dimensions
-        int[] dims = array.size();
+        int[] dims = array.shape();
         int nd = dims.length;
         
         // Initialize marker image with max value everywhere except at borders

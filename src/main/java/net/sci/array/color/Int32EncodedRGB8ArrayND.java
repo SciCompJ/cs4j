@@ -50,7 +50,7 @@ public class Int32EncodedRGB8ArrayND extends ArrayND<RGB8> implements RGB8Array
      */
 	public Int32EncodedRGB8ArrayND(Int32Array buffer)
 	{
-		super(buffer.size());
+		super(buffer.shape());
 		this.buffer = buffer;
 	}
 

@@ -65,7 +65,7 @@ public class FloodFillComponentsLabeling1D extends AlgoStub implements Component
 
     public IntArray1D<?> processBinary1d(BinaryArray1D array)
     {
-        IntArray1D<?> labelMap = IntArray1D.wrap(this.factory.create(array.size()));
+        IntArray1D<?> labelMap = IntArray1D.wrap(this.factory.create(array.shape()));
         processBinary1d(array, labelMap);
         return labelMap;
     }
@@ -175,7 +175,7 @@ public class FloodFillComponentsLabeling1D extends AlgoStub implements Component
     @Override
     public IntArray1D<?> createEmptyLabelMap(Array<?> array)
     {
-        return IntArray1D.wrap(this.factory.create(array.size()));
+        return IntArray1D.wrap(this.factory.create(array.shape()));
     }
 
 

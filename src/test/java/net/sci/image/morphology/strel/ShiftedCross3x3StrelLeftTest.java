@@ -20,7 +20,7 @@ import net.sci.image.morphology.Strel;
 public class ShiftedCross3x3StrelLeftTest
 {
     /**
-     * Test method for {@link net.sci.image.morphology.strel.ShiftedCross3x3Strel.Left#size()}.
+     * Test method for {@link net.sci.image.morphology.strel.ShiftedCross3x3Strel.Left#shape()}.
      */
     @Test
     public final void test_size()

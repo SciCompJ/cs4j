@@ -96,7 +96,7 @@ public class FunctionViewUInt8Array implements UInt8Array
     }
 
     @Override
-    public int[] size()
+    public int[] shape()
     {
         return this.dims;
     }

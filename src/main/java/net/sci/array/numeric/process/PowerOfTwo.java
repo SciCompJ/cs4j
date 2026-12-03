@@ -42,7 +42,7 @@ public class PowerOfTwo extends AlgoStub implements ScalarArrayOperator
     @Override
     public ScalarArray<?> processScalar(ScalarArray<?> array)
     {
-        ScalarArray<?> output = array.newInstance(array.size());
+        ScalarArray<?> output = array.newInstance(array.shape());
         processScalar(array, output);
         return output;
     }

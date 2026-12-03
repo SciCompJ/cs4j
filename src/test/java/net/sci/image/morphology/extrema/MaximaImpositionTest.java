@@ -81,7 +81,7 @@ public class MaximaImpositionTest
     public final void test_processScalar2d_ramp_ArrayOfUInt8()
     {
         UInt8Array2D baseArray = TestArrays.create_ramp_7x5_UInt8();
-        int[] dims = baseArray.size();
+        int[] dims = baseArray.shape();
         
         Array2D<UInt8> array = Array2D.create(dims[0], dims[1], UInt8.ZERO);
         array.fill((x,y) -> baseArray.get(x, y));

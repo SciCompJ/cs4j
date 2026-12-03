@@ -282,7 +282,7 @@ public class DownSample extends AlgoStub implements ScalarArrayOperator
     public int[] outputArraySize(Array<?> array)
     {
         // input array dimensions
-        int[] dims = array.size();
+        int[] dims = array.shape();
         int nd = dims.length;
         
         // compute output array dimensions

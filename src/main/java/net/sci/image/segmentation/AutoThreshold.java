@@ -125,6 +125,6 @@ public abstract class AutoThreshold extends AlgoStub implements ImageArrayOperat
 	 */
 	public BinaryArray createEmptyOutputArray(Array<?> inputArray)
 	{
-		return BinaryArray.create(inputArray.size());
+		return BinaryArray.create(inputArray.shape());
 	}
 }

@@ -102,14 +102,14 @@ public final class ImageInverter extends AlgoStub implements ImageArrayOperator,
 	    if (array instanceof ScalarArray)
 	    {
 	        ScalarArray<?> scalar = (ScalarArray<?>) array;
-	        ScalarArray<?> result = scalar.newInstance(array.size());
+	        ScalarArray<?> result = scalar.newInstance(array.shape());
 	        processScalar(scalar, result);
 	        return result;
 	    }
 	    else if (array instanceof RGB8Array)
 	    {
 	        RGB8Array rgb8 = (RGB8Array) array;
-	        RGB8Array result = rgb8.newInstance(array.size());
+	        RGB8Array result = rgb8.newInstance(array.shape());
 	        processRGB8(rgb8, result);
 	        return result;
 	    }

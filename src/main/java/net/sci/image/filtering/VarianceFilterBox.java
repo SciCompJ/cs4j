@@ -82,7 +82,7 @@ public final class VarianceFilterBox extends AlgoStub implements ImageArrayOpera
 	{
 		// get array size (for cropping)
 		int nd = source.ndims();
-		int[] sizes = source.size();
+		int[] sizes = source.shape();
 		
 		// get first two radiuses
 		if (this.diameters.length < source.ndims())
@@ -288,7 +288,7 @@ public final class VarianceFilterBox extends AlgoStub implements ImageArrayOpera
     @Override
     public ScalarArray<?> processScalar(ScalarArray<?> array)
     {
-        ScalarArray<?> result = array.newInstance(array.size());
+        ScalarArray<?> result = array.newInstance(array.shape());
         processScalar(array, result);
         return result;
     }

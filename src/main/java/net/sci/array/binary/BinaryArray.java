@@ -410,7 +410,7 @@ public interface BinaryArray extends IntArray<Binary>
      */
     public default BinaryArray complement()
     {
-        BinaryArray result = BinaryArray.create(this.size());
+        BinaryArray result = BinaryArray.create(this.shape());
         for (int[] pos : positions())
         {
             result.setBoolean(pos, !getBoolean(pos));
@@ -536,7 +536,7 @@ public interface BinaryArray extends IntArray<Binary>
     public default BinaryArray duplicate()
     {
         // create output array
-        BinaryArray result = BinaryArray.create(this.size());
+        BinaryArray result = BinaryArray.create(this.shape());
         
         // copy values into output array
         for (int[] pos : positions())
@@ -1075,7 +1075,7 @@ public interface BinaryArray extends IntArray<Binary>
          * @see net.sci.array.Array#getSize()
          */
         @Override
-        public int[] size()
+        public int[] shape()
         {
             return newDims;
         }

@@ -157,7 +157,7 @@ public class BinaryMask extends AlgoStub
     private <T> Array<T> processNd(Array<T> array, BinaryArray mask)
     {
         // allocate result array
-        Array<T> res = array.newInstance(array.size());
+        Array<T> res = array.newInstance(array.shape());
         
         // iterate over positions
         for (int[] pos : res.positions())

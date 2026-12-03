@@ -183,7 +183,7 @@ public class ValueThreshold extends AlgoStub implements ImageArrayOperator, Scal
     @Override
     public BinaryArray processScalar(ScalarArray<?> array)
     {
-        BinaryArray result = BinaryArray.create(array.size());
+        BinaryArray result = BinaryArray.create(array.shape());
         processScalar(array, result);
         return result;
     }

@@ -67,10 +67,10 @@ public class Convolution1D extends AlgoStub implements ImageArrayOperator, Scala
         {
             factory = array.factory();
         }
-        ScalarArray<?> res = factory.create(array.size());
+        ScalarArray<?> res = factory.create(array.shape());
         
         
-        int[] dims = array.size();
+        int[] dims = array.shape();
         dims[axis] = 1;
         
         int size = array.size(axis);

@@ -220,9 +220,9 @@ import net.sci.array.numeric.impl.ScalarArrayUInt8View;
       * @see net.sci.array.Array#size()
       */
      @Override
-     public int[] size()
+     public int[] shape()
      {
-         return this.array1.size();
+         return this.array1.shape();
      }
 
      /* (non-Javadoc)

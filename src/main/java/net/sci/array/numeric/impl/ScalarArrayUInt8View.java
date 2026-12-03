@@ -116,9 +116,9 @@ public class ScalarArrayUInt8View implements UInt8Array, Array.View<UInt8>
      * @see net.sci.array.Array#size()
      */
     @Override
-    public int[] size()
+    public int[] shape()
     {
-        return array.size();
+        return array.shape();
     }
 
     /* (non-Javadoc)

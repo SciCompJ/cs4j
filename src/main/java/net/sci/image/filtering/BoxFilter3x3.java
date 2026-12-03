@@ -78,14 +78,14 @@ public final class BoxFilter3x3 extends AlgoStub implements ImageArrayOperator, 
 	
 	public Array<?> createEmptyOutputArray(Array<?> array)
 	{
-		int[] dims = array.size();
+		int[] dims = array.shape();
 		return Float32Array.create(dims);
 	}
 
     @Override
     public ScalarArray<?> processScalar(ScalarArray<?> array)
     {
-        ScalarArray<?> output = array.newInstance(array.size());
+        ScalarArray<?> output = array.newInstance(array.shape());
         processScalar(array, output);
         return output;
     }

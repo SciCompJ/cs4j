@@ -140,7 +140,7 @@ public abstract class IntArray1D<I extends Int<I>> extends ScalarArray1D<I> impl
     @Override
     public IntArray1D<I> duplicate()
     {
-        IntArray1D<I> res = IntArray1D.wrap(this.factory().create(this.size()));
+        IntArray1D<I> res = IntArray1D.wrap(this.factory().create(this.shape()));
         for (int x = 0; x < this.size0; x++)
         {
             res.setInt(x, this.getInt(x));

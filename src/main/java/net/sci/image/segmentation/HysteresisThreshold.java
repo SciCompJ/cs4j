@@ -60,11 +60,11 @@ public class HysteresisThreshold extends AlgoStub implements ImageArrayOperator,
     public BinaryArray processScalar(ScalarArray<?> array)
     {
         // Compute segmentation based on upper threshold value
-        BinaryArray upperSeg = BinaryArray.create(array.size());
+        BinaryArray upperSeg = BinaryArray.create(array.shape());
         upperSeg.fillBooleans(pos -> array.getValue(pos) >= upperValue);
         
         // Compute segmentation based on lower threshold value
-        BinaryArray lowerSeg = BinaryArray.create(array.size());
+        BinaryArray lowerSeg = BinaryArray.create(array.shape());
         lowerSeg.fillBooleans(pos -> array.getValue(pos) >= lowerValue);
 
         return BinaryArray.wrap(MorphologicalReconstruction.reconstructByDilation(upperSeg, lowerSeg));

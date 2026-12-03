@@ -31,7 +31,7 @@ public class ArrayUtils
     public static final <S, T> Array<? extends T> convert(Array<S> array, Function<S,T> fun)
     {
         T sample = fun.apply(array.sampleElement());
-        Array<T> res = Array.create(array.size(), sample);
+        Array<T> res = Array.create(array.shape(), sample);
         res.fill((Function<int[], T>) (pos -> fun.apply(array.get(pos))));
         return res;
     }
@@ -48,7 +48,7 @@ public class ArrayUtils
      *            the second array to check
      * @return true if both arrays have same size
      * 
-     * @see Array#size()
+     * @see Array#shape()
      * @see Array#size(int)
      */
     public static final boolean isSameSize(Array<?> array1, Array<?> array2)

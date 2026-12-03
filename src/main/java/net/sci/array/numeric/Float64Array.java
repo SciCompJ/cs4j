@@ -118,7 +118,7 @@ public interface Float64Array extends ScalarArray<Float64>
     
     private static Float64Array convertArrayOfFloat64(Array<?> array)
     {
-        Float64Array result = Float64Array.create(array.size());
+        Float64Array result = Float64Array.create(array.shape());
         for (int[] pos : array.positions())
         {
             result.setValue(pos, ((Float64) array.get(pos)).value());
@@ -128,7 +128,7 @@ public interface Float64Array extends ScalarArray<Float64>
     
     private static Float64Array convertScalarArray(ScalarArray<?> array)
     {
-        Float64Array result = Float64Array.create(array.size());
+        Float64Array result = Float64Array.create(array.shape());
         for (int[] pos : array.positions())
         {
             result.setValue(pos, array.getValue(pos));
@@ -244,7 +244,7 @@ public interface Float64Array extends ScalarArray<Float64>
 	public default Float64Array duplicate()
 	{
 		// create output array
-		Float64Array result = Float64Array.create(this.size());
+		Float64Array result = Float64Array.create(this.shape());
 	    for (int[] pos : positions())
 	    {
 	    	result.setValue(pos, this.getValue(pos));
@@ -494,7 +494,7 @@ public interface Float64Array extends ScalarArray<Float64>
          * @see net.sci.array.Array#getSize()
          */
         @Override
-        public int[] size()
+        public int[] shape()
         {
             return newDims;
         }

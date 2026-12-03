@@ -309,7 +309,7 @@ public abstract class IntArray2D<I extends Int<I>> extends ScalarArray2D<I> impl
         @Override
         public IntArray2D<I> duplicate()
         {
-            IntArray2D<I> res = IntArray2D.wrap(array.factory().create(this.size()));
+            IntArray2D<I> res = IntArray2D.wrap(array.factory().create(this.shape()));
             for (int y = 0; y < this.size1; y++)
             {
                 for (int x = 0; x < this.size0; x++)

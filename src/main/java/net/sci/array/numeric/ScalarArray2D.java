@@ -185,7 +185,7 @@ public abstract class ScalarArray2D<S extends Scalar<S>> extends Array2D<S> impl
     @Override
     public ScalarArray2D<S> duplicate()
     {
-        ScalarArray2D<S> res = ScalarArray2D.wrapScalar2d(this.factory().create(this.size()));
+        ScalarArray2D<S> res = ScalarArray2D.wrapScalar2d(this.factory().create(this.shape()));
         for (int y = 0; y < this.size1; y++)
         {
             for (int x = 0; x < this.size0; x++)

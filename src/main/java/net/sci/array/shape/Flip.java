@@ -46,7 +46,7 @@ public class Flip extends AlgoStub implements ArrayOperator
     @Override
     public <T> Array<T> process(Array<T> array)
     {
-        Array<T> output = array.newInstance(array.size());
+        Array<T> output = array.newInstance(array.shape());
         process(array, output);
         return output;
     }
@@ -187,7 +187,7 @@ public class Flip extends AlgoStub implements ArrayOperator
      */
     public <T> Array<T> createView(Array<T> array)
     {
-        int[] dims = array.size();
+        int[] dims = array.shape();
         Function<int[], int[]> mapping = (int[] pos) -> {
             int[] pos2 = new int[pos.length];
             System.arraycopy(pos, 0, pos2, 0, pos.length);

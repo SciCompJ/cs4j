@@ -34,7 +34,7 @@ public class SubSampleTest
         
         assertTrue(res instanceof UInt8Array);
         assertEquals(2, res.ndims());
-        int[] dims = res.size();
+        int[] dims = res.shape();
         assertEquals(5, dims[0]);
         assertEquals(5, dims[1]);
     }
@@ -52,7 +52,7 @@ public class SubSampleTest
         
         assertTrue(res instanceof UInt16Array);
         assertEquals(3, res.ndims());
-        int[] dims = res.size();
+        int[] dims = res.shape();
         assertEquals(5, dims[0]);
         assertEquals(4, dims[1]);
         assertEquals(3, dims[2]);
@@ -71,7 +71,7 @@ public class SubSampleTest
         
         assertTrue(res instanceof UInt8Array);
         assertEquals(2, res.ndims());
-        int[] dims = res.size();
+        int[] dims = res.shape();
         assertEquals(5, dims[0]);
         assertEquals(5, dims[1]);
     }
@@ -89,7 +89,7 @@ public class SubSampleTest
         
         assertTrue(res instanceof UInt16Array);
         assertEquals(3, res.ndims());
-        int[] dims = res.size();
+        int[] dims = res.shape();
         assertEquals(5, dims[0]);
         assertEquals(4, dims[1]);
         assertEquals(3, dims[2]);

@@ -123,7 +123,7 @@ public class MinimalIncrement extends AlgoStub implements ScalarArrayOperator
      */
     public IntArray<?> processInt(IntArray<?> array)
     {
-        IntArray<?> res = array.newInstance(array.size());
+        IntArray<?> res = array.newInstance(array.shape());
         for (int[] pos : array.positions())
         {
             res.setInt(pos, array.getInt(pos) + 1);
@@ -142,7 +142,7 @@ public class MinimalIncrement extends AlgoStub implements ScalarArrayOperator
      */
     public Float32Array processFloat32(Float32Array array)
     {
-        Float32Array res = array.newInstance(array.size());
+        Float32Array res = array.newInstance(array.shape());
         for (int[] pos : array.positions())
         {
             res.setFloat(pos, Math.nextUp(array.getFloat(pos)));
@@ -161,7 +161,7 @@ public class MinimalIncrement extends AlgoStub implements ScalarArrayOperator
      */
     public Float64Array processFloat64(Float64Array array)
     {
-        Float64Array res = array.newInstance(array.size());
+        Float64Array res = array.newInstance(array.shape());
         for (int[] pos : array.positions())
         {
             res.setValue(pos, Math.nextUp(array.getValue(pos)));

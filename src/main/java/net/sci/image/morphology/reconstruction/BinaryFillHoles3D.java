@@ -59,7 +59,7 @@ public class BinaryFillHoles3D extends AlgoStub implements ArrayOperator
         mask2 = mask2.complement();
         
         this.fireStatusChanged(this, "create marker");
-        RunLengthBinaryArray3D marker= createMarkerImage(mask.size());
+        RunLengthBinaryArray3D marker= createMarkerImage(mask.shape());
         
         this.fireStatusChanged(this, "reconstruct background");
         BinaryArray3D res = new RunLengthBinaryReconstruction3D(conn).processBinary3d(marker, mask2);

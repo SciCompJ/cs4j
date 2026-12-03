@@ -94,7 +94,7 @@ public final class MinMaxFilterBoxNaive extends AlgoStub implements ImageArrayOp
 	{
 		// get array size (for cropping)
 		int nd = source.ndims();
-		int[] sizes = source.size();
+		int[] sizes = source.shape();
 		
 		// get the sign for min/max computations
 		int sign = this.type == Type.MAX ? +1 : -1;
@@ -272,7 +272,7 @@ public final class MinMaxFilterBoxNaive extends AlgoStub implements ImageArrayOp
     @Override
     public ScalarArray<?> processScalar(ScalarArray<?> array)
     {
-        ScalarArray<?> result = array.newInstance(array.size());
+        ScalarArray<?> result = array.newInstance(array.shape());
         processScalar(array, result);
         return result;
     }

@@ -17,7 +17,7 @@ public class FunctionViewUInt8ArrayTest
 {
 
     /**
-     * Test method for {@link net.sci.array.numeric.impl.FunctionViewUInt8Array#size()}.
+     * Test method for {@link net.sci.array.numeric.impl.FunctionViewUInt8Array#shape()}.
      */
     @Test
     public final void testSize()

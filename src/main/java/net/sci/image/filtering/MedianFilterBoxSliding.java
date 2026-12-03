@@ -245,7 +245,7 @@ public class MedianFilterBoxSliding extends AlgoStub implements ScalarArrayOpera
     @Override
     public ScalarArray<?> processScalar(ScalarArray<?> array)
     {
-        ScalarArray<?> result = array.newInstance(array.size());
+        ScalarArray<?> result = array.newInstance(array.shape());
         processScalar(array, result);
         return result;
     }

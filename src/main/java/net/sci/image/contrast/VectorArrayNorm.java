@@ -39,7 +39,7 @@ public class VectorArrayNorm extends AlgoStub implements ImageArrayOperator
         }
         
         // apply processing on a newly created result array
-        ScalarArray<?> result = Float32Array.create(array.size());
+        ScalarArray<?> result = Float32Array.create(array.shape());
         processVector((VectorArray) array, result);
 
         // create result image and update default display
@@ -145,7 +145,7 @@ public class VectorArrayNorm extends AlgoStub implements ImageArrayOperator
             throw new IllegalArgumentException("Requires 2D ort 3D Vector array");
         }
 
-        ScalarArray<?> norm = Float32Array.create(array.size());
+        ScalarArray<?> norm = Float32Array.create(array.shape());
         processVector((VectorArray<?, ?>) array, norm);
         return norm;
     }

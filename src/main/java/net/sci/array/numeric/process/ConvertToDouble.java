@@ -33,7 +33,7 @@ public class ConvertToDouble extends AlgoStub implements ArrayOperator
 	    {
 	        throw new RuntimeException("Requires a scalar array");
 	    }
-        Float32Array result = Float32Array.create(array.size());
+        Float32Array result = Float32Array.create(array.shape());
         
         for(int[] pos : result.positions())
         {

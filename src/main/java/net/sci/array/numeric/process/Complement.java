@@ -79,7 +79,7 @@ public class Complement extends AlgoStub implements ArrayOperator
             throw new RuntimeException("Complement value must be an instance of scalar");
         }
         
-        ScalarArray<?> res = array.newInstance(array.size());
+        ScalarArray<?> res = array.newInstance(array.shape());
         for (int[] pos : res.positions())
         {
             res.setValue(pos, complementValue - array.getValue(pos));
@@ -107,7 +107,7 @@ public class Complement extends AlgoStub implements ArrayOperator
             throw new RuntimeException("Requires a numeric array with class compatible to inner complement value: " + complement.getClass().getName());
         }
         
-        NumericArray<N> res = array.newInstance(array.size());
+        NumericArray<N> res = array.newInstance(array.shape());
         for (int[] pos : res.positions())
         {
             res.set(pos, ((N) complement).minus(array.get(pos)));

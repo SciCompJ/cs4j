@@ -73,14 +73,14 @@ public class Dilation extends MorphologicalFilter
      */
     public <C extends Comparable<C>> Array<C> processComparable(Array<C> array)
     {
-        int[] dims = array.size();
+        int[] dims = array.shape();
         int nd = array.ndims();
         if (strel.dimensionality() != nd)
         {
             throw new IllegalArgumentException("Requires an array with same dimensionality as structuring element (" + strel.dimensionality() + ")");
         }
         
-        Array<C> res = array.newInstance(array.size());
+        Array<C> res = array.newInstance(array.shape());
         
         int[] pos2 = new int[nd];
         for (int[] pos : res.positions())

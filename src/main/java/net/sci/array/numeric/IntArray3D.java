@@ -481,7 +481,7 @@ public abstract class IntArray3D<I extends Int<I>> extends ScalarArray3D<I> impl
             @Override
             public IntArray2D<I> duplicate()
             {
-                int[] dims = size();
+                int[] dims = shape();
                 IntArray2D<I> res = IntArray2D.wrap(array.newInstance(dims));
                 for (int[] pos : res.positions())
                 {

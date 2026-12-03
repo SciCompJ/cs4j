@@ -181,8 +181,8 @@ public class MaximaImposition extends AlgoStub
     
     private static final ScalarArray<?>[] initializeMarkerAndMask_int(IntArray<?> array, BinaryArray maxima)
     {
-        IntArray<?> marker = array.newInstance(array.size());
-        IntArray<?> mask = array.newInstance(array.size());
+        IntArray<?> marker = array.newInstance(array.shape());
+        IntArray<?> mask = array.newInstance(array.shape());
         
         for (int[] pos : array.positions())
         {
@@ -203,8 +203,8 @@ public class MaximaImposition extends AlgoStub
 
     private static final ScalarArray<?>[] initializeMarkerAndMask_float32(Float32Array array, BinaryArray maxima)
     {
-        Float32Array marker = Float32Array.create(array.size());
-        Float32Array mask = Float32Array.create(array.size());
+        Float32Array marker = Float32Array.create(array.shape());
+        Float32Array mask = Float32Array.create(array.shape());
         
         for (int[] pos : array.positions())
         {
@@ -225,8 +225,8 @@ public class MaximaImposition extends AlgoStub
     
     private static final ScalarArray<?>[] initializeMarkerAndMask_float64(Float64Array array, BinaryArray maxima)
     {
-        Float64Array marker = Float64Array.create(array.size());
-        Float64Array mask = Float64Array.create(array.size());
+        Float64Array marker = Float64Array.create(array.shape());
+        Float64Array mask = Float64Array.create(array.shape());
 
         for (int[] pos : array.positions())
         {

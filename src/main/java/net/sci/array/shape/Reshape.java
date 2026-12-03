@@ -33,7 +33,7 @@ public class Reshape extends AlgoStub implements ArrayOperator
     
     public <T> Array<T> view(Array<T> array)
     {
-        long[] cumDims = MathUtils.cumProdLong(array.size());
+        long[] cumDims = MathUtils.cumProdLong(array.shape());
         long[] targetCumDims = MathUtils.cumProdLong(newDims);
         
         return array.reshapeView(newDims, pos -> 

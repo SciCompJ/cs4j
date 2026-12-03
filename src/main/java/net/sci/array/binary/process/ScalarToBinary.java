@@ -223,7 +223,7 @@ public class ScalarToBinary extends AlgoStub implements ScalarArrayOperator
     
     private BinaryArray processScalarNd(ScalarArray<?> array)
     {
-        BinaryArray res = factory.create(array.size());
+        BinaryArray res = factory.create(array.shape());
         res.fillBooleans(pos -> fun.apply(array.getValue(pos)));
         return res;
     }

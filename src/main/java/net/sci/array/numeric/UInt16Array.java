@@ -117,7 +117,7 @@ public interface UInt16Array extends IntArray<UInt16>
     
     private static UInt16Array convertArrayOfUInt16(Array<?> array)
     {
-        UInt16Array result = UInt16Array.create(array.size());
+        UInt16Array result = UInt16Array.create(array.shape());
         for (int[] pos : array.positions())
         {
             result.setShort(pos, ((UInt16) array.get(pos)).getShort());
@@ -127,7 +127,7 @@ public interface UInt16Array extends IntArray<UInt16>
     
     private static UInt16Array convertScalarArray(ScalarArray<?> array)
     {
-        UInt16Array result = UInt16Array.create(array.size());
+        UInt16Array result = UInt16Array.create(array.shape());
         for (int[] pos : array.positions())
         {
             result.setValue(pos, array.getValue(pos));
@@ -332,7 +332,7 @@ public interface UInt16Array extends IntArray<UInt16>
 	public default UInt16Array duplicate()
 	{
 		// create output array
-		UInt16Array result = UInt16Array.create(this.size());
+		UInt16Array result = UInt16Array.create(this.shape());
 		
 	    for (int[] pos : positions())
 	    {
@@ -647,7 +647,7 @@ public interface UInt16Array extends IntArray<UInt16>
          * @see net.sci.array.Array#getSize()
          */
         @Override
-        public int[] size()
+        public int[] shape()
         {
             return newDims;
         }

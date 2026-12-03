@@ -100,7 +100,7 @@ public class LinearInterpolatedArray3D implements ScalarFunction3D
         
         // check if point is located within interpolation area
         // (smaller than image size)
-        int[] dims = this.array.size();
+        int[] dims = this.array.shape();
         if (i < 0 || i >= (dims[0] - 1)) return this.padValue;
         if (j < 0 || j >= (dims[1] - 1)) return this.padValue;
         if (k < 0 || k >= (dims[2] - 1)) return this.padValue;

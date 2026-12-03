@@ -51,7 +51,7 @@ public class DynamicAdjustment extends AlgoStub implements ImageArrayOperator
         
         double delta = range[1] - range[0];
         
-        UInt8Array result = UInt8Array.create(array.size());
+        UInt8Array result = UInt8Array.create(array.shape());
         
         result.fillInts(pos -> (int) (255 * (array.getValue(pos) - range[0]) / delta));
         

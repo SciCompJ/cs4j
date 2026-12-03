@@ -93,7 +93,7 @@ public final class BoxFilter extends AlgoStub implements ImageArrayOperator, Vec
     {
         // get array size (for cropping)
         int nd = source.ndims();
-        int[] sizes = source.size();
+        int[] sizes = source.shape();
         
         // ensure box filter size is large enough 
         checkBoxDimensionality(nd);
@@ -535,7 +535,7 @@ public final class BoxFilter extends AlgoStub implements ImageArrayOperator, Vec
     public <N extends Numeric<N>> Array<N> processNumeric(Array<N> array)
     {
         // create the output array
-        Array<N> output = array.newInstance(array.size());
+        Array<N> output = array.newInstance(array.shape());
 
         // call the processing method
         processNumericNd(array, output);
@@ -555,7 +555,7 @@ public final class BoxFilter extends AlgoStub implements ImageArrayOperator, Vec
     {
         // get array size (for cropping)
         int nd = source.ndims();
-        int[] sizes = source.size();
+        int[] sizes = source.shape();
         
         // ensure box filter size is large enough 
         checkBoxDimensionality(nd);
@@ -603,7 +603,7 @@ public final class BoxFilter extends AlgoStub implements ImageArrayOperator, Vec
         }
 
         // create the output array
-        ScalarArray<?> output = factory.create(array.size());
+        ScalarArray<?> output = factory.create(array.shape());
         
         // call the processing method
         processScalar(array, output);

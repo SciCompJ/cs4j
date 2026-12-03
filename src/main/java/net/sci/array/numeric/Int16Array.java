@@ -118,7 +118,7 @@ public interface Int16Array extends IntArray<Int16>
     
     private static Int16Array convertArrayOfInt16(Array<?> array)
     {
-        Int16Array result = Int16Array.create(array.size());
+        Int16Array result = Int16Array.create(array.shape());
         for (int[] pos : array.positions())
         {
             result.setShort(pos, ((Int16) array.get(pos)).getShort());
@@ -128,7 +128,7 @@ public interface Int16Array extends IntArray<Int16>
     
     private static Int16Array convertScalarArray(ScalarArray<?> array)
     {
-        Int16Array result = Int16Array.create(array.size());
+        Int16Array result = Int16Array.create(array.shape());
         for (int[] pos : array.positions())
         {
             result.setValue(pos, array.getValue(pos));
@@ -312,7 +312,7 @@ public interface Int16Array extends IntArray<Int16>
 	public default Int16Array duplicate()
 	{
 		// create output array
-		Int16Array result = Int16Array.create(this.size());
+		Int16Array result = Int16Array.create(this.shape());
 	    for (int[] pos : positions())
 	    {
 	    	result.setShort(pos, getShort(pos));
@@ -625,7 +625,7 @@ public interface Int16Array extends IntArray<Int16>
          * @see net.sci.array.Array#getSize()
          */
         @Override
-        public int[] size()
+        public int[] shape()
         {
             return newDims;
         }

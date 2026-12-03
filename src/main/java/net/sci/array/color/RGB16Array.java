@@ -60,7 +60,7 @@ public interface RGB16Array extends IntVectorArray<RGB16,UInt16>, ColorArray<RGB
     public static Collection<UInt16Array> splitChannels(RGB16Array array)
     {
         // create result arrays
-        int[] dims = array.size();
+        int[] dims = array.shape();
         UInt16Array redChannel = UInt16Array.create(dims);
         UInt16Array greenChannel = UInt16Array.create(dims);
         UInt16Array blueChannel = UInt16Array.create(dims);
@@ -110,7 +110,7 @@ public interface RGB16Array extends IntVectorArray<RGB16,UInt16>, ColorArray<RGB
     public static HashMap<String, UInt16Array> mapChannels(RGB16Array array)
     {
         // create result arrays
-        int[] dims = array.size();
+        int[] dims = array.shape();
         UInt16Array redChannel = UInt16Array.create(dims);
         UInt16Array greenChannel = UInt16Array.create(dims);
         UInt16Array blueChannel = UInt16Array.create(dims);
@@ -153,7 +153,7 @@ public interface RGB16Array extends IntVectorArray<RGB16,UInt16>, ColorArray<RGB
     public static RGB16Array mergeChannels(UInt16Array redChannel, UInt16Array greenChannel, UInt16Array blueChannel)
     {
         // create result array
-        int[] dims = redChannel.size();
+        int[] dims = redChannel.shape();
         RGB16Array result = create(dims);
         
         // get iterators
@@ -215,7 +215,7 @@ public interface RGB16Array extends IntVectorArray<RGB16,UInt16>, ColorArray<RGB
     
     private static RGB16Array convertArrayOfRGB16(Array<?> array)
     {
-        RGB16Array res = RGB16Array.create(array.size());
+        RGB16Array res = RGB16Array.create(array.shape());
         for (int[] pos : res.positions())
         {
             res.set(pos, (RGB16) array.get(pos));
@@ -225,7 +225,7 @@ public interface RGB16Array extends IntVectorArray<RGB16,UInt16>, ColorArray<RGB
 
     private static RGB16Array convertUInt16Array(UInt16Array array)
     {
-        RGB16Array res = RGB16Array.create(array.size());
+        RGB16Array res = RGB16Array.create(array.shape());
         for (int[] pos : res.positions())
         {
             int gray = array.getInt(pos);
@@ -238,7 +238,7 @@ public interface RGB16Array extends IntVectorArray<RGB16,UInt16>, ColorArray<RGB
     {
         RGB16 white = new RGB16(0x0FFFF, 0x0FFFF, 0x0FFFF);
         RGB16 black = new RGB16(0, 0, 0);
-        RGB16Array res = RGB16Array.create(array.size());
+        RGB16Array res = RGB16Array.create(array.shape());
         for (int[] pos : res.positions())
         {
             res.set(pos, array.getBoolean(pos) ? white : black);
@@ -283,7 +283,7 @@ public interface RGB16Array extends IntVectorArray<RGB16,UInt16>, ColorArray<RGB
      */
     public default UInt16Array convertToUInt16()
     {
-        int[] sizes = this.size();
+        int[] sizes = this.shape();
         UInt16Array result = UInt16Array.create(sizes);
         
         for (int[] pos : result.positions())
@@ -312,7 +312,7 @@ public interface RGB16Array extends IntVectorArray<RGB16,UInt16>, ColorArray<RGB
      */
     public default RGB8Array convertToRGB8()
     {
-        RGB8Array res = RGB8Array.create(this.size());
+        RGB8Array res = RGB8Array.create(this.shape());
         int[] rgb16 = new int[3];
         int[] rgb8 = new int[3];
         for (int[] pos : res.positions())
@@ -515,7 +515,7 @@ public interface RGB16Array extends IntVectorArray<RGB16,UInt16>, ColorArray<RGB
     public default RGB16Array duplicate()
     {
         // create output array
-        RGB16Array result = RGB16Array.create(this.size());
+        RGB16Array result = RGB16Array.create(this.shape());
 
         // initialize iterators
         RGB16Array.Iterator iter1 = this.iterator();
@@ -645,9 +645,9 @@ public interface RGB16Array extends IntVectorArray<RGB16,UInt16>, ColorArray<RGB
         }
 
         @Override
-        public int[] size()
+        public int[] shape()
         {
-            return array.size();
+            return array.shape();
         }
 
         @Override

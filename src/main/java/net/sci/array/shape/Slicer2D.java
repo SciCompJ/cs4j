@@ -115,7 +115,7 @@ public class Slicer2D extends AlgoStub implements ArrayOperator
                     "Slicer can not process array of size %d", nd));
 		}
 		
-		int[] dims = inputArray.size();
+		int[] dims = inputArray.shape();
         return new int[] { dims[this.dim0], dims[this.dim1] };
 	}
 	

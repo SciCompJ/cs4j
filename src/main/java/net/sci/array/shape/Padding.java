@@ -358,7 +358,7 @@ public class Padding extends AlgoStub implements ArrayOperator
         }
 
         @Override
-        public int[] size()
+        public int[] shape()
         {
             return dims;
         }
@@ -435,7 +435,7 @@ public class Padding extends AlgoStub implements ArrayOperator
         public T get(int[] pos)
         {
             int[] pos2 = shiftPos(pos, padBefore);
-            return containsPos(pos2, array.size()) ? array.get(pos2) : padObj;
+            return containsPos(pos2, array.shape()) ? array.get(pos2) : padObj;
         }
 
         @Override
@@ -451,7 +451,7 @@ public class Padding extends AlgoStub implements ArrayOperator
         }
 
         @Override
-        public int[] size()
+        public int[] shape()
         {
            return this.paddedSize;
         }
@@ -505,7 +505,7 @@ public class Padding extends AlgoStub implements ArrayOperator
         public double getValue(int[] pos)
         {
             int[] pos2 = shiftPos(pos, padBefore);
-            return containsPos(pos2, array.size()) ? ((ScalarArray<S>) array).getValue(pos2) : padValue;
+            return containsPos(pos2, array.shape()) ? ((ScalarArray<S>) array).getValue(pos2) : padValue;
         }
 
         @Override
@@ -573,7 +573,7 @@ public class Padding extends AlgoStub implements ArrayOperator
         public boolean getBoolean(int[] pos)
         {
             int[] pos2 = shiftPos(pos, padBefore);
-            return containsPos(pos2, array.size()) ? array.getBoolean(pos2) : padValue;
+            return containsPos(pos2, array.shape()) ? array.getBoolean(pos2) : padValue;
         }
 
         @Override
@@ -595,7 +595,7 @@ public class Padding extends AlgoStub implements ArrayOperator
         }
 
         @Override
-        public int[] size()
+        public int[] shape()
         {
            return this.paddedSize;
         }

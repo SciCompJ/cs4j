@@ -103,7 +103,7 @@ public abstract class ProjectionOperator extends AlgoStub implements ScalarArray
         
         // create array containing new dimensions
         int[] dims = new int[nd];
-        System.arraycopy(array.size(), 0, dims, 0, nd);
+        System.arraycopy(array.shape(), 0, dims, 0, nd);
         dims[this.dim] = 1;
         
         // return output array dimensions

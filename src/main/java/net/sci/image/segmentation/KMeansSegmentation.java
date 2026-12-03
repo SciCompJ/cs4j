@@ -65,7 +65,7 @@ public class KMeansSegmentation extends AlgoStub implements ImageArrayOperator
         
         // create array of labels
         this.fireStatusChanged(this, "create result array");
-        UInt8Array labelMap = UInt8Array.create(array.size());
+        UInt8Array labelMap = UInt8Array.create(array.shape());
         
         // populate label map with class indices, 
         // keeping value zero for background

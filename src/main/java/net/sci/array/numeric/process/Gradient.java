@@ -104,7 +104,7 @@ public class Gradient extends AlgoStub implements ArrayOperator
      */
     public VectorArray<?,?> processScalar(ScalarArray<?> array)
     {
-        return processScalar(array, factory.create(array.size(), array.ndims()));
+        return processScalar(array, factory.create(array.shape(), array.ndims()));
     }
     
     /* (non-Javadoc)
@@ -121,7 +121,7 @@ public class Gradient extends AlgoStub implements ArrayOperator
         
         // allocate memory for result
         ScalarArray<?> source = (ScalarArray<?>) array;
-        VectorArray<?,?> target = factory.create(source.size(), source.ndims());
+        VectorArray<?,?> target = factory.create(source.shape(), source.ndims());
         
         processScalar(source, target);
         

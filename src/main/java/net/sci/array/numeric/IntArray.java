@@ -224,7 +224,7 @@ public interface IntArray<I extends Int<I>> extends ScalarArray<I>
     @Override
     public default IntArray<I> duplicate()
     {
-        IntArray<I> res = this.newInstance(this.size());
+        IntArray<I> res = this.newInstance(this.shape());
         res.fillInts(pos -> getInt(pos));
         return res;
     }

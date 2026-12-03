@@ -46,7 +46,7 @@ public class Sqrt extends AlgoStub implements ScalarArrayOperator
     @Override
     public ScalarArray<?> processScalar(ScalarArray<?> array)
     {
-        ScalarArray<?> output = factory.create(array.size());
+        ScalarArray<?> output = factory.create(array.shape());
         processScalar(array, output);
         return output;
     }

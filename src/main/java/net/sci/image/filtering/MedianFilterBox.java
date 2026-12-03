@@ -84,7 +84,7 @@ public final class MedianFilterBox extends AlgoStub implements ImageArrayOperato
 	{
 		// get array size (for cropping)
 		int nd = source.ndims();
-		int[] sizes = source.size();
+		int[] sizes = source.shape();
 		
 		// check dimensions
 		if (this.diameters.length < source.ndims())
@@ -270,7 +270,7 @@ public final class MedianFilterBox extends AlgoStub implements ImageArrayOperato
     @Override
     public ScalarArray<?> processScalar(ScalarArray<?> array)
     {
-        ScalarArray<?> result = array.newInstance(array.size());
+        ScalarArray<?> result = array.newInstance(array.shape());
         processScalar(array, result);
         return result;
     }

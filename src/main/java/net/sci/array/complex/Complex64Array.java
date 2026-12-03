@@ -84,7 +84,7 @@ public interface Complex64Array extends ComplexArray<Complex64>
     public default Complex64Array duplicate()
     {
         // create output array
-        Complex64Array result = Complex64Array.create(this.size());
+        Complex64Array result = Complex64Array.create(this.shape());
 
         // iterate over positions
         for (int[] pos : this.positions())
@@ -151,9 +151,9 @@ public interface Complex64Array extends ComplexArray<Complex64>
         }
 
         @Override
-        public int[] size()
+        public int[] shape()
         {
-            return array.size();
+            return array.shape();
         }
 
         @Override

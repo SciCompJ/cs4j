@@ -125,7 +125,7 @@ public class SaitoToriwakiDistanceTransform extends AlgoStub implements ArrayOpe
     {
         // allocate memory for result array
         this.fireStatusChanged(this, "Allocate memory");
-        ScalarArray<?> output = factory.create(array.size());
+        ScalarArray<?> output = factory.create(array.shape());
         
         // dispatch processing according to dimensionality
         double distMax = switch (array.ndims())
@@ -179,7 +179,7 @@ public class SaitoToriwakiDistanceTransform extends AlgoStub implements ArrayOpe
         }
         
         this.fireStatusChanged(this, "Allocate memory");
-        ScalarArray2D<?> output = ScalarArray2D.wrapScalar2d(factory.create(array.size()));
+        ScalarArray2D<?> output = ScalarArray2D.wrapScalar2d(factory.create(array.shape()));
         
         processStep1(array, output, spacings[0]);
         processStep2(array, output, spacings[1]);
@@ -334,7 +334,7 @@ public class SaitoToriwakiDistanceTransform extends AlgoStub implements ArrayOpe
         {
             throw new IllegalArgumentException("Spacing array must have length 3");
         }
-        ScalarArray3D<?> output = ScalarArray3D.wrapScalar3d(factory.create(array.size()));
+        ScalarArray3D<?> output = ScalarArray3D.wrapScalar3d(factory.create(array.shape()));
         
         distanceMapSquared3d(array, output, spacings);
 

@@ -247,7 +247,7 @@ public class RegionalExtrema2DGeneric extends AlgoStub implements ImageArrayOper
 	 */
 	public BinaryArray createEmptyOutputArray(Array<?> array)
 	{
-		int[] dims = array.size();
+		int[] dims = array.shape();
 		return BinaryArray.create(dims);
 	}
 	

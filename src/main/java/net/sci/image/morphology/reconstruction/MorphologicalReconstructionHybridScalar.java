@@ -200,7 +200,7 @@ public class MorphologicalReconstructionHybridScalar extends AlgoStub
     private ScalarArray<?> initializeResult_float(ScalarArray<?> marker, ScalarArray<?> mask)
     {
         // Create result image the same size as the mask image
-        ScalarArray<?> result = mask.newInstance(mask.size());
+        ScalarArray<?> result = mask.newInstance(mask.shape());
         
         // initialize with min or max of marker and mask values
         if (this.reconstructionType == Type.BY_DILATION)
@@ -228,7 +228,7 @@ public class MorphologicalReconstructionHybridScalar extends AlgoStub
     private IntArray<?> initializeResult_int(IntArray<?> marker, IntArray<?> mask)
     {
         // Create result image the same size as the mask image
-        IntArray<?> result = mask.newInstance(mask.size());
+        IntArray<?> result = mask.newInstance(mask.shape());
         
         // initialize with min or max of marker and mask values
         if (this.reconstructionType == Type.BY_DILATION)
@@ -333,7 +333,7 @@ public class MorphologicalReconstructionHybridScalar extends AlgoStub
     private void forwardScan_float(ScalarArray<?> result, ScalarArray<?> mask, Connectivity conn) 
     {
         // initializations
-        int[] dims = mask.size();
+        int[] dims = mask.shape();
         int sign = reconstructionType.getSign();
         Collection<int[]> forwardOffsets = forwardOffsets(conn);
         
@@ -369,7 +369,7 @@ public class MorphologicalReconstructionHybridScalar extends AlgoStub
     private void forwardScan_int(IntArray<?> result, IntArray<?> mask, Connectivity conn) 
     {
         // initializations
-        int[] dims = mask.size();
+        int[] dims = mask.shape();
         int sign = reconstructionType.getSign();
         Collection<int[]> forwardOffsets = forwardOffsets(conn);
         
@@ -406,7 +406,7 @@ public class MorphologicalReconstructionHybridScalar extends AlgoStub
     private Deque<int[]> backwardScan_float(ScalarArray<?> result, ScalarArray<?> mask, Connectivity conn) 
     {
         // initializations
-        int[] dims = mask.size();
+        int[] dims = mask.shape();
         int sign = reconstructionType.getSign();
         Collection<int[]> backwardOffsets = backwardOffsets(conn);
         
@@ -478,7 +478,7 @@ public class MorphologicalReconstructionHybridScalar extends AlgoStub
     private Deque<int[]> backwardScan_int(IntArray<?> result, IntArray<?> mask, Connectivity conn) 
     {
         // initializations
-        int[] dims = mask.size();
+        int[] dims = mask.shape();
         int sign = reconstructionType.getSign();
         Collection<int[]> backwardOffsets = backwardOffsets(conn);
         
@@ -546,7 +546,7 @@ public class MorphologicalReconstructionHybridScalar extends AlgoStub
     private void processQueue_float(ScalarArray<?> result, Deque<int[]> queue, ScalarArray<?> mask, Connectivity conn)
     {
         int sign = reconstructionType.getSign();
-        int[] dims = mask.size();
+        int[] dims = mask.shape();
         
         // the maximal value around current pixel
         double value;
@@ -599,7 +599,7 @@ public class MorphologicalReconstructionHybridScalar extends AlgoStub
     private void processQueue_int(IntArray<?> result, Deque<int[]> queue, IntArray<?> mask, Connectivity conn)
     {
         int sign = reconstructionType.getSign();
-        int[] dims = mask.size();
+        int[] dims = mask.shape();
         
         // the maximal value around current pixel
         int value;

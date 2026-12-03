@@ -136,7 +136,7 @@ public class Complement extends AlgoStub
 
     private BinaryArray processNd(BinaryArray array)
     {
-        BinaryArray res = BinaryArray.create(array.size());
+        BinaryArray res = BinaryArray.create(array.shape());
         for (int[] pos : res.positions())
         {
             res.setBoolean(pos, !array.getBoolean(pos));

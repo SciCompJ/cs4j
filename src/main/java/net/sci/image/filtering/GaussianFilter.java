@@ -238,7 +238,7 @@ public class GaussianFilter extends AlgoStub implements ImageArrayOperator, Scal
     private ScalarArray<?> createResultArray(ScalarArray<?> array)
     {
         ScalarArray.Factory<?> factory = this.factory != null ? this.factory : array.factory();
-        return factory.create(array.size());
+        return factory.create(array.shape());
     }
     
     private double[] getPaddedRow(ScalarArray<?> array, int[] pos0, int dim, int pad)

@@ -57,7 +57,7 @@ public interface NumericArray<N extends Numeric<N>> extends Array<N>
      */
     public default NumericArray<N> plus(N v)
     {
-        NumericArray<N> res = this.newInstance(this.size());
+        NumericArray<N> res = this.newInstance(this.shape());
         res.fill(pos -> this.get(pos).plus(v));
         return res;
     }
@@ -72,7 +72,7 @@ public interface NumericArray<N extends Numeric<N>> extends Array<N>
      */
     public default NumericArray<N> minus(N v)
     {
-        NumericArray<N> res = this.newInstance(this.size());
+        NumericArray<N> res = this.newInstance(this.shape());
         res.fill(pos -> this.get(pos).minus(v));
         return res;        
     }
@@ -87,7 +87,7 @@ public interface NumericArray<N extends Numeric<N>> extends Array<N>
      */
     public default NumericArray<N> times(double k)
     {
-        NumericArray<N> res = this.newInstance(this.size());
+        NumericArray<N> res = this.newInstance(this.shape());
         res.fill(pos -> this.get(pos).times(k));
         return res;        
     }
@@ -102,7 +102,7 @@ public interface NumericArray<N extends Numeric<N>> extends Array<N>
      */
     public default NumericArray<N> dividedBy(double k)
     {
-        NumericArray<N> res = this.newInstance(this.size());
+        NumericArray<N> res = this.newInstance(this.shape());
         res.fill(pos -> this.get(pos).dividedBy(k));
         return res;        
     }
@@ -117,7 +117,7 @@ public interface NumericArray<N extends Numeric<N>> extends Array<N>
     @Override
     public default NumericArray<N> duplicate()
     {
-        NumericArray<N> res = newInstance(this.size());
+        NumericArray<N> res = newInstance(this.shape());
         res.fill((int[] pos) -> this.get(pos));
         return res;
     }

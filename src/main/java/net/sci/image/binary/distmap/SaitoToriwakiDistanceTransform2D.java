@@ -46,7 +46,7 @@ public class SaitoToriwakiDistanceTransform2D extends AlgoStub implements ArrayO
     public Result computeResult(BinaryArray array)
     {
         BinaryArray2D array2d = BinaryArray2D.wrap(array);
-        ScalarArray2D<?> output = ScalarArray2D.wrapScalar2d(factory.create(array2d.size()));
+        ScalarArray2D<?> output = ScalarArray2D.wrapScalar2d(factory.create(array2d.shape()));
         
         processStep1(array2d, output);
         double distMax = processStep2(array2d, output);
@@ -61,7 +61,7 @@ public class SaitoToriwakiDistanceTransform2D extends AlgoStub implements ArrayO
     @Override
     public ScalarArray2D<?> process2d(BinaryArray2D array)
     {
-        ScalarArray2D<?> output = ScalarArray2D.wrapScalar2d(factory.create(array.size()));
+        ScalarArray2D<?> output = ScalarArray2D.wrapScalar2d(factory.create(array.shape()));
         
         processStep1(array, output);
         processStep2(array, output);

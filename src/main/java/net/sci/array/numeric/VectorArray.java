@@ -282,7 +282,7 @@ public interface VectorArray<V extends Vector<V, S>, S extends Scalar<S>> extend
     public default VectorArray<V,S> min(double v)
     {
         // create result array
-        VectorArray<V,S> res = newInstance(size());
+        VectorArray<V,S> res = newInstance(shape());
         
         // prepare iteration
         int nc = channelCount();
@@ -317,7 +317,7 @@ public interface VectorArray<V extends Vector<V, S>, S extends Scalar<S>> extend
     public default VectorArray<V,S> max(double v)
     {
         // create result array
-        VectorArray<V,S> res = newInstance(size());
+        VectorArray<V,S> res = newInstance(shape());
         
         // prepare iteration
         int nc = channelCount();
@@ -354,7 +354,7 @@ public interface VectorArray<V extends Vector<V, S>, S extends Scalar<S>> extend
      */
     public default VectorArray<V,S> plus(double v)
     {
-        VectorArray<V,S> res = newInstance(size());
+        VectorArray<V,S> res = newInstance(shape());
         
         int nc = channelCount();
         double[] values = new double[nc];
@@ -383,7 +383,7 @@ public interface VectorArray<V extends Vector<V, S>, S extends Scalar<S>> extend
      */
     public default VectorArray<V,S> minus(double v)
     {
-        VectorArray<V,S> res = newInstance(size());
+        VectorArray<V,S> res = newInstance(shape());
         
         int nc = channelCount();
         double[] values = new double[nc];
@@ -412,7 +412,7 @@ public interface VectorArray<V extends Vector<V, S>, S extends Scalar<S>> extend
      */
     public default VectorArray<V,S> times(double v)
     {
-        VectorArray<V,S> res = newInstance(size());
+        VectorArray<V,S> res = newInstance(shape());
         
         int nc = channelCount();
         double[] values = new double[nc];
@@ -441,7 +441,7 @@ public interface VectorArray<V extends Vector<V, S>, S extends Scalar<S>> extend
      */
     public default VectorArray<V,S> dividedBy(double v)
     {
-        VectorArray<V,S> res = newInstance(size());
+        VectorArray<V,S> res = newInstance(shape());
         
         int nc = channelCount();
         double[] values = new double[nc];
@@ -468,7 +468,7 @@ public interface VectorArray<V extends Vector<V, S>, S extends Scalar<S>> extend
      */
     public default VectorArray<V,S> apply(UnaryOperator<Double> fun)
     {
-        VectorArray<V,S> res = newInstance(size());
+        VectorArray<V,S> res = newInstance(shape());
         apply(fun, res);
         return res;
     }
@@ -521,7 +521,7 @@ public interface VectorArray<V extends Vector<V, S>, S extends Scalar<S>> extend
     @Override
     public default VectorArray<V,S> duplicate()
     {
-        VectorArray<V,S> result = this.newInstance(this.size());
+        VectorArray<V,S> result = this.newInstance(this.shape());
         
         // copy values into output array
         double[] values = new double[channelCount()];

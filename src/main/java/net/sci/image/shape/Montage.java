@@ -43,7 +43,7 @@ public class Montage
         int i = 0;
         for (Array2D<T> array : arrays)
         {
-            dims[i++] = array.size();
+            dims[i++] = array.shape();
         }
         
         // compute maximum size of arrays along each row and each column

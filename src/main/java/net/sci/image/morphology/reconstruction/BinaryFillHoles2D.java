@@ -34,7 +34,7 @@ public class BinaryFillHoles2D extends AlgoStub implements ArrayOperator
         
         // create marker
         this.fireStatusChanged(this, "create marker");
-        RunLengthBinaryArray2D marker = createMarkerImage(mask.size());
+        RunLengthBinaryArray2D marker = createMarkerImage(mask.shape());
         
         this.fireStatusChanged(this, "reconstruct background");
         BinaryArray2D res = new RunLengthBinaryReconstruction2D().processBinary2d(marker, mask2);

@@ -96,7 +96,7 @@ public class SplitCoalescentParticles extends AlgoStub implements ArrayOperator
         ScalarArray3D<?> wat = new Watershed3D(conn3d).process(imposed);
         
         this.fireStatusChanged(this, "combine binary masks");
-        BinaryArray res = BinaryArray.create(array.size());
+        BinaryArray res = BinaryArray.create(array.shape());
         res.fillBooleans(pos -> array.getBoolean(pos) && wat.getValue(pos) > 0);
         
         return BinaryArray3D.wrap(res);

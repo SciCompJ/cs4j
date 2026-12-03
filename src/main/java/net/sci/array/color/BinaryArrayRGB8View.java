@@ -109,9 +109,9 @@ public class BinaryArrayRGB8View implements RGB8Array, Array.View<RGB8>
     }
     
     @Override
-    public int[] size()
+    public int[] shape()
     {
-        return baseArray.size();
+        return baseArray.shape();
     }
 
     @Override

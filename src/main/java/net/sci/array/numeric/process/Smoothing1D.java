@@ -92,7 +92,7 @@ public class Smoothing1D extends AlgoStub implements ArrayOperator
         ScalarArray<?> source = (ScalarArray<?>) array;
 
         // allocate memory for result
-        ScalarArray<?> target = source.newInstance(source.size());
+        ScalarArray<?> target = source.newInstance(source.shape());
         
         processScalar(source, target);
         

@@ -71,7 +71,7 @@ public class AdditiveInverse extends AlgoStub implements ArrayOperator
      */
     public <S extends Scalar<S>> ScalarArray<S> processScalar(ScalarArray<S> array)
     {
-        ScalarArray<S> res = array.newInstance(array.size());
+        ScalarArray<S> res = array.newInstance(array.shape());
         res.fillValues((int[] pos) -> array.getValue(pos) * (-1));
         return res;
     }
@@ -89,7 +89,7 @@ public class AdditiveInverse extends AlgoStub implements ArrayOperator
      */
     public <N extends Numeric<N>> NumericArray<N> processNumeric(NumericArray<N> array)
     {
-        NumericArray<N> res = array.newInstance(array.size());
+        NumericArray<N> res = array.newInstance(array.shape());
         res.fill((int[] pos) -> array.get(pos).opposite());
         return res;
     }

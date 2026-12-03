@@ -155,7 +155,7 @@ public interface Float64VectorArray extends VectorArray<Float64Vector, Float64>
     public default Float64VectorArray duplicate()
     {
         // create output array
-        Float64VectorArray result = Float64VectorArray.create(this.size(), this.channelCount());
+        Float64VectorArray result = Float64VectorArray.create(this.shape(), this.channelCount());
         
         for (int[] pos : result.positions())
         {
@@ -435,9 +435,9 @@ public interface Float64VectorArray extends VectorArray<Float64Vector, Float64>
         }
 
         @Override
-        public int[] size()
+        public int[] shape()
         {
-            return array.size();
+            return array.shape();
         }
 
         @Override

@@ -116,7 +116,7 @@ public interface Int32Array extends IntArray<Int32>
     
     private static Int32Array convertArrayOfInt32(Array<?> array)
     {
-        Int32Array result = Int32Array.create(array.size());
+        Int32Array result = Int32Array.create(array.shape());
         for (int[] pos : array.positions())
         {
             result.setInt(pos, ((Int32) array.get(pos)).intValue());
@@ -126,7 +126,7 @@ public interface Int32Array extends IntArray<Int32>
     
     private static Int32Array convertScalarArray(ScalarArray<?> array)
     {
-        Int32Array result = Int32Array.create(array.size());
+        Int32Array result = Int32Array.create(array.shape());
         for (int[] pos : array.positions())
         {
             result.setValue(pos, array.getValue(pos));
@@ -257,7 +257,7 @@ public interface Int32Array extends IntArray<Int32>
 	public default Int32Array duplicate()
 	{
 		// create output array
-		Int32Array result = Int32Array.create(this.size());
+		Int32Array result = Int32Array.create(this.shape());
 	    for (int[] pos : positions())
 	    {
 	    	result.setInt(pos, getInt(pos));
@@ -518,7 +518,7 @@ public interface Int32Array extends IntArray<Int32>
          * @see net.sci.array.Array#getSize()
          */
         @Override
-        public int[] size()
+        public int[] shape()
         {
             return newDims;
         }

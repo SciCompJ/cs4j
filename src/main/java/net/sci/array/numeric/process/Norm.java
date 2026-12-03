@@ -85,7 +85,7 @@ public class Norm extends AlgoStub implements ArrayOperator
         // check output array
         if (output == null)
         {
-            output = factory.create(array.size());
+            output = factory.create(array.shape());
         }
 
         // iterate over both arrays in parallel
@@ -108,7 +108,7 @@ public class Norm extends AlgoStub implements ArrayOperator
      */
     public ScalarArray<?> createOutputArray(VectorArray<?,?> array)
     {
-        return factory.create(array.size());
+        return factory.create(array.shape());
     }
     
     @Override

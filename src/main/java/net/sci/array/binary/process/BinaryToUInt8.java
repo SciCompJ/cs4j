@@ -105,7 +105,7 @@ public class BinaryToUInt8 extends AlgoStub implements ScalarArrayOperator
     
     private UInt8Array processBinaryNd(BinaryArray array)
     {
-        UInt8Array res = UInt8Array.create(array.size());
+        UInt8Array res = UInt8Array.create(array.shape());
         res.fillInts(pos -> array.getBoolean(pos) ? 255 : 0);
         return res;
     }

@@ -69,14 +69,14 @@ public class ConvertToBinary extends AlgoStub implements ArrayOperator
         }
 
         // Process generic case
-        BinaryArray result = BinaryArray.create(array.size());
+        BinaryArray result = BinaryArray.create(array.shape());
         result.fillBooleans(pos -> scalarArray.getValue(pos) > 0);
         return result;
     }
     
     private BinaryArray convertArrayOfBinary(Array<?> array)
     {
-        BinaryArray res = BinaryArray.create(array.size());
+        BinaryArray res = BinaryArray.create(array.shape());
         for (int[] pos : res.positions())
         {
             res.setBoolean(pos, ((Binary) array.get(pos)).getBoolean());

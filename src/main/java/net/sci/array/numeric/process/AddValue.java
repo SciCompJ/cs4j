@@ -49,7 +49,7 @@ public class AddValue extends AlgoStub implements ScalarArrayOperator
     @Override
     public ScalarArray<?> processScalar(ScalarArray<? extends Scalar<?>> array)
     {
-        ScalarArray<?> res = array.newInstance(array.size());
+        ScalarArray<?> res = array.newInstance(array.shape());
         res.fillValues(pos -> array.getValue(pos) + value);
         return res;
     }

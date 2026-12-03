@@ -252,7 +252,7 @@ public abstract class Array2D<T> implements Array<T>
      * @see net.sci.array.Array#getSize()
      */
     @Override
-    public int[] size()
+    public int[] shape()
     {
         return new int[] { this.size0, this.size1 };
     }

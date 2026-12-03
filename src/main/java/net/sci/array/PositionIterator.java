@@ -33,7 +33,7 @@ public interface PositionIterator extends java.util.Iterator<int[]>
      */
     public static PositionIterator of(Array<?> array)
     {
-        return new DefaultPositionIterator(array.size());
+        return new DefaultPositionIterator(array.shape());
     }
     
     /**

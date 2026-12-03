@@ -212,7 +212,7 @@ public class FloodFillComponentsLabeling3D extends AlgoStub implements Component
     @Override
     public IntArray3D<?> createEmptyLabelMap(Array<?> array)
     {
-        return IntArray3D.wrap(this.factory.create(array.size()));
+        return IntArray3D.wrap(this.factory.create(array.shape()));
     }
 
     

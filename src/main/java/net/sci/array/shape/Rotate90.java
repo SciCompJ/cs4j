@@ -138,7 +138,7 @@ public class Rotate90 extends AlgoStub implements ArrayOperator
             throw new IllegalArgumentException("Requires a 2D array");
         }
         
-        int[] dims = array.size();
+        int[] dims = array.shape();
         int[] newDims;
         if (count == 1 || count == 3)
         {
