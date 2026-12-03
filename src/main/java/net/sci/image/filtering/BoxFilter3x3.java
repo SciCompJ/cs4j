@@ -36,7 +36,7 @@ public final class BoxFilter3x3 extends AlgoStub implements ImageArrayOperator, 
             throw new IllegalArgumentException("Both arrays must have the dimensionality 2");
         }
         
-        if (!ArrayUtils.isSameSize(source, target))
+        if (!ArrayUtils.isSameShape(source, target))
         {
             throw new IllegalArgumentException("Both arrays must have the same size");
         }

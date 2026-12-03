@@ -165,7 +165,7 @@ public class MorphologicalReconstructionHybridScalar extends AlgoStub
     public ScalarArray<?> process(ScalarArray<?> marker, ScalarArray<?> mask)
     {
         // Check sizes are consistent
-        if (!ArrayUtils.isSameSize(marker, mask))
+        if (!ArrayUtils.isSameShape(marker, mask))
         {
             throw new IllegalArgumentException("Marker and Mask images must have the same size");
         }
@@ -266,7 +266,7 @@ public class MorphologicalReconstructionHybridScalar extends AlgoStub
     public void processInPlace(ScalarArray<?> result, ScalarArray<?> mask)
     {
         // Check sizes are consistent
-        if (!ArrayUtils.isSameSize(result, mask))
+        if (!ArrayUtils.isSameShape(result, mask))
         {
             throw new IllegalArgumentException("Result and Mask images must have the same size");
         }

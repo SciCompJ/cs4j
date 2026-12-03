@@ -245,7 +245,7 @@ public class BinaryMorphology
         {
             throw new RuntimeException("Input arrays must have same dimensionality");
         }
-        if (!ArrayUtils.isSameSize(marker, mask))
+        if (!ArrayUtils.isSameShape(marker, mask))
         {
             throw new RuntimeException("Input arrays must have same size");
         }

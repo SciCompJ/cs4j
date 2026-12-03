@@ -57,7 +57,7 @@ public class MarkerBasedWatershed3D
         int sizeY = array.size(1);
         int sizeZ = array.size(2);
         
-        if (!ArrayUtils.isSameSize(array, markers))
+        if (!ArrayUtils.isSameShape(array, markers))
         {
             throw new IllegalArgumentException("Marker and input arrays must have the same size");
         }

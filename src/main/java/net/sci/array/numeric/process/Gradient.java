@@ -89,7 +89,7 @@ public class Gradient extends AlgoStub implements ArrayOperator
         {
             throw new IllegalArgumentException("Target array must have at least " + source.ndims() + " channels");
         }
-        if (!ArrayUtils.isSameSize(source, target))
+        if (!ArrayUtils.isSameShape(source, target))
         {
             throw new IllegalArgumentException("Source and Target arrays must have same dimensions");
         }

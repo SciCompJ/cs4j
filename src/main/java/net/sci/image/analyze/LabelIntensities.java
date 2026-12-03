@@ -41,7 +41,7 @@ public class LabelIntensities
 	public static final double[] mean(ScalarArray<?> array, IntArray<?> labelArray, int[] labels)
 	{
 		// check input consistency
-		if (!ArrayUtils.isSameSize(array, labelArray))
+		if (!ArrayUtils.isSameShape(array, labelArray))
 		{
 			throw new IllegalArgumentException("Both arrays should have same size");
 		}
@@ -92,7 +92,7 @@ public class LabelIntensities
 	public static final double[] sum(ScalarArray<?> array, IntArray<?> labelArray, int[] labels)
 	{
 		// check input consistency
-		if (!ArrayUtils.isSameSize(array, labelArray))
+		if (!ArrayUtils.isSameShape(array, labelArray))
 		{
 			throw new IllegalArgumentException("Both arrays should have same size");
 		}

@@ -40,7 +40,7 @@ public class ArrayUtils
     /**
      * Checks if two arrays have the same size along each dimension.
      * 
-     * Both arrays must have same dimensionality.
+     * Both arrays must have same number of dimensions.
      * 
      * @param array1
      *            the first array to check
@@ -51,7 +51,7 @@ public class ArrayUtils
      * @see Array#shape()
      * @see Array#size(int)
      */
-    public static final boolean isSameSize(Array<?> array1, Array<?> array2)
+    public static final boolean isSameShape(Array<?> array1, Array<?> array2)
     {
         // first check dimensionality
         int nd1 = array1.ndims();
@@ -80,15 +80,15 @@ public class ArrayUtils
      * 
      * @see Array#ndims()
      */
-    public static final boolean isSameDimensionality(Array<?> array1, Array<?> array2)
+    public static final boolean isSameDimension(Array<?> array1, Array<?> array2)
     {
         return array1.ndims() == array2.ndims();
     }
     
     /**
      * Copy the contents of the source array into the target array, with an
-     * optional offset. Both array must have same dimensionality, but target
-     * array may have a larger size.
+     * optional offset. Both array must have same number of dimensions, but
+     * target array may have a larger size.
      * 
      * @param <T>
      *            the type of the data to copy.

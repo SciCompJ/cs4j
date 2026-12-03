@@ -159,7 +159,7 @@ public class MorphologicalReconstruction3DHybrid extends AlgoStub implements Mor
     public ScalarArray3D<?> process(ScalarArray3D<?> marker, ScalarArray3D<?> mask)
     {
         // Check dimensions consistency
-        if (!ArrayUtils.isSameSize(marker, mask))
+        if (!ArrayUtils.isSameShape(marker, mask))
         {
             throw new IllegalArgumentException("Marker and Mask images must have the same size");
         }
@@ -227,7 +227,7 @@ public class MorphologicalReconstruction3DHybrid extends AlgoStub implements Mor
     public void processInPlace(ScalarArray3D<?> result, ScalarArray3D<?> mask)
     {
         // Check dimensions consistency
-        if (!ArrayUtils.isSameSize(result, mask))
+        if (!ArrayUtils.isSameShape(result, mask))
         {
             throw new IllegalArgumentException("Result and Mask images must have the same size");
         }

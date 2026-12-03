@@ -303,8 +303,8 @@ public class Rotate3D90Test
     
     private void checkScalarArrayEquals(ScalarArray3D<?> array1, ScalarArray3D<?> array2, double tol)
     {
-        assertTrue(ArrayUtils.isSameDimensionality(array1, array2));
-        assertTrue(ArrayUtils.isSameSize(array1, array2));
+        assertTrue(ArrayUtils.isSameDimension(array1, array2));
+        assertTrue(ArrayUtils.isSameShape(array1, array2));
         
         for (int[] pos : array1.positions())
         {

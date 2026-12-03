@@ -169,7 +169,7 @@ public class FloodFillComponentsLabeling2D extends AlgoStub implements Component
         {
             throw new IllegalArgumentException("Requires a Label Map of dimensionality 2");
         }
-        if (!ArrayUtils.isSameSize(array, labelMap))
+        if (!ArrayUtils.isSameShape(array, labelMap))
         {
             throw new IllegalArgumentException("Input and Output arrays must have same dimensions");
         }

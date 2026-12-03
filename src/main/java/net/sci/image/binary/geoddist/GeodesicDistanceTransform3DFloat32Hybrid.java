@@ -84,7 +84,7 @@ public class GeodesicDistanceTransform3DFloat32Hybrid extends AlgoStub implement
      */
     public Float32Array3D process3d(BinaryArray3D marker, BinaryArray3D maskImage)
     {
-        if (!ArrayUtils.isSameSize(marker, maskImage))
+        if (!ArrayUtils.isSameShape(marker, maskImage))
         {
             throw new IllegalArgumentException("Marker and mask arrays must have same dimensions.");
         }

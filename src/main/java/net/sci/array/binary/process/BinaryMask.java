@@ -76,7 +76,7 @@ public class BinaryMask extends AlgoStub
     public <T> Array<T> process(Array<T> array, BinaryArray mask)
     {
         // check input validity
-        if (!ArrayUtils.isSameSize(array, mask))
+        if (!ArrayUtils.isSameShape(array, mask))
         {
             throw new IllegalArgumentException("Both arrays must have same size");
         }
@@ -228,7 +228,7 @@ public class BinaryMask extends AlgoStub
             super(array);
             
             // check same size
-            if (!ArrayUtils.isSameSize(array, mask))
+            if (!ArrayUtils.isSameShape(array, mask))
             {
                 throw new IllegalArgumentException("Both arrays must have same size");
             }

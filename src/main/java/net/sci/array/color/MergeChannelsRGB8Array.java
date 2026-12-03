@@ -52,11 +52,11 @@ public class MergeChannelsRGB8Array implements RGB8Array, Array.View<RGB8>
      */
     public MergeChannelsRGB8Array(UInt8Array redChannel, UInt8Array greenChannel, UInt8Array blueChannel)
     {
-        if (!ArrayUtils.isSameDimensionality(redChannel, greenChannel) || !ArrayUtils.isSameDimensionality(redChannel, blueChannel))
+        if (!ArrayUtils.isSameDimension(redChannel, greenChannel) || !ArrayUtils.isSameDimension(redChannel, blueChannel))
         {
             throw new RuntimeException("Arrays must have same dimensionality");
         }
-        if (!ArrayUtils.isSameSize(redChannel, greenChannel) || !ArrayUtils.isSameSize(redChannel, blueChannel))
+        if (!ArrayUtils.isSameShape(redChannel, greenChannel) || !ArrayUtils.isSameShape(redChannel, blueChannel))
         {
             throw new RuntimeException("Arrays must have same size");
         }

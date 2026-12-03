@@ -183,7 +183,7 @@ public interface BinaryArray extends IntArray<Binary>
     public default <T> Iterable<T> selectElements(Array<T> array)
     {
         // check array dimensions
-        if (!ArrayUtils.isSameSize(this, array))
+        if (!ArrayUtils.isSameShape(this, array))
         {
             throw new IllegalArgumentException("Mask array must have same size as input array");
         }
@@ -226,7 +226,7 @@ public interface BinaryArray extends IntArray<Binary>
     public default Iterable<Double> selectValues(ScalarArray<?> array)
     {
         // check array dimensions
-        if (!ArrayUtils.isSameSize(this, array))
+        if (!ArrayUtils.isSameShape(this, array))
         {
             throw new IllegalArgumentException("Mask array must have same size as input array");
         }
@@ -269,7 +269,7 @@ public interface BinaryArray extends IntArray<Binary>
     public default Iterable<Integer> selectInts(IntArray<?> array)
     {
         // check array dimensions
-        if (!ArrayUtils.isSameSize(this, array))
+        if (!ArrayUtils.isSameShape(this, array))
         {
             throw new IllegalArgumentException("Mask array must have same size as input array");
         }

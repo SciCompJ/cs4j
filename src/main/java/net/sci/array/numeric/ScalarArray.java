@@ -291,7 +291,7 @@ public interface ScalarArray<S extends Scalar<S>> extends NumericArray<S>
      */
     public default ScalarArray<?> apply(UnaryOperator<Double> fun, ScalarArray<?> output)
     {
-        if (!ArrayUtils.isSameSize(this, output))
+        if (!ArrayUtils.isSameShape(this, output))
         {
             throw new IllegalArgumentException("Output array must have same size as input array");
         }

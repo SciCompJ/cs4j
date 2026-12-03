@@ -38,7 +38,7 @@ public class MarkerBasedWatershed1D
         // extract array size
         int sizeX = array.size(0);
         
-        if (!ArrayUtils.isSameSize(array, markers))
+        if (!ArrayUtils.isSameShape(array, markers))
         {
             throw new IllegalArgumentException("Marker and input arrays must have the same size");
         }

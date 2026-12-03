@@ -56,11 +56,11 @@ public class ConvertToDouble extends AlgoStub implements ArrayOperator
     public ScalarArray<?> convert(ScalarArray<?> source, ScalarArray<?> target)
     {
         // check inputs
-        if (!ArrayUtils.isSameDimensionality(source, target))
+        if (!ArrayUtils.isSameDimension(source, target))
         {
             throw new IllegalArgumentException("Both arrays must have same dimensionality");
         }
-        if (!ArrayUtils.isSameSize(source, target))
+        if (!ArrayUtils.isSameShape(source, target))
         {
             throw new IllegalArgumentException("Both arrays must have same dimensions");
         }

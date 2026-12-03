@@ -230,7 +230,7 @@ public class Image
         this.name = parent.name;
         
         // duplicate the spatial calibration if appropriate
-        if (ArrayUtils.isSameSize(this.data, parent.data))
+        if (ArrayUtils.isSameShape(this.data, parent.data))
         {
             this.calibration.axes = parent.calibration.duplicateAxes();
         }

@@ -188,11 +188,11 @@ public interface VectorArray<V extends Vector<V, S>, S extends Scalar<S>> extend
     public default void setChannel(int c, ScalarArray<?> channel)
     {
         // check dims
-        if (!ArrayUtils.isSameDimensionality(this, channel))
+        if (!ArrayUtils.isSameDimension(this, channel))
         {
             throw new IllegalArgumentException("Vector array and channel array must have same dimensonality");
         }
-        if (!ArrayUtils.isSameSize(this, channel))
+        if (!ArrayUtils.isSameShape(this, channel))
         {
             throw new IllegalArgumentException("Vector array and channel array must have same size");
         }
@@ -485,7 +485,7 @@ public interface VectorArray<V extends Vector<V, S>, S extends Scalar<S>> extend
      */
     public default VectorArray<V,S> apply(UnaryOperator<Double> fun, VectorArray<V,S> output)
     {
-        if (!ArrayUtils.isSameSize(this, output))
+        if (!ArrayUtils.isSameShape(this, output))
         {
             throw new IllegalArgumentException("Output array must have same size as input array");
         }

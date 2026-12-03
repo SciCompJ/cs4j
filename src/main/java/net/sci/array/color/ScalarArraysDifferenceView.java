@@ -97,13 +97,13 @@ import net.sci.array.numeric.impl.ScalarArrayUInt8View;
       */
      public ScalarArraysDifferenceView(ScalarArray<?> array1, double vmin1, double vmax1, ScalarArray<?> array2, double vmin2, double vmax2)
      {
-         if (!ArrayUtils.isSameDimensionality(array1, array2))
+         if (!ArrayUtils.isSameDimension(array1, array2))
          {
              int d1 = array1.ndims();
              int d2 = array2.ndims();
              throw new IllegalArgumentException(String.format("Both arrays must have same dimensionality (here, %d and %d)", d1, d2));
          }
-         if (!ArrayUtils.isSameSize(array1, array2))
+         if (!ArrayUtils.isSameShape(array1, array2))
          {
              throw new IllegalArgumentException("Both arrays must have same size");
          }

@@ -131,7 +131,7 @@ public class GeodesicDistanceTransform2DUInt16Hybrid extends AlgoStub implements
      */
     public UInt16Array2D process2d(BinaryArray2D marker, BinaryArray2D maskImage)
     {
-        if (!ArrayUtils.isSameSize(marker, maskImage))
+        if (!ArrayUtils.isSameShape(marker, maskImage))
         {
             throw new IllegalArgumentException("Marker and mask arrays must have same dimensions.");
         }

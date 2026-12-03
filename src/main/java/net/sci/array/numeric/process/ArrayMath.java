@@ -462,11 +462,11 @@ public class ArrayMath
             ScalarArray<? extends Scalar<?>> array2,
             ScalarArray<? extends Scalar<?>> output)
     {
-        if (!ArrayUtils.isSameDimensionality(array1, array2) || !ArrayUtils.isSameDimensionality(array1, output))
+        if (!ArrayUtils.isSameDimension(array1, array2) || !ArrayUtils.isSameDimension(array1, output))
         {
             throw new IllegalArgumentException("Arrays must have same dimension");
         }
-        if (!ArrayUtils.isSameSize(array1, array2) || !ArrayUtils.isSameSize(array1, output))
+        if (!ArrayUtils.isSameShape(array1, array2) || !ArrayUtils.isSameShape(array1, output))
         {
             throw new IllegalArgumentException("Arrays must have same size");
         }

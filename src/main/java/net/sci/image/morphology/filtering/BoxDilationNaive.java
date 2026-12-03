@@ -59,7 +59,7 @@ public final class BoxDilationNaive extends AlgoStub implements ImageArrayOperat
             throw new IllegalArgumentException("Both arrays must have the same dimensionality");
         }
         
-        if (!ArrayUtils.isSameSize(source, target))
+        if (!ArrayUtils.isSameShape(source, target))
         {
             throw new IllegalArgumentException("Both arrays must have the same size");
         }

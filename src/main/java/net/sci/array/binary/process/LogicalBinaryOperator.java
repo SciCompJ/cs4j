@@ -312,11 +312,11 @@ public class LogicalBinaryOperator extends AlgoStub
     
     private static final void checkSameSize(BinaryArray array1, BinaryArray array2)
     {
-        if (!ArrayUtils.isSameDimensionality(array1, array2))
+        if (!ArrayUtils.isSameDimension(array1, array2))
         {
             throw new IllegalArgumentException("Arrays must have same dimension");
         }
-        if (!ArrayUtils.isSameSize(array1, array2))
+        if (!ArrayUtils.isSameShape(array1, array2))
         {
             throw new IllegalArgumentException("Arrays must have same size");
         }

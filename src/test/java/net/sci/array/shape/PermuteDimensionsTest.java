@@ -48,7 +48,7 @@ public class PermuteDimensionsTest
         
         // check result
         int[] newDims = new int[] {3, 5, 4};
-        assertTrue(ArrayUtils.isSameDimensionality(array, result));
+        assertTrue(ArrayUtils.isSameDimension(array, result));
         for (int d = 0; d < 3; d++)
         {
             assertTrue(result.size(d) == newDims[d]);

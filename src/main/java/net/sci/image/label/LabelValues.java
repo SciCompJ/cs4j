@@ -36,12 +36,12 @@ public class LabelValues
             ScalarArray<?> valueImage)
     {
         // check image dimensionality
-        if (!ArrayUtils.isSameDimensionality(valueImage, labelImage))
+        if (!ArrayUtils.isSameDimension(valueImage, labelImage))
         {
             throw new IllegalArgumentException("Both images must have same dimensionality");
         }
         // check image dimensions
-        if (!ArrayUtils.isSameSize(valueImage, labelImage))
+        if (!ArrayUtils.isSameShape(valueImage, labelImage))
         {
             throw new IllegalArgumentException("Both images must have same dimensions");
         }

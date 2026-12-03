@@ -161,7 +161,7 @@ public class FiniteDifferences extends AlgoStub implements ArrayOperator
         {
             throw new IllegalArgumentException("Target array must have dimensionality at least equal to " + (dim+1));
         }
-        if (!ArrayUtils.isSameSize(source, target))
+        if (!ArrayUtils.isSameShape(source, target))
         {
             throw new IllegalArgumentException("Source and Target arrays must have same dimensions");
         }

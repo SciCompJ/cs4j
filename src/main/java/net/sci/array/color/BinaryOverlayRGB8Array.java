@@ -95,7 +95,7 @@ public class BinaryOverlayRGB8Array implements RGB8Array, Array.View<RGB8>
     public BinaryOverlayRGB8Array(Array<?> baseArray, BinaryArray binaryMask, RGB8 overlayColor, double opacity)
     {
         // check input validity
-        if (!ArrayUtils.isSameSize(baseArray, binaryMask))
+        if (!ArrayUtils.isSameShape(baseArray, binaryMask))
         {
             throw new IllegalArgumentException("Input arrays must have same size"); 
         }
