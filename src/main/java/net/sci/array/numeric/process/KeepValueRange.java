@@ -44,8 +44,8 @@ public class KeepValueRange extends AlgoStub implements ScalarArrayOperator
     public void processScalar(ScalarArray<?> input, ScalarArray<?> output)
     {
         // check input
-        int nd = input.dimensionality();
-        if (output.dimensionality() != nd)
+        int nd = input.ndims();
+        if (output.ndims() != nd)
         {
             throw new RuntimeException("Input and output arrays must have same dimensionality");
         }

@@ -44,17 +44,17 @@ public class SimpleSlicerTest
         int[] refPos = new int[]{1, 1, 1};
 
         Array<UInt8> resXY = SimpleSlicer.slice2d(array, 0, 1, refPos);
-        assertEquals(2, resXY.dimensionality());
+        assertEquals(2, resXY.ndims());
         assertEquals(5, resXY.size(0));
         assertEquals(4, resXY.size(1));
 
         Array<UInt8> resYZ = SimpleSlicer.slice2d(array, 1, 2, refPos);
-        assertEquals(2, resYZ.dimensionality());
+        assertEquals(2, resYZ.ndims());
         assertEquals(4, resYZ.size(0));
         assertEquals(3, resYZ.size(1));
 
         Array<UInt8> resXZ = SimpleSlicer.slice2d(array, 0, 2, refPos);
-        assertEquals(2, resXZ.dimensionality());
+        assertEquals(2, resXZ.ndims());
         assertEquals(5, resXZ.size(0));
         assertEquals(3, resXZ.size(1));
     }
@@ -68,17 +68,17 @@ public class SimpleSlicerTest
 //        Array<String> tmp = array.newInstance(new int[]{5, 4});
 
         Array<String> resXY = SimpleSlicer.slice2d(array, 0, 1, refPos);
-        assertEquals(2, resXY.dimensionality());
+        assertEquals(2, resXY.ndims());
         assertEquals(5, resXY.size(0));
         assertEquals(4, resXY.size(1));
 
         Array<String> resYZ = SimpleSlicer.slice2d(array, 1, 2, refPos);
-        assertEquals(2, resYZ.dimensionality());
+        assertEquals(2, resYZ.ndims());
         assertEquals(4, resYZ.size(0));
         assertEquals(3, resYZ.size(1));
 
         Array<String> resXZ = SimpleSlicer.slice2d(array, 0, 2, refPos);
-        assertEquals(2, resXZ.dimensionality());
+        assertEquals(2, resXZ.ndims());
         assertEquals(5, resXZ.size(0));
         assertEquals(3, resXZ.size(1));
     }
@@ -90,17 +90,17 @@ public class SimpleSlicerTest
         int[] refPos = new int[]{1, 1, 1};
 
         Array<Float32Vector> resXY = SimpleSlicer.slice2d(array, 0, 1, refPos);
-        assertEquals(2, resXY.dimensionality());
+        assertEquals(2, resXY.ndims());
         assertEquals(5, resXY.size(0));
         assertEquals(4, resXY.size(1));
 
         Array<Float32Vector> resYZ = SimpleSlicer.slice2d(array, 1, 2, refPos);
-        assertEquals(2, resYZ.dimensionality());
+        assertEquals(2, resYZ.ndims());
         assertEquals(4, resYZ.size(0));
         assertEquals(3, resYZ.size(1));
 
         Array<Float32Vector> resXZ = SimpleSlicer.slice2d(array, 0, 2, refPos);
-        assertEquals(2, resXZ.dimensionality());
+        assertEquals(2, resXZ.ndims());
         assertEquals(5, resXZ.size(0));
         assertEquals(3, resXZ.size(1));
     }
@@ -115,7 +115,7 @@ public class SimpleSlicerTest
 		SimpleSlicer slicer = new SimpleSlicer(2, 1);
 		
 		Array<?> result = slicer.process(array);
-		assertEquals(2, result.dimensionality());
+		assertEquals(2, result.ndims());
 		assertEquals(array.size(0), result.size(0));
 		assertEquals(array.size(1), result.size(1));
 
@@ -130,7 +130,7 @@ public class SimpleSlicerTest
         SimpleSlicer slicer = new SimpleSlicer(2, 1);
         Array<?> view = slicer.createView(array);
         
-        assertEquals(2, view.dimensionality());
+        assertEquals(2, view.ndims());
         assertEquals(array.size(0), view.size(0));
         assertEquals(array.size(1), view.size(1));
 
@@ -174,7 +174,7 @@ public class SimpleSlicerTest
         SimpleSlicer slicer = new SimpleSlicer(2, 1);
         Array<?> view = slicer.createView(array);
         
-        assertEquals(2, view.dimensionality());
+        assertEquals(2, view.ndims());
         assertEquals(array.size(0), view.size(0));
         assertEquals(array.size(1), view.size(1));
 

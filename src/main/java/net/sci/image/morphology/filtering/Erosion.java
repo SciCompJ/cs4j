@@ -56,7 +56,7 @@ public class Erosion extends MorphologicalFilter
     public <C extends Comparable<C>> Array<C> processComparable(Array<C> array)
     {
         int[] dims = array.size();
-        int nd = array.dimensionality();
+        int nd = array.ndims();
         if (strel.dimensionality() != nd)
         {
             throw new IllegalArgumentException("Requires an array with same dimensionality as structuring element (" + strel.dimensionality() + ")");
@@ -91,7 +91,7 @@ public class Erosion extends MorphologicalFilter
     
     public ScalarArray<?> processScalar(ScalarArray<?> array)
     {
-        int nd = array.dimensionality();
+        int nd = array.ndims();
         if (nd == 2)
         {
             Strel2D strel2d = Strel2D.wrap(this.strel);

@@ -26,7 +26,7 @@ public class GaussianFilter3x3 extends AlgoStub
     @Override
     public ScalarArray<?> processScalar(ScalarArray<?> array)
     {
-        if (array.dimensionality() != 2)
+        if (array.ndims() != 2)
         {
             throw new IllegalArgumentException("Requires a 2D scalar array as input");
         }

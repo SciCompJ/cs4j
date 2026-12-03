@@ -63,7 +63,7 @@ public class CropTest
         Crop crop = Crop.fromMinMax(new int[] {1, 1, 1}, new int[] {4, 3, 2});
         Array<?> view = crop.createView(array);
         
-        assertEquals(3, view.dimensionality());
+        assertEquals(3, view.ndims());
         assertEquals(3, view.size(0));
         assertEquals(2, view.size(1));
         assertEquals(1, view.size(2));

@@ -24,7 +24,7 @@ public class FunctionViewUInt8ArrayTest
     {
         UInt8Array2D array = UInt8Array2D.wrap(createArray());
         
-        assertEquals(2, array.dimensionality());
+        assertEquals(2, array.ndims());
         assertEquals(8, array.size(0));
         assertEquals(6, array.size(1));
     }

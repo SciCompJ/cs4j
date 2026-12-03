@@ -241,7 +241,7 @@ public abstract class Array2D<T> implements Array<T>
      * @see net.sci.array.Array#dimensionality()
      */
     @Override
-    public int dimensionality()
+    public int ndims()
     {
         return 2;
     }
@@ -384,7 +384,7 @@ public abstract class Array2D<T> implements Array<T>
         protected Wrapper(Array<T> array)
         {
             super(0, 0);
-            if (array.dimensionality() < 2)
+            if (array.ndims() < 2)
             {
                 throw new IllegalArgumentException("Requires an array with at least two dimensions");
             }

@@ -540,7 +540,7 @@ public interface ScalarArray<S extends Scalar<S>> extends NumericArray<S>
         {
             PositionIterator iter = PositionIterator.of(ScalarArray.this);
             // keep an array of coordinates to avoid repetitive allocation of array
-            int[] pos = new int[dimensionality()];
+            int[] pos = new int[ndims()];
 
             @Override
             public void forward()

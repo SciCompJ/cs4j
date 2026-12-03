@@ -231,9 +231,9 @@ public class VectorArrayRGB8View implements RGB8Array, Array.View<RGB8>
      * @see net.sci.array.Array#dimensionality()
      */
     @Override
-    public int dimensionality()
+    public int ndims()
     {
-        return this.array.dimensionality();
+        return this.array.ndims();
     }
 
     /* (non-Javadoc)

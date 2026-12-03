@@ -221,7 +221,7 @@ public class BinaryMorphology
      */
     public static final BinaryArray fillHoles(BinaryArray array)
     {
-        switch(array.dimensionality())
+        switch(array.ndims())
         {
             case 2: return new BinaryFillHoles2D().processBinary2d(BinaryArray2D.wrap(array));
             case 3: return new BinaryFillHoles3D().processBinary3d(BinaryArray3D.wrap(array));
@@ -241,7 +241,7 @@ public class BinaryMorphology
      */
     public final static BinaryArray reconstruction(BinaryArray marker, BinaryArray mask) 
     {
-        if (marker.dimensionality() != mask.dimensionality())
+        if (marker.ndims() != mask.ndims())
         {
             throw new RuntimeException("Input arrays must have same dimensionality");
         }
@@ -250,13 +250,13 @@ public class BinaryMorphology
             throw new RuntimeException("Input arrays must have same size");
         }
             
-        if (marker.dimensionality() == 2)
+        if (marker.ndims() == 2)
         {
             BinaryArray2D marker2d = BinaryArray2D.wrap(marker);
             BinaryArray2D mask2d = BinaryArray2D.wrap(mask);
             return new RunLengthBinaryReconstruction2D().processBinary2d(marker2d, mask2d);
         }
-        else if (marker.dimensionality() == 3)
+        else if (marker.ndims() == 3)
         {
             BinaryArray3D marker3d = BinaryArray3D.wrap(marker);
             BinaryArray3D mask3d = BinaryArray3D.wrap(mask);

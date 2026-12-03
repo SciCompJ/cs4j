@@ -56,7 +56,7 @@ public interface Transform2D extends Transform
     public double[][] jacobian(Point2D point);
     
     @Override
-    public default int dimensionality()
+    public default int ndims()
     {
         return 2;
     }

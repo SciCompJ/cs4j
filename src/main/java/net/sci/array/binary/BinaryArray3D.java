@@ -371,7 +371,7 @@ public abstract class BinaryArray3D extends IntArray3D<Binary> implements Binary
         protected Wrapper(BinaryArray array)
         {
             super(0, 0, 0);
-            if (array.dimensionality() < 3)
+            if (array.ndims() < 3)
             {
                 throw new IllegalArgumentException("Requires an array with at least three dimensions");
             }

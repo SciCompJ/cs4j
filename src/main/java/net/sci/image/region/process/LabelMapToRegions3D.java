@@ -28,9 +28,9 @@ public class LabelMapToRegions3D
         {
             throw new IllegalArgumentException("Requires an array containing element of class <Int>");
         }
-        if (array.dimensionality() != 3)
+        if (array.ndims() != 3)
         {
-            throw new IllegalArgumentException("Requires an array with three dimensions, not " + array.dimensionality());
+            throw new IllegalArgumentException("Requires an array with three dimensions, not " + array.ndims());
         }
         
         // cast to IntArray3D

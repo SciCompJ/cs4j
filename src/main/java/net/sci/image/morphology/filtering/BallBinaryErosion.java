@@ -259,7 +259,7 @@ public class BallBinaryErosion extends AlgoStub implements ArrayOperator
     
     public BinaryArray processBinary(BinaryArray array)
     {
-        int nd = array.dimensionality();
+        int nd = array.ndims();
         switch (nd)
         {
             case 2: return processBinary2d(BinaryArray2D.wrap(array));

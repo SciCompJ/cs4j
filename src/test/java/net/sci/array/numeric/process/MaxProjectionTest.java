@@ -32,7 +32,7 @@ public class MaxProjectionTest
         UInt8Array res = UInt8Array.wrap(op.processScalar(array));
         
         // check size
-        assertEquals(2, res.dimensionality());
+        assertEquals(2, res.ndims());
         assertEquals(10, res.size(0));
         assertEquals(1, res.size(1));
 

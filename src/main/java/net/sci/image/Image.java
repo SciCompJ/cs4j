@@ -209,7 +209,7 @@ public class Image
     private void computeImageSize()
     {
         // get data infos
-        int dataND = this.data.dimensionality();
+        int dataND = this.data.ndims();
         int[] dataSize = this.data.size();
         
         // compute size of image

@@ -67,8 +67,8 @@ public final class BoxFilter extends AlgoStub implements ImageArrayOperator, Vec
     {
         // Choose the best possible implementation, depending on array
         // dimensions
-        int nd = source.dimensionality();
-        if (target.dimensionality() != nd)
+        int nd = source.ndims();
+        if (target.ndims() != nd)
         {
             throw new RuntimeException("Target array must have same dimensionality as source array: " + nd);
         }
@@ -92,7 +92,7 @@ public final class BoxFilter extends AlgoStub implements ImageArrayOperator, Vec
     public void processScalarNd(ScalarArray<?> source, ScalarArray<?> target)
     {
         // get array size (for cropping)
-        int nd = source.dimensionality();
+        int nd = source.ndims();
         int[] sizes = source.size();
         
         // ensure box filter size is large enough 
@@ -554,7 +554,7 @@ public final class BoxFilter extends AlgoStub implements ImageArrayOperator, Vec
     private <N extends Numeric<N>> void processNumericNd(Array<N> source, Array<N> target)
     {
         // get array size (for cropping)
-        int nd = source.dimensionality();
+        int nd = source.ndims();
         int[] sizes = source.size();
         
         // ensure box filter size is large enough 

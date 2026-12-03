@@ -251,7 +251,7 @@ public interface ImageType
         {
             // Check adequacy of array type with image type
             Array<?> array = image.getData();
-            if (array.dimensionality() != 2)
+            if (array.ndims() != 2)
             {
                 throw new RuntimeException("Requires an image with array dimensionality equal to 2");
             }
@@ -844,7 +844,7 @@ public interface ImageType
         {
             // Check adequacy of array type with image type
             Array<?> array = image.getData();
-            if (array.dimensionality() != 2)
+            if (array.ndims() != 2)
             {
                 throw new RuntimeException("Requires an image with array dimensionality equal to 2");
             }
@@ -947,7 +947,7 @@ public interface ImageType
         {
             // Check adequacy of array type with image type
             Array<?> array = image.getData();
-            if (array.dimensionality() != 2)
+            if (array.ndims() != 2)
             {
                 throw new RuntimeException("Requires an image with array dimensionality equal to 2");
             }
@@ -1134,7 +1134,7 @@ public interface ImageType
 
     private static void checkDimensionalityIs2(Array<?> array)
     {
-        if (array.dimensionality() != 2)
+        if (array.ndims() != 2)
         {
             throw new RuntimeException("Requires an image with array dimensionality equal to 2");
         }

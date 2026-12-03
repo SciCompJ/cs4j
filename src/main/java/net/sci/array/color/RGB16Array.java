@@ -639,9 +639,9 @@ public interface RGB16Array extends IntVectorArray<RGB16,UInt16>, ColorArray<RGB
         }   
         
         @Override
-        public int dimensionality()
+        public int ndims()
         {
-            return array.dimensionality();
+            return array.ndims();
         }
 
         @Override

@@ -54,8 +54,8 @@ public class ArrayUtils
     public static final boolean isSameSize(Array<?> array1, Array<?> array2)
     {
         // first check dimensionality
-        int nd1 = array1.dimensionality();
-        if (array2.dimensionality() != nd1) return false;
+        int nd1 = array1.ndims();
+        if (array2.ndims() != nd1) return false;
         
         // check each dimension successively
         for (int d = 0; d < nd1; d++)
@@ -78,11 +78,11 @@ public class ArrayUtils
      *            the second array to check
      * @return true if both arrays have same number of dimensions
      * 
-     * @see Array#dimensionality()
+     * @see Array#ndims()
      */
     public static final boolean isSameDimensionality(Array<?> array1, Array<?> array2)
     {
-        return array1.dimensionality() == array2.dimensionality();
+        return array1.ndims() == array2.ndims();
     }
     
     /**
@@ -103,8 +103,8 @@ public class ArrayUtils
     public static final <T> void copy(Array<? extends T> source, Array<? super T> target, int[] offset)
     {
         // dimensionality of source array
-        int nd = source.dimensionality();
-        int nd2 = target.dimensionality();
+        int nd = source.ndims();
+        int nd2 = target.ndims();
         
         // initializes a default target position from the offset
         int[] pos2 = new int[nd2];

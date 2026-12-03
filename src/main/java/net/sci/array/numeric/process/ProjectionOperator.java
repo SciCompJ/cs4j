@@ -91,7 +91,7 @@ public abstract class ProjectionOperator extends AlgoStub implements ScalarArray
     protected int[] computeOutputArrayDimensions(Array<?> array)
     {
         // number of dimensions of new array
-        int nd = array.dimensionality();
+        int nd = array.ndims();
         
         // check validity of input
         if (dim >= nd)

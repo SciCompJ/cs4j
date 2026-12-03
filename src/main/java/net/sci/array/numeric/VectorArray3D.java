@@ -255,7 +255,7 @@ public abstract class VectorArray3D<V extends Vector<V, S>, S extends Scalar<S>>
         protected Wrapper(VectorArray<V,S> array)
         {
             super(0, 0, 0);
-            if (array.dimensionality() < 3)
+            if (array.ndims() < 3)
             {
                 throw new IllegalArgumentException("Requires an array with at least three dimensions");
             }

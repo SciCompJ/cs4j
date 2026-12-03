@@ -143,7 +143,7 @@ public class SlicedInt16Array3D extends Int16Array3D
         // check slices dimensionality
         for (Int16Array slice : slices)
         {
-            if (slice.dimensionality() < 2)
+            if (slice.ndims() < 2)
             {
                 throw new IllegalArgumentException("Slices must have two dimensions");
             }

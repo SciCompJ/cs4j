@@ -289,7 +289,7 @@ public abstract class Array3D<T> implements Array<T>
 	 * @see net.sci.array.Array#dimensionality()
 	 */
 	@Override
-	public int dimensionality()
+	public int ndims()
 	{
 		return 3;
 	}
@@ -432,7 +432,7 @@ public abstract class Array3D<T> implements Array<T>
         protected Wrapper(Array<T> array)
         {
             super(0, 0, 0);
-            if (array.dimensionality() < 3)
+            if (array.ndims() < 3)
             {
                 throw new IllegalArgumentException("Requires an array with at least three dimensions");
             }

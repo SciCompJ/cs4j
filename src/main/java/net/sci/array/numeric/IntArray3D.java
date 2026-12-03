@@ -241,7 +241,7 @@ public abstract class IntArray3D<I extends Int<I>> extends ScalarArray3D<I> impl
         public Wrapper(IntArray<I> array)
         {
             super(0, 0, 0);
-            if (array.dimensionality() != 3)
+            if (array.ndims() != 3)
             {
                 throw new IllegalArgumentException("Requires an array of dimensionality equal to 3.");
             }

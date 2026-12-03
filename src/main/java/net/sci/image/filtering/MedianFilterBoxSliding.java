@@ -41,8 +41,8 @@ public class MedianFilterBoxSliding extends AlgoStub implements ScalarArrayOpera
     
     public void processScalar(ScalarArray<?> source, ScalarArray<?> target)
     {
-        int nd1 = source.dimensionality();
-        int nd2 = target.dimensionality();
+        int nd1 = source.ndims();
+        int nd2 = target.ndims();
         if (nd1 != nd2)
         {
             throw new IllegalArgumentException("Both arrays must have the same dimensionality");

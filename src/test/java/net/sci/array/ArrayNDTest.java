@@ -25,7 +25,7 @@ public class ArrayNDTest
         int[] dims2 = new int[]{6, 5, 4, 3};
         Array<String> res = array.newInstance(dims2);
         assertNotNull(res);
-        assertEquals(4, res.dimensionality());
+        assertEquals(4, res.ndims());
         for (int i = 0; i < 4; i++)
         {
             assertEquals(dims2[i], res.size(i));

@@ -29,7 +29,7 @@ public class Float32ArrayTest
         Float32Array array32 = Float32Array.convert(array);
         
         // array size should not change
-        assertEquals(2, array32.dimensionality());
+        assertEquals(2, array32.ndims());
         assertEquals(8, array32.size(0));
         assertEquals(6, array32.size(1));
         
@@ -52,7 +52,7 @@ public class Float32ArrayTest
         Float32Array array32 = Float32Array.wrap(array);
         
         // array size should not change
-        assertEquals(2, array32.dimensionality());
+        assertEquals(2, array32.ndims());
         assertEquals(8, array32.size(0));
         assertEquals(6, array32.size(1));
         

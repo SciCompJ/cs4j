@@ -88,7 +88,7 @@ public interface Geometry2D extends Geometry
      * @return a dimensionality value equals to 2.
      */
     @Override
-    public default int dimensionality()
+    public default int ndims()
     {
         return 2;
     }

@@ -128,9 +128,9 @@ public class UInt8ArrayRGB8View implements RGB8Array, Array.View<RGB8>
     }
 
     @Override
-    public int dimensionality()
+    public int ndims()
     {
-        return baseArray.dimensionality();
+        return baseArray.ndims();
     }
 
 }

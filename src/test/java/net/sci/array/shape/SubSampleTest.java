@@ -33,7 +33,7 @@ public class SubSampleTest
         Array<?> res = sampler.process(array);
         
         assertTrue(res instanceof UInt8Array);
-        assertEquals(2, res.dimensionality());
+        assertEquals(2, res.ndims());
         int[] dims = res.size();
         assertEquals(5, dims[0]);
         assertEquals(5, dims[1]);
@@ -51,7 +51,7 @@ public class SubSampleTest
         Array<?> res = sampler.process(array);
         
         assertTrue(res instanceof UInt16Array);
-        assertEquals(3, res.dimensionality());
+        assertEquals(3, res.ndims());
         int[] dims = res.size();
         assertEquals(5, dims[0]);
         assertEquals(4, dims[1]);
@@ -70,7 +70,7 @@ public class SubSampleTest
         Array<?> res = sampler.createView(array);
         
         assertTrue(res instanceof UInt8Array);
-        assertEquals(2, res.dimensionality());
+        assertEquals(2, res.ndims());
         int[] dims = res.size();
         assertEquals(5, dims[0]);
         assertEquals(5, dims[1]);
@@ -88,7 +88,7 @@ public class SubSampleTest
         Array<?> res = sampler.createView(array);
         
         assertTrue(res instanceof UInt16Array);
-        assertEquals(3, res.dimensionality());
+        assertEquals(3, res.ndims());
         int[] dims = res.size();
         assertEquals(5, dims[0]);
         assertEquals(4, dims[1]);

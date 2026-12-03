@@ -66,7 +66,7 @@ public class ValueThreshold extends AlgoStub implements ImageArrayOperator, Scal
 
 	public void processScalar(ScalarArray<?> source, BinaryArray target)
 	{
-	    switch (source.dimensionality())
+	    switch (source.ndims())
 	    {
             case 2:
             {

@@ -59,7 +59,7 @@ public class Rotate90 extends AlgoStub implements ArrayOperator
     @Override
     public <T> Array<?> process(Array<T> array)
     {
-        if (array.dimensionality() == 2)
+        if (array.ndims() == 2)
         {
             return process2d(Array2D.wrap(array));
         }
@@ -133,7 +133,7 @@ public class Rotate90 extends AlgoStub implements ArrayOperator
 	
     public <T> Array<?> createView(Array<T> array)
     {
-        if (array.dimensionality() != 2)
+        if (array.ndims() != 2)
         {
             throw new IllegalArgumentException("Requires a 2D array");
         }
@@ -171,6 +171,6 @@ public class Rotate90 extends AlgoStub implements ArrayOperator
 	@Override
 	public boolean canProcess(Array<?> array)
 	{
-		return array.dimensionality() == 2;
+		return array.ndims() == 2;
 	}
 }

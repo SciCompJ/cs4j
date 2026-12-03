@@ -523,9 +523,9 @@ public interface Float32VectorArray extends VectorArray<Float32Vector, Float32>
         }
 
         @Override
-        public int dimensionality()
+        public int ndims()
         {
-            return array.dimensionality();
+            return array.ndims();
         }
     }
 }

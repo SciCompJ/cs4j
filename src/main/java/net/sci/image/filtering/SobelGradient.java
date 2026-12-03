@@ -34,8 +34,8 @@ public class SobelGradient extends AlgoStub implements ImageArrayOperator
 
     public double processScalar(ScalarArray<?> source, VectorArray<?,?> target)
     {
-        int nd1 = source.dimensionality();
-        int nd2 = target.dimensionality();
+        int nd1 = source.ndims();
+        int nd2 = target.ndims();
         if (nd1 != nd2)
         {
             throw new IllegalArgumentException("Both arrays must have the same dimensionality");
@@ -220,13 +220,13 @@ public class SobelGradient extends AlgoStub implements ImageArrayOperator
 
     private VectorArray<?,?> createEmptyOutputArray(Array<?> array)
     {
-        if (array.dimensionality() == 2 && array.sampleElement() instanceof Scalar<?>)
+        if (array.ndims() == 2 && array.sampleElement() instanceof Scalar<?>)
         {
             int size0 = array.size(0);
             int size1 = array.size(1);
             return Float32VectorArray2D.create(size0, size1, 2);
         }
-        else if (array.dimensionality() == 3 && array.sampleElement() instanceof Scalar<?>)
+        else if (array.ndims() == 3 && array.sampleElement() instanceof Scalar<?>)
         {
             int size0 = array.size(0);
             int size1 = array.size(1);

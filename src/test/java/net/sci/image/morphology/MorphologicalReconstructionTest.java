@@ -132,7 +132,7 @@ public class MorphologicalReconstructionTest
         
         Array<?> res = MorphologicalReconstruction.fillHoles(array);
 
-        assertEquals(res.dimensionality(), 2);
+        assertEquals(res.ndims(), 2);
         assertEquals(res.size(0), array.size(0));
         assertEquals(res.size(1), array.size(1));
         assertEquals(res.elementClass(), UInt8.class);
@@ -185,7 +185,7 @@ public class MorphologicalReconstructionTest
         
         Array<?> res = MorphologicalReconstruction.fillHoles(array);
 
-        assertEquals(res.dimensionality(), 3);
+        assertEquals(res.ndims(), 3);
         assertEquals(res.size(0), array.size(0));
         assertEquals(res.size(1), array.size(1));
         assertEquals(res.size(2), array.size(2));
@@ -244,7 +244,7 @@ public class MorphologicalReconstructionTest
         
         Array<?> res = MorphologicalReconstruction.fillHoles(array);
 
-        assertEquals(res.dimensionality(), nd);
+        assertEquals(res.ndims(), nd);
         assertEquals(res.size(0), array.size(0));
         assertEquals(res.size(1), array.size(1));
         assertEquals(res.size(2), array.size(2));
@@ -309,7 +309,7 @@ public class MorphologicalReconstructionTest
         
         Array<?> res = MorphologicalReconstruction.fillHoles(array);
 
-        assertEquals(res.dimensionality(), nd);
+        assertEquals(res.ndims(), nd);
         assertEquals(res.size(0), array.size(0));
         assertEquals(res.size(1), array.size(1));
         assertEquals(res.size(2), array.size(2));
@@ -372,7 +372,7 @@ public class MorphologicalReconstructionTest
         
         Array<?> res = MorphologicalReconstruction.fillHoles(array);
 
-        assertEquals(res.dimensionality(), 2);
+        assertEquals(res.ndims(), 2);
         assertEquals(res.size(0), array.size(0));
         assertEquals(res.size(1), array.size(1));
         assertEquals(res.elementClass(), Float32.class);

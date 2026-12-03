@@ -45,7 +45,7 @@ public class Squeeze extends AlgoStub implements ArrayOperator
     @Override
     public <T> Array<T> process(Array<T> array)
     {
-        int nd = array.dimensionality();
+        int nd = array.ndims();
         int[] dims = array.size();
         
         // identify the dimensions that need to be retained

@@ -29,7 +29,7 @@ public class UInt16ArrayTest
         UInt16Array array16 = UInt16Array.convert(array);
         
         // array size should not change
-        assertEquals(2, array16.dimensionality());
+        assertEquals(2, array16.ndims());
         assertEquals(8, array16.size(0));
         assertEquals(6, array16.size(1));
         
@@ -52,7 +52,7 @@ public class UInt16ArrayTest
         UInt16Array array16 = UInt16Array.wrap(array);
         
         // array size should not change
-        assertEquals(2, array16.dimensionality());
+        assertEquals(2, array16.ndims());
         assertEquals(8, array16.size(0));
         assertEquals(6, array16.size(1));
         

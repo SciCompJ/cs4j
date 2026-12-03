@@ -19,7 +19,7 @@ public class ConnectivityTest
     public final void testCreateOrtho_D2()
     {
         Connectivity conn = Connectivity.createOrtho(2);
-        assertEquals(2, conn.dimensionality());
+        assertEquals(2, conn.ndims());
         assertEquals(4, conn.offsets().size());
     }
     
@@ -30,7 +30,7 @@ public class ConnectivityTest
     public final void testCreateOrtho_D3()
     {
         Connectivity conn = Connectivity.createOrtho(3);
-        assertEquals(3, conn.dimensionality());
+        assertEquals(3, conn.ndims());
         assertEquals(6, conn.offsets().size());
     }
     
@@ -41,7 +41,7 @@ public class ConnectivityTest
     public final void testCreateOrtho_D4()
     {
         Connectivity conn = Connectivity.createOrtho(4);
-        assertEquals(4, conn.dimensionality());
+        assertEquals(4, conn.ndims());
         assertEquals(8, conn.offsets().size());
     }
     
@@ -55,7 +55,7 @@ public class ConnectivityTest
         
         Connectivity res = Connectivity.convertDimensionality(conn, 2);
         
-        assertEquals(2, res.dimensionality());
+        assertEquals(2, res.ndims());
         assertEquals(4, res.offsets().size());
     }
 
@@ -69,7 +69,7 @@ public class ConnectivityTest
         
         Connectivity res = Connectivity.convertDimensionality(conn, 2);
         
-        assertEquals(2, res.dimensionality());
+        assertEquals(2, res.ndims());
         assertEquals(8, res.offsets().size());
     }
 
@@ -83,7 +83,7 @@ public class ConnectivityTest
         
         Connectivity res = Connectivity.convertDimensionality(conn, 3);
         
-        assertEquals(3, res.dimensionality());
+        assertEquals(3, res.ndims());
         assertEquals(4, res.offsets().size());
     }
 
@@ -97,7 +97,7 @@ public class ConnectivityTest
         
         Connectivity res = Connectivity.convertDimensionality(conn, 3);
         
-        assertEquals(3, res.dimensionality());
+        assertEquals(3, res.ndims());
         assertEquals(8, res.offsets().size());
     }
 
@@ -111,7 +111,7 @@ public class ConnectivityTest
         
         Connectivity res = Connectivity.convertDimensionality(conn, 3);
         
-        assertEquals(3, res.dimensionality());
+        assertEquals(3, res.ndims());
         assertEquals(6, res.offsets().size());
     }
 
@@ -125,7 +125,7 @@ public class ConnectivityTest
         
         Connectivity res = Connectivity.convertDimensionality(conn, 4);
         
-        assertEquals(4, res.dimensionality());
+        assertEquals(4, res.ndims());
         assertEquals(26, res.offsets().size());
     }
 

@@ -34,7 +34,7 @@ public class FlipTest
 		Flip flipX = new Flip(0);
 		Array<?> resFlip= flipX.process(array);
 		
-		assertEquals(2, resFlip.dimensionality());
+		assertEquals(2, resFlip.ndims());
 		assertEquals(sizeX, resFlip.size(0));
 		assertEquals(sizeY, resFlip.size(1));
 		
@@ -56,7 +56,7 @@ public class FlipTest
 		UInt8Array2D resFlip = array.duplicate();
 		flipX.process(array, resFlip);
 		
-		assertEquals(2, resFlip.dimensionality());
+		assertEquals(2, resFlip.ndims());
 		assertEquals(sizeX, resFlip.size(0));
 		assertEquals(sizeY, resFlip.size(1));
 		
@@ -77,7 +77,7 @@ public class FlipTest
         Flip flipY = new Flip(1);
         Array<?> resFlip = flipY.process(array);
         
-        assertEquals(2, resFlip.dimensionality());
+        assertEquals(2, resFlip.ndims());
         assertEquals(sizeX, resFlip.size(0));
         assertEquals(sizeY, resFlip.size(1));
         
@@ -105,7 +105,7 @@ public class FlipTest
         Flip flip = new Flip(0);
         Array<?> resFlip = flip.process(array);
         
-        assertEquals(2, resFlip.dimensionality());
+        assertEquals(2, resFlip.ndims());
         assertEquals(dims[0], resFlip.size(0));
         assertEquals(dims[1], resFlip.size(1));
         
@@ -135,7 +135,7 @@ public class FlipTest
         Flip flip = new Flip(2);
         Array<?> resFlip = flip.process(array);
         
-        assertEquals(4, resFlip.dimensionality());
+        assertEquals(4, resFlip.ndims());
         assertEquals(dims[0], resFlip.size(0));
         assertEquals(dims[1], resFlip.size(1));
         assertEquals(dims[2], resFlip.size(2));
@@ -160,7 +160,7 @@ public class FlipTest
 		UInt8Array2D resFlip = array.duplicate();
 		flipY.process(array, resFlip);
 		
-		assertEquals(2, resFlip.dimensionality());
+		assertEquals(2, resFlip.ndims());
 		assertEquals(sizeX, resFlip.size(0));
 		assertEquals(sizeY, resFlip.size(1));
 		
@@ -181,7 +181,7 @@ public class FlipTest
         Flip flipX = new Flip(0);
         Array<?> resFlip = flipX.createView(array);
         
-        assertEquals(2, resFlip.dimensionality());
+        assertEquals(2, resFlip.ndims());
         assertEquals(sizeX, resFlip.size(0));
         assertEquals(sizeY, resFlip.size(1));
         
@@ -210,7 +210,7 @@ public class FlipTest
         Flip flipX = new Flip(0);
         Array<?> resFlip = flipX.createView(array);
         
-        assertEquals(2, resFlip.dimensionality());
+        assertEquals(2, resFlip.ndims());
         assertEquals(sizeX, resFlip.size(0));
         assertEquals(sizeY, resFlip.size(1));
         

@@ -48,8 +48,8 @@ public class GradientFilter extends AlgoStub implements ImageArrayOperator
 
     public void processScalar(ScalarArray<?> source, VectorArray<?,?> target)
     {
-        int nd1 = source.dimensionality();
-        int nd2 = target.dimensionality();
+        int nd1 = source.ndims();
+        int nd2 = target.ndims();
         if (nd1 != nd2)
         {
             throw new IllegalArgumentException("Both arrays must have the same dimensionality");
@@ -222,13 +222,13 @@ public class GradientFilter extends AlgoStub implements ImageArrayOperator
             throw new RuntimeException("Can not process arrays with elements of class: " + array.getClass());
         }
         
-        if (array.dimensionality() == 2)
+        if (array.ndims() == 2)
         {
             int size0 = array.size(0);
             int size1 = array.size(1);
             return Float32VectorArray2D.create(size0, size1, 2);
         }
-        else if (array.dimensionality() == 3)
+        else if (array.ndims() == 3)
         {
             int size0 = array.size(0);
             int size1 = array.size(1);
@@ -237,7 +237,7 @@ public class GradientFilter extends AlgoStub implements ImageArrayOperator
         }
         else
         {
-            throw new RuntimeException("Can not process arrays with dimension " + array.dimensionality());
+            throw new RuntimeException("Can not process arrays with dimension " + array.ndims());
         }
     }
 

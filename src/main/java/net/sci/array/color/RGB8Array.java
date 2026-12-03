@@ -847,9 +847,9 @@ public interface RGB8Array extends IntVectorArray<RGB8,UInt8>, ColorArray<RGB8>
         }
         
         @Override
-        public int dimensionality()
+        public int ndims()
         {
-            return array.dimensionality();
+            return array.ndims();
         }
 
         @Override

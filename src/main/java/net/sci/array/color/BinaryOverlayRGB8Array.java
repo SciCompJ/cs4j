@@ -254,9 +254,9 @@ public class BinaryOverlayRGB8Array implements RGB8Array, Array.View<RGB8>
     }
     
     @Override
-    public int dimensionality()
+    public int ndims()
     {
-        return wrappedArray.dimensionality();
+        return wrappedArray.ndims();
     }
 
     @Override

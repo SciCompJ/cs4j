@@ -29,7 +29,7 @@ public class ErosionTest
         Array<?> res = new Erosion(strel).process(array);
         
         assertTrue(res instanceof RGB8Array2D);
-        assertEquals(2, res.dimensionality());
+        assertEquals(2, res.ndims());
         assertEquals(14, res.size(0));
         assertEquals(14, res.size(1));
         
@@ -77,7 +77,7 @@ public class ErosionTest
         Array<String> res = (Array<String>) new Erosion(strel).process(array);
 //        Array2D.wrap(res).printContent(System.out, " %7s");
         
-        assertEquals(2, res.dimensionality());
+        assertEquals(2, res.ndims());
         assertEquals(array.size(0), res.size(0));
         assertEquals(array.size(1), res.size(1));
         

@@ -42,11 +42,11 @@ public abstract class AutoThreshold extends AlgoStub implements ImageArrayOperat
     	
     	// apply threshold, by switching process according to dimension in order to monitor progress 
         this.fireStatusChanged(this, "Apply threshold");
-        if (source.dimensionality() == 2 && target.dimensionality() == 2)
+        if (source.ndims() == 2 && target.ndims() == 2)
         {
             applyThreshold_2d(ScalarArray2D.wrapScalar2d(source), threshold, BinaryArray2D.wrap(target));
         }
-        else if (source.dimensionality() == 3 && target.dimensionality() == 3)
+        else if (source.ndims() == 3 && target.ndims() == 3)
         {
             applyThreshold_3d(ScalarArray3D.wrapScalar3d(source), threshold, BinaryArray3D.wrap(target));
         }

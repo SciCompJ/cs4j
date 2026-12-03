@@ -114,12 +114,12 @@ public class GeodesicDistanceTransform3DIntHybrid extends AlgoStub implements Ge
     public DistanceTransform.Result computeResult(BinaryArray marker, BinaryArray maskImage)
     {
         // TODO: should check int overflow
-        if (marker.dimensionality() != 3)
+        if (marker.ndims() != 3)
         {
             throw new RuntimeException("Requires marker array with dimensionality 3");
         }
         BinaryArray3D marker3d = BinaryArray3D.wrap(marker);
-        if (maskImage.dimensionality() != 3)
+        if (maskImage.ndims() != 3)
         {
             throw new RuntimeException("Requires mask array with dimensionality 3");
         }

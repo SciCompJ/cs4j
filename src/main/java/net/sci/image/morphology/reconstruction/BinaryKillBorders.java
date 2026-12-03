@@ -124,11 +124,11 @@ public class BinaryKillBorders extends AlgoStub implements ArrayOperator
     @Override
     public <T> BinaryArray process(Array<T> array)
     {
-        if (array instanceof BinaryArray && array.dimensionality() == 2)
+        if (array instanceof BinaryArray && array.ndims() == 2)
         {
             return processBinary2d(BinaryArray2D.wrap((BinaryArray) array));
         }
-        else if (array instanceof BinaryArray && array.dimensionality() == 3)
+        else if (array instanceof BinaryArray && array.ndims() == 3)
         {
             return processBinary3d(BinaryArray3D.wrap((BinaryArray) array));
         }
@@ -140,6 +140,6 @@ public class BinaryKillBorders extends AlgoStub implements ArrayOperator
     
     public boolean canProcess(Array<?> array)
     {
-        return array instanceof BinaryArray && (array.dimensionality() == 2 || array.dimensionality() == 3);
+        return array instanceof BinaryArray && (array.ndims() == 2 || array.ndims() == 3);
     }
 }

@@ -211,11 +211,11 @@ public class LogicalBinaryOperator extends AlgoStub
     {
         checkSameSize(array1, array2);
         
-        if (array1.dimensionality() == 2)
+        if (array1.ndims() == 2)
         {
             return process2d(BinaryArray2D.wrap(array1), BinaryArray2D.wrap(array2));
         }
-        else if (array1.dimensionality() == 3)
+        else if (array1.ndims() == 3)
         {
             return process3d(BinaryArray3D.wrap(array1), BinaryArray3D.wrap(array2));
         }
@@ -245,11 +245,11 @@ public class LogicalBinaryOperator extends AlgoStub
         checkSameSize(array1, array2);
         checkSameSize(array1, output);
         
-        if (array1.dimensionality() == 2)
+        if (array1.ndims() == 2)
         {
             return process2d(BinaryArray2D.wrap(array1), BinaryArray2D.wrap(array2), BinaryArray2D.wrap(output));
         }
-        else if (array1.dimensionality() == 3)
+        else if (array1.ndims() == 3)
         {
             return process3d(BinaryArray3D.wrap(array1), BinaryArray3D.wrap(array2), BinaryArray3D.wrap(output));
         }

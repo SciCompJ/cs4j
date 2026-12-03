@@ -434,7 +434,7 @@ public class BinaryErosion extends BinaryMorphologicalFilter
     @Override
     public BinaryArray processBinary(BinaryArray array)
     {
-        int nd = array.dimensionality();
+        int nd = array.ndims();
         return switch (nd)
         {
             case 2 -> processBinary2d(BinaryArray2D.wrap(array));

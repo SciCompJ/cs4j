@@ -34,7 +34,7 @@ public class ScalarArrayOperatorTest
         Array<?> res = op.process(array);
         
         assertTrue(res.elementInstanceOf(Scalar.class));
-        assertEquals(2, res.dimensionality());
+        assertEquals(2, res.ndims());
         assertEquals(array.size(0), res.size(0));
         assertEquals(array.size(1), res.size(1));
         
@@ -60,7 +60,7 @@ public class ScalarArrayOperatorTest
         Array<?> res = op.process(array);
         
         assertTrue(res.elementInstanceOf(Scalar.class));
-        assertEquals(2, res.dimensionality());
+        assertEquals(2, res.ndims());
         assertEquals(array.size(0), res.size(0));
         assertEquals(array.size(1), res.size(1));
         

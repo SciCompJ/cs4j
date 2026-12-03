@@ -94,7 +94,7 @@ public class MathBinaryOperator extends AlgoStub
     {
         checkSameSize(array1, array2);
         checkSameSize(array1, output);
-        int nd = array1.dimensionality();
+        int nd = array1.ndims();
         
         // first dispatch processing depending on element class of first array
         if (array1.elementInstanceOf(Scalar.class))
@@ -195,7 +195,7 @@ public class MathBinaryOperator extends AlgoStub
         
         // dispatch processing according to dimension,
         // making it possible to track progress
-        return switch (array1.dimensionality())
+        return switch (array1.ndims())
         {
             case 2 -> processScalar2d(ScalarArray2D.wrapScalar2d(array1), ScalarArray2D.wrapScalar2d(array2), ScalarArray2D.wrapScalar2d(output));
             case 3 -> processScalar3d(ScalarArray3D.wrapScalar3d(array1), ScalarArray3D.wrapScalar3d(array2), ScalarArray3D.wrapScalar3d(output));

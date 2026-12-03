@@ -64,7 +64,7 @@ public class PermuteDimensionsTest
         PermuteDimensions permDims = new PermuteDimensions(new int[] {2, 0, 1});
         Array<?> view = permDims.createView(array);
         
-        assertEquals(3, view.dimensionality());
+        assertEquals(3, view.ndims());
         assertEquals(3, view.size(0));
         assertEquals(5, view.size(1));
         assertEquals(4, view.size(2));

@@ -75,7 +75,7 @@ public class MinProjection extends ProjectionOperator
     public <C> void process(Array<? extends C> source, Array<? super C> target, Comparator<C> comparator)
     {
         // create position pointer for source image
-        int nd = source.dimensionality();
+        int nd = source.ndims();
         int[] srcPos = new int[nd];
         
         int indMax = source.size(this.dim);
@@ -112,7 +112,7 @@ public class MinProjection extends ProjectionOperator
     public void processScalar(ScalarArray<?> source, ScalarArray<?> target)
     {
         // create position pointer for source image
-        int nd = source.dimensionality();
+        int nd = source.ndims();
         int[] srcPos = new int[nd];
         
         int indMax = source.size(this.dim);

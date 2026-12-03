@@ -56,11 +56,11 @@ public class RegionAdjacencies
             throw new IllegalArgumentException("Requires an image containing an instance of IntArray");
         }
          
-        if (array.dimensionality() == 2)
+        if (array.ndims() == 2)
         {
             return computeAdjacencies(IntArray2D.wrap((IntArray<?>) array));
         }
-        else if (array.dimensionality() == 3)
+        else if (array.ndims() == 3)
         {
             return computeAdjacencies(IntArray3D.wrap((IntArray<?>) array));
         }

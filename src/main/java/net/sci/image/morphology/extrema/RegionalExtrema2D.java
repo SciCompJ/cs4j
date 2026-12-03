@@ -237,7 +237,7 @@ public class RegionalExtrema2D extends AlgoStub implements ImageArrayOperator, S
     public BinaryArray2D processScalar(ScalarArray<?> array)
     {
         // check input validity
-        if (array.dimensionality() != 2)
+        if (array.ndims() != 2)
         {
             throw new RuntimeException("Requires a 2-dimensional array as input");
         }

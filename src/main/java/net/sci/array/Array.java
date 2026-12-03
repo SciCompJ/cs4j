@@ -324,7 +324,7 @@ public interface Array<T> extends Iterable<T>, Dimensional
      * 
      * @return the dimensionality of the array
      */
-    public int dimensionality();
+    public int ndims();
     
     /**
      * Allows to iterate over positions in array.
@@ -366,8 +366,8 @@ public interface Array<T> extends Iterable<T>, Dimensional
     public default boolean containsPosition(int[] pos)
     {
         // check dimensionality
-        int nd = this.dimensionality();
-        if (pos.length != this.dimensionality()) return false;
+        int nd = this.ndims();
+        if (pos.length != this.ndims()) return false;
         
         // check bounds
         for (int d = 0; d < nd; d++)
@@ -390,7 +390,7 @@ public interface Array<T> extends Iterable<T>, Dimensional
         {
             PositionIterator iter = PositionIterator.of(Array.this);
             // keep an array of coordinates to avoid repetitive allocation of array
-            int[] pos = new int[dimensionality()];
+            int[] pos = new int[ndims()];
 
             @Override
             public boolean hasNext()
@@ -483,7 +483,7 @@ public interface Array<T> extends Iterable<T>, Dimensional
          * @see net.sci.array.Array#dimensionality()
          */
         @Override
-        public int dimensionality()
+        public int ndims()
         {
             return newDims.length;
         }

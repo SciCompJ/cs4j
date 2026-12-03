@@ -36,7 +36,7 @@ public class GradientFilterTest
         @SuppressWarnings({ "unchecked", "rawtypes" })
         VectorArray2D<?,?> res = (VectorArray2D<?, ?>) VectorArray2D.wrap(VectorArray.wrap((Array<Vector>) res0));
         
-        assertEquals(2, res.dimensionality());
+        assertEquals(2, res.ndims());
         assertEquals(array.size(0), res.size(0));
         assertEquals(array.size(1), res.size(1));
         
@@ -64,7 +64,7 @@ public class GradientFilterTest
         @SuppressWarnings({ "unchecked", "rawtypes" })
         VectorArray3D<?,?> res3d = (VectorArray3D<?, ?>) VectorArray3D.wrap(VectorArray.wrap((Array<Vector>) res));
         
-        assertEquals(3, res3d.dimensionality());
+        assertEquals(3, res3d.ndims());
         assertEquals(array.size(0), res3d.size(0));
         assertEquals(array.size(1), res3d.size(1));
         assertEquals(array.size(2), res3d.size(2));

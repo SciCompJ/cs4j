@@ -107,9 +107,9 @@ public class ScalarArrayUInt8View implements UInt8Array, Array.View<UInt8>
      * @see net.sci.array.Array#dimensionality()
      */
     @Override
-    public int dimensionality()
+    public int ndims()
     {
-        return array.dimensionality();
+        return array.ndims();
     }
 
     /* (non-Javadoc)

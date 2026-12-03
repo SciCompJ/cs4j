@@ -106,7 +106,7 @@ public class ScalarToBinary extends AlgoStub implements ScalarArrayOperator
     public BinaryArray processScalar(ScalarArray<?> array)
     {
         // Dispatch to specialized methods depending on array dimensionality
-        switch (array.dimensionality())
+        switch (array.ndims())
         {
             case 2:
             {

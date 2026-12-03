@@ -127,7 +127,7 @@ public class FiniteDifferences extends AlgoStub implements ArrayOperator
         checkArrayDimensions(source, target);
 
         // allocate array for positioning in source array
-        int nd = target.dimensionality();
+        int nd = target.ndims();
         int[] srcPos = new int[nd];
         
         int posMax = target.size(dim) - 1;
@@ -153,11 +153,11 @@ public class FiniteDifferences extends AlgoStub implements ArrayOperator
     private void checkArrayDimensions(ScalarArray<?> source, ScalarArray<?> target)
     {
         // check dimensionality of inputs
-        if (source.dimensionality() <= dim)
+        if (source.ndims() <= dim)
         {
             throw new IllegalArgumentException("Source array must have dimensionality at least equal to " + (dim+1));
         }
-        if (target.dimensionality() <= dim)
+        if (target.ndims() <= dim)
         {
             throw new IllegalArgumentException("Target array must have dimensionality at least equal to " + (dim+1));
         }

@@ -201,7 +201,7 @@ public abstract class Float64Array2D extends ScalarArray2D<Float64> implements F
         public Wrapper(Float64Array array)
         {
             super(0, 0);
-            if (array.dimensionality() != 2)
+            if (array.ndims() != 2)
             {
                 throw new IllegalArgumentException("Requires an array of dimensionality equal to 2.");
             }

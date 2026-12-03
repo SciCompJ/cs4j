@@ -65,7 +65,7 @@ public class LabelImages
         int[][] bounds = labelBounds(labelMap, label);
         
         // Compute size of result, taking into account border
-        int nd = labelMap.dimensionality();
+        int nd = labelMap.ndims();
         int[] dims = new int[nd];
         for (int d = 0; d < nd; d++)
         {
@@ -92,7 +92,7 @@ public class LabelImages
     
     private static final <I extends Int<I>> int[][] labelBounds(IntArray<I> labelMap, int label)
     {
-        if (labelMap.dimensionality() == 2)
+        if (labelMap.ndims() == 2)
         {
             // Initialize label bounds
             int xmin = Integer.MAX_VALUE;
@@ -121,7 +121,7 @@ public class LabelImages
             }
             return new int[][] { { xmin, xmax }, { ymin, ymax } };
         }
-        else if (labelMap.dimensionality() == 3)
+        else if (labelMap.ndims() == 3)
         {
             // Initialize label bounds
             int xmin = Integer.MAX_VALUE;

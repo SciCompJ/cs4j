@@ -638,7 +638,7 @@ public interface UInt16Array extends IntArray<UInt16>
          * @see net.sci.array.Array#dimensionality()
          */
         @Override
-        public int dimensionality()
+        public int ndims()
         {
             return newDims.length;
         }

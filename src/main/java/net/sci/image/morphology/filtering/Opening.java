@@ -45,7 +45,7 @@ public class Opening extends MorphologicalFilter
     
     public ScalarArray<?> processScalar(ScalarArray<?> array)
     {
-        int nd = array.dimensionality();
+        int nd = array.ndims();
         if (nd == 2)
         {
             Strel2D strel2d = Strel2D.wrap(this.strel);

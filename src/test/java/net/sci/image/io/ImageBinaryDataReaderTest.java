@@ -27,7 +27,7 @@ public class ImageBinaryDataReaderTest
         UInt8Array array = reader.readUInt8Array(new int[]{4, 3});
         reader.close();
 
-        assertEquals(2, array.dimensionality());
+        assertEquals(2, array.ndims());
         assertEquals(4, array.size(0));
         assertEquals(3, array.size(1));
         
@@ -44,7 +44,7 @@ public class ImageBinaryDataReaderTest
         UInt8Array array = reader.readUInt8Array(new int[]{5, 4, 3});
         reader.close();
 
-        assertEquals(3, array.dimensionality());
+        assertEquals(3, array.ndims());
         assertEquals(5, array.size(0));
         assertEquals(4, array.size(1));
         assertEquals(3, array.size(2));
@@ -63,7 +63,7 @@ public class ImageBinaryDataReaderTest
         UInt16Array array = reader.readUInt16Array(new int[]{4, 3});
         reader.close();
 
-        assertEquals(2, array.dimensionality());
+        assertEquals(2, array.ndims());
         assertEquals(4, array.size(0));
         assertEquals(3, array.size(1));
         
@@ -81,7 +81,7 @@ public class ImageBinaryDataReaderTest
         UInt16Array array = reader.readUInt16Array(new int[]{4, 3});
         reader.close();
 
-        assertEquals(2, array.dimensionality());
+        assertEquals(2, array.ndims());
         assertEquals(4, array.size(0));
         assertEquals(3, array.size(1));
         
@@ -98,7 +98,7 @@ public class ImageBinaryDataReaderTest
         UInt16Array array = reader.readUInt16Array(new int[]{5, 4, 3});
         reader.close();
 
-        assertEquals(3, array.dimensionality());
+        assertEquals(3, array.ndims());
         assertEquals(5, array.size(0));
         assertEquals(4, array.size(1));
         assertEquals(3, array.size(2));
@@ -117,7 +117,7 @@ public class ImageBinaryDataReaderTest
         UInt16Array array = reader.readUInt16Array(new int[]{5, 4, 3});
         reader.close();
 
-        assertEquals(3, array.dimensionality());
+        assertEquals(3, array.ndims());
         assertEquals(5, array.size(0));
         assertEquals(4, array.size(1));
         assertEquals(3, array.size(2));
@@ -136,7 +136,7 @@ public class ImageBinaryDataReaderTest
         Int16Array array = reader.readInt16Array(new int[]{4, 3});
         reader.close();
 
-        assertEquals(2, array.dimensionality());
+        assertEquals(2, array.ndims());
         assertEquals(4, array.size(0));
         assertEquals(3, array.size(1));
         
@@ -154,7 +154,7 @@ public class ImageBinaryDataReaderTest
         Int16Array array = reader.readInt16Array(new int[]{4, 3});
         reader.close();
 
-        assertEquals(2, array.dimensionality());
+        assertEquals(2, array.ndims());
         assertEquals(4, array.size(0));
         assertEquals(3, array.size(1));
         
@@ -171,7 +171,7 @@ public class ImageBinaryDataReaderTest
         Int16Array array = reader.readInt16Array(new int[]{5, 4, 3});
         reader.close();
 
-        assertEquals(3, array.dimensionality());
+        assertEquals(3, array.ndims());
         assertEquals(5, array.size(0));
         assertEquals(4, array.size(1));
         assertEquals(3, array.size(2));
@@ -190,7 +190,7 @@ public class ImageBinaryDataReaderTest
         Int16Array array = reader.readInt16Array(new int[]{5, 4, 3});
         reader.close();
 
-        assertEquals(3, array.dimensionality());
+        assertEquals(3, array.ndims());
         assertEquals(5, array.size(0));
         assertEquals(4, array.size(1));
         assertEquals(3, array.size(2));
@@ -209,7 +209,7 @@ public class ImageBinaryDataReaderTest
         Int32Array array = reader.readInt32Array(new int[]{4, 3});
         reader.close();
 
-        assertEquals(2, array.dimensionality());
+        assertEquals(2, array.ndims());
         assertEquals(4, array.size(0));
         assertEquals(3, array.size(1));
         
@@ -226,7 +226,7 @@ public class ImageBinaryDataReaderTest
         Int32Array array = reader.readInt32Array(new int[]{4, 3});
         reader.close();
 
-        assertEquals(2, array.dimensionality());
+        assertEquals(2, array.ndims());
         assertEquals(4, array.size(0));
         assertEquals(3, array.size(1));
         
@@ -243,7 +243,7 @@ public class ImageBinaryDataReaderTest
         Int32Array array = reader.readInt32Array(new int[]{5, 4, 3});
         reader.close();
 
-        assertEquals(3, array.dimensionality());
+        assertEquals(3, array.ndims());
         assertEquals(5, array.size(0));
         assertEquals(4, array.size(1));
         assertEquals(3, array.size(2));
@@ -262,7 +262,7 @@ public class ImageBinaryDataReaderTest
         Int32Array array = reader.readInt32Array(new int[]{5, 4, 3});
         reader.close();
 
-        assertEquals(3, array.dimensionality());
+        assertEquals(3, array.ndims());
         assertEquals(5, array.size(0));
         assertEquals(4, array.size(1));
         assertEquals(3, array.size(2));
@@ -281,7 +281,7 @@ public class ImageBinaryDataReaderTest
         Float32Array array = reader.readFloat32Array(new int[]{4, 3});
         reader.close();
 
-        assertEquals(2, array.dimensionality());
+        assertEquals(2, array.ndims());
         assertEquals(4, array.size(0));
         assertEquals(3, array.size(1));
         
@@ -298,7 +298,7 @@ public class ImageBinaryDataReaderTest
         Float32Array array = reader.readFloat32Array(new int[]{4, 3});
         reader.close();
 
-        assertEquals(2, array.dimensionality());
+        assertEquals(2, array.ndims());
         assertEquals(4, array.size(0));
         assertEquals(3, array.size(1));
         
@@ -315,7 +315,7 @@ public class ImageBinaryDataReaderTest
         Float32Array array = reader.readFloat32Array(new int[]{5, 4, 3});
         reader.close();
 
-        assertEquals(3, array.dimensionality());
+        assertEquals(3, array.ndims());
         assertEquals(5, array.size(0));
         assertEquals(4, array.size(1));
         assertEquals(3, array.size(2));
@@ -334,7 +334,7 @@ public class ImageBinaryDataReaderTest
         Float32Array array = reader.readFloat32Array(new int[]{5, 4, 3});
         reader.close();
 
-        assertEquals(3, array.dimensionality());
+        assertEquals(3, array.ndims());
         assertEquals(5, array.size(0));
         assertEquals(4, array.size(1));
         assertEquals(3, array.size(2));
@@ -353,7 +353,7 @@ public class ImageBinaryDataReaderTest
         Float64Array array = reader.readFloat64Array(new int[]{4, 3});
         reader.close();
 
-        assertEquals(2, array.dimensionality());
+        assertEquals(2, array.ndims());
         assertEquals(4, array.size(0));
         assertEquals(3, array.size(1));
         
@@ -370,7 +370,7 @@ public class ImageBinaryDataReaderTest
         Float64Array array = reader.readFloat64Array(new int[]{4, 3});
         reader.close();
 
-        assertEquals(2, array.dimensionality());
+        assertEquals(2, array.ndims());
         assertEquals(4, array.size(0));
         assertEquals(3, array.size(1));
         
@@ -387,7 +387,7 @@ public class ImageBinaryDataReaderTest
         Float64Array array = reader.readFloat64Array(new int[]{5, 4, 3});
         reader.close();
 
-        assertEquals(3, array.dimensionality());
+        assertEquals(3, array.ndims());
         assertEquals(5, array.size(0));
         assertEquals(4, array.size(1));
         assertEquals(3, array.size(2));
@@ -406,7 +406,7 @@ public class ImageBinaryDataReaderTest
         Float64Array array = reader.readFloat64Array(new int[]{5, 4, 3});
         reader.close();
 
-        assertEquals(3, array.dimensionality());
+        assertEquals(3, array.ndims());
         assertEquals(5, array.size(0));
         assertEquals(4, array.size(1));
         assertEquals(3, array.size(2));

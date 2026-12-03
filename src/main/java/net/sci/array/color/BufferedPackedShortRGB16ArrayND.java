@@ -67,7 +67,7 @@ public class BufferedPackedShortRGB16ArrayND extends ArrayND<RGB16> implements R
     public int[] getSamples(int[] pos)
     {
         int[] res = new int[3];
-        int nd = this.dimensionality();
+        int nd = this.ndims();
         int[] pos2 = new int[nd+1];
         System.arraycopy(pos, 0, pos2, 0, nd);
         for (int c = 0; c < 3; c++)
@@ -85,7 +85,7 @@ public class BufferedPackedShortRGB16ArrayND extends ArrayND<RGB16> implements R
     @Override
     public int[] getSamples(int[] pos, int[] intValues)
     {
-        int nd = this.dimensionality();
+        int nd = this.ndims();
         int[] pos2 = new int[nd+1];
         System.arraycopy(pos, 0, pos2, 0, nd);
         for (int c = 0; c < 3; c++)
@@ -103,7 +103,7 @@ public class BufferedPackedShortRGB16ArrayND extends ArrayND<RGB16> implements R
     @Override
     public void setSamples(int[] pos, int[] intValues)
     {
-        int nd = this.dimensionality();
+        int nd = this.ndims();
         int[] pos2 = new int[nd+1];
         System.arraycopy(pos, 0, pos2, 0, nd);
         for (int c = 0; c < 3; c++)
@@ -119,7 +119,7 @@ public class BufferedPackedShortRGB16ArrayND extends ArrayND<RGB16> implements R
     @Override
     public int getSample(int[] pos, int channel)
     {
-        int nd = this.dimensionality();
+        int nd = this.ndims();
         int[] pos2 = new int[nd+1];
         System.arraycopy(pos, 0, pos2, 0, nd);
         pos2[nd] = channel;
@@ -132,7 +132,7 @@ public class BufferedPackedShortRGB16ArrayND extends ArrayND<RGB16> implements R
     @Override
     public void setSample(int[] pos, int channel, int intValue)
     {
-        int nd = this.dimensionality();
+        int nd = this.ndims();
         int[] pos2 = new int[nd+1];
         System.arraycopy(pos, 0, pos2, 0, nd);
         pos2[nd] = channel;
@@ -149,7 +149,7 @@ public class BufferedPackedShortRGB16ArrayND extends ArrayND<RGB16> implements R
     @Override
     public RGB16 get(int[] pos)
     {
-        int nd = this.dimensionality();
+        int nd = this.ndims();
         int[] pos2 = new int[nd+1];
         System.arraycopy(pos, 0, pos2, 0, nd);
         pos2[nd] = 0;
@@ -167,7 +167,7 @@ public class BufferedPackedShortRGB16ArrayND extends ArrayND<RGB16> implements R
     @Override
     public void set(int[] pos, RGB16 rgb)
     {
-        int nd = this.dimensionality();
+        int nd = this.ndims();
         int[] pos2 = new int[nd+1];
         System.arraycopy(pos, 0, pos2, 0, nd);
         pos2[nd] = 0;

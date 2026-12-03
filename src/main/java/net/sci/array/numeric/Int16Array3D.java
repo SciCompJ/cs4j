@@ -293,7 +293,7 @@ public abstract class Int16Array3D extends IntArray3D<Int16> implements Int16Arr
         public Wrapper(Int16Array array)
         {
             super(0, 0, 0);
-            if (array.dimensionality() != 3)
+            if (array.ndims() != 3)
             {
                 throw new IllegalArgumentException("Requires an array of dimensionality equal to 3.");
             }

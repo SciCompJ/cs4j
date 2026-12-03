@@ -38,7 +38,7 @@ public class ImageIOImageWriter implements ImageWriter
 	public void writeImage(Image image) throws IOException
 	{
 		Array<?> array = image.getData();
-		if (array.dimensionality() > 2)
+		if (array.ndims() > 2)
 		{
 			throw new IllegalArgumentException("Requires an array of dimensionality 2");
 		}

@@ -64,7 +64,7 @@ public class FileMappedUInt16Array3DTest
         FileMappedUInt16Array3D array = new FileMappedUInt16Array3D(fileName, 0, 6, 5, 4);
         UInt16Array2D slice = array.slice(0);
         
-        assertEquals(2, slice.dimensionality());
+        assertEquals(2, slice.ndims());
         assertEquals(6, slice.size(0));
         assertEquals(5, slice.size(1));
         
@@ -84,7 +84,7 @@ public class FileMappedUInt16Array3DTest
         FileMappedUInt16Array3D array = new FileMappedUInt16Array3D(fileName, 0, 6, 5, 4);
         UInt16Array2D slice = array.slice(3);
         
-        assertEquals(2, slice.dimensionality());
+        assertEquals(2, slice.ndims());
         assertEquals(6, slice.size(0));
         assertEquals(5, slice.size(1));
         
@@ -103,7 +103,7 @@ public class FileMappedUInt16Array3DTest
 
         FileMappedUInt16Array3D array = new FileMappedUInt16Array3D(fileName, 0, 6, 5, 4);
         
-        assertEquals(3, array.dimensionality());
+        assertEquals(3, array.ndims());
         assertEquals(6, array.size(0));
         assertEquals(5, array.size(1));
         assertEquals(4, array.size(2));
@@ -123,7 +123,7 @@ public class FileMappedUInt16Array3DTest
 
         FileMappedUInt16Array3D array = new FileMappedUInt16Array3D(fileName, 0, 6, 5, 4);
         
-        assertEquals(3, array.dimensionality());
+        assertEquals(3, array.ndims());
         assertEquals(6, array.size(0));
         assertEquals(5, array.size(1));
         assertEquals(4, array.size(2));

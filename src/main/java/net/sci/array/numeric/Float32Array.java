@@ -604,7 +604,7 @@ public interface Float32Array extends ScalarArray<Float32>
          * @see net.sci.array.Array#dimensionality()
          */
         @Override
-        public int dimensionality()
+        public int ndims()
         {
             return newDims.length;
         }

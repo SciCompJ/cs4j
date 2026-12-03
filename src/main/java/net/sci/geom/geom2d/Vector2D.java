@@ -563,7 +563,7 @@ public final class Vector2D implements Vector, Numeric<Vector2D>
 	 * Returns a dimensionality equals to 2.
 	 */
     @Override
-    public int dimensionality()
+    public int ndims()
     {
         return 2;
     }

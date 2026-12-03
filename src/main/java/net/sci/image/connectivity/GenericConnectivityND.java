@@ -37,7 +37,7 @@ public class GenericConnectivityND implements Connectivity
         int[] offset0 = new int[newDim];
 
         ArrayList<int[]> offsets = new ArrayList<int[]>();
-        int nd = Math.min(conn.dimensionality(), newDim);
+        int nd = Math.min(conn.ndims(), newDim);
         for (int[] offset : conn.offsets())
         {
             // create new 3D offset
@@ -122,7 +122,7 @@ public class GenericConnectivityND implements Connectivity
     }
 
     @Override
-    public int dimensionality()
+    public int ndims()
     {
         return this.nd;
     }

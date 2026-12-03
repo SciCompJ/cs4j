@@ -31,7 +31,7 @@ public class ScalarArray2DTest
         ScalarArray2D<?> array = ScalarArray2D.wrap(array0);
         
         assertTrue(array instanceof ScalarArray2D);
-        assertEquals(array.dimensionality(), 2);
+        assertEquals(array.ndims(), 2);
         assertEquals(array.size(0), 5);
         assertEquals(array.size(1), 4);
     }

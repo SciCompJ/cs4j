@@ -31,7 +31,7 @@ public class GaussianFilterTest
 
         Array<?> res = op.process(array);
         
-        assertEquals(array.dimensionality(), res.dimensionality());
+        assertEquals(array.ndims(), res.ndims());
         assertEquals(UInt8.class, res.elementClass());
         
         UInt8Array2D res2d = UInt8Array2D.wrap(UInt8Array.wrap(res));
@@ -58,7 +58,7 @@ public class GaussianFilterTest
 
         Array<?> res = op.process(array);
         
-        assertEquals(array.dimensionality(), res.dimensionality());
+        assertEquals(array.ndims(), res.ndims());
         assertEquals(UInt8.class, res.elementClass());
         
         UInt8Array3D res2d = UInt8Array3D.wrap(UInt8Array.wrap(res));

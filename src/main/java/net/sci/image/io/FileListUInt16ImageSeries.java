@@ -127,9 +127,9 @@ public class FileListUInt16ImageSeries extends UInt16Array3D
         {
             throw new RuntimeException("Requires an image containing UInt16 data, not " + sliceData.elementClass());
         }
-        if (sliceData.dimensionality() != 2)
+        if (sliceData.ndims() != 2)
         {
-            throw new RuntimeException("Requires an image containing array with dimensionality 2, not " + sliceData.dimensionality());
+            throw new RuntimeException("Requires an image containing array with dimensionality 2, not " + sliceData.ndims());
         }
         
         // keep data

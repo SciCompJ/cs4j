@@ -737,7 +737,7 @@ public class TiffImageWriter extends AlgoStub implements ImageWriter, AutoClosea
      */
     private void writeImageData(Array<?> array) throws IOException
     {
-        switch (array.dimensionality())
+        switch (array.ndims())
         {
             case 2 -> writeImageData2d(Array2D.wrap(array));
             case 3 -> 
@@ -754,7 +754,7 @@ public class TiffImageWriter extends AlgoStub implements ImageWriter, AutoClosea
             }
             default ->
             {
-                throw new RuntimeException("Unable to manage an array with dimensionality: " + array.dimensionality());
+                throw new RuntimeException("Unable to manage an array with dimensionality: " + array.ndims());
             }
         }
     }

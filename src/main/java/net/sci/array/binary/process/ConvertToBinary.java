@@ -59,11 +59,11 @@ public class ConvertToBinary extends AlgoStub implements ArrayOperator
         ScalarArray<?> scalarArray = (ScalarArray<?>) array;
         
         // use specialized methods for 2D or 3D arrays
-        if (scalarArray.dimensionality() == 2)
+        if (scalarArray.ndims() == 2)
         {
             return process2d(ScalarArray2D.wrapScalar2d(scalarArray));
         }
-        else if (scalarArray.dimensionality() == 3)
+        else if (scalarArray.ndims() == 3)
         {
             return process3d(ScalarArray3D.wrapScalar3d(scalarArray));
         }

@@ -296,7 +296,7 @@ public class Bounds3D implements Bounds
     }
 
     @Override
-    public int dimensionality()
+    public int ndims()
     {
         return 3;
     }

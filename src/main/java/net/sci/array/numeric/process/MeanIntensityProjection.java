@@ -38,7 +38,7 @@ public class MeanIntensityProjection extends ProjectionOperator
     public void processScalar(ScalarArray<?> source, ScalarArray<?> target)
     {
         // create position pointer for source image
-        int nd = source.dimensionality();
+        int nd = source.ndims();
         int[] srcPos = new int[nd];
         
         int indMax = source.size(this.dim);

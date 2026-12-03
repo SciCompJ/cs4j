@@ -102,7 +102,7 @@ public class ChamferDistanceTransform2DUInt16 extends AlgoStub implements
     @Override
     public Result computeResult(BinaryArray array)
     {
-        if (array.dimensionality() != 2) throw new IllegalArgumentException("Requires an array of dimensionality 2");
+        if (array.ndims() != 2) throw new IllegalArgumentException("Requires an array of dimensionality 2");
         BinaryArray2D array2d = BinaryArray2D.wrap(array);
         
         // Allocate result array

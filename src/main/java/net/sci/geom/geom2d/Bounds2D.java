@@ -276,7 +276,7 @@ public final class Bounds2D implements Bounds
     }
 
     @Override
-    public int dimensionality()
+    public int ndims()
     {
         return 2;
     }

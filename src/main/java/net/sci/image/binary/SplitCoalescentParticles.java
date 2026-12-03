@@ -52,7 +52,7 @@ public class SplitCoalescentParticles extends AlgoStub implements ArrayOperator
         BinaryArray binaryArray = BinaryArray.wrap(array);
         
         // switch dimensionality
-        return switch (array.dimensionality())
+        return switch (array.ndims())
         {
             case 2 -> processBinary2d(BinaryArray2D.wrap(binaryArray));
             case 3 -> processBinary3d(BinaryArray3D.wrap(binaryArray));

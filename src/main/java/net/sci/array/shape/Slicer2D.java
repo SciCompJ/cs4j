@@ -108,7 +108,7 @@ public class Slicer2D extends AlgoStub implements ArrayOperator
 	private int[] computeOutputArraySize(Array<?> inputArray)
 	{
 		// number of dimensions of new array
-		int nd = inputArray.dimensionality();
+		int nd = inputArray.ndims();
 		if (nd < 2)
 		{
 			throw new IllegalArgumentException(String.format(
@@ -124,7 +124,7 @@ public class Slicer2D extends AlgoStub implements ArrayOperator
         checkTargetSize(source, target);
 
         // array dimensions
-        int nd = source.dimensionality();
+        int nd = source.ndims();
 
         // create position pointer for source image
         int[] srcPos = new int[nd];
@@ -153,7 +153,7 @@ public class Slicer2D extends AlgoStub implements ArrayOperator
 	    checkTargetSize(source, target);
 	    
         // array dimensions
-        int nd = source.dimensionality();
+        int nd = source.ndims();
         
         // create position pointer for source image
         int[] srcPos = new int[nd];
@@ -180,7 +180,7 @@ public class Slicer2D extends AlgoStub implements ArrayOperator
 	private void checkTargetSize(Array<?> source, Array<?> target)
 	{
 	    int[] expDims = computeOutputArraySize(source);
-	    if (target.dimensionality() != expDims.length)
+	    if (target.ndims() != expDims.length)
 	    {
 	        throw new IllegalArgumentException("Requires output array with " + expDims.length + " dimensions");
 	    }

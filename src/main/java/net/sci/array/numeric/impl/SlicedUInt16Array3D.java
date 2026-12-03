@@ -143,7 +143,7 @@ public class SlicedUInt16Array3D extends UInt16Array3D
         // check slices dimensionality
         for (UInt16Array slice : slices)
         {
-            if (slice.dimensionality() < 2)
+            if (slice.ndims() < 2)
             {
                 throw new IllegalArgumentException("Slices must have two dimensions");
             }

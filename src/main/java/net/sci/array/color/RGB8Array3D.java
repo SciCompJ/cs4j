@@ -591,7 +591,7 @@ public abstract class RGB8Array3D extends IntVectorArray3D<RGB8,UInt8> implement
         public Wrapper(RGB8Array array)
         {
             super(0, 0, 0);
-            if (array.dimensionality() != 3)
+            if (array.ndims() != 3)
             {
                 throw new IllegalArgumentException("Requires an array of dimensionality equal to 3.");
             }

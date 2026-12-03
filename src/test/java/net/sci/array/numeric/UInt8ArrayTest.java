@@ -30,7 +30,7 @@ public class UInt8ArrayTest
         UInt8Array array8 = UInt8Array.convert(array);
         
         // array size should not change
-        assertEquals(2, array8.dimensionality());
+        assertEquals(2, array8.ndims());
         assertEquals(8, array8.size(0));
         assertEquals(6, array8.size(1));
         
@@ -56,7 +56,7 @@ public class UInt8ArrayTest
         UInt8Array array8 = UInt8Array.wrap(array);
         
         // array size should not change
-        assertEquals(2, array8.dimensionality());
+        assertEquals(2, array8.ndims());
         assertEquals(8, array8.size(0));
         assertEquals(6, array8.size(1));
         

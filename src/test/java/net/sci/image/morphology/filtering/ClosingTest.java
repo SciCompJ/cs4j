@@ -44,7 +44,7 @@ public class ClosingTest
         Array<String> res = (Array<String>) new Closing(strel).process(array);
 //        Array2D.wrap(res).printContent(System.out, " %7s");
         
-        assertEquals(2, res.dimensionality());
+        assertEquals(2, res.ndims());
         assertEquals(array.size(0), res.size(0));
         assertEquals(array.size(1), res.size(1));
         

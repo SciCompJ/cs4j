@@ -236,7 +236,7 @@ public abstract class ScalarArray2D<S extends Scalar<S>> extends Array2D<S> impl
         protected Wrapper(ScalarArray<S> array)
         {
             super(0, 0);
-            if (array.dimensionality() < 2)
+            if (array.ndims() < 2)
             { throw new IllegalArgumentException("Requires an array with at least two dimensions"); }
             this.array = array;
             this.size0 = array.size(0);

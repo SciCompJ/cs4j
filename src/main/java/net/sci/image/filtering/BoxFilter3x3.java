@@ -29,8 +29,8 @@ public final class BoxFilter3x3 extends AlgoStub implements ImageArrayOperator, 
 	 */
 	public void processScalar(ScalarArray<?> source, ScalarArray<?> target)
 	{
-        int nd1 = source.dimensionality();
-        int nd2 = target.dimensionality();
+        int nd1 = source.ndims();
+        int nd2 = target.ndims();
         if (nd1 != 2 || nd2 != 2)
         {
             throw new IllegalArgumentException("Both arrays must have the dimensionality 2");

@@ -30,7 +30,7 @@ public class SliceTest
         Slice op = new Slice(new int[]{0, 1}, new int[]{1, 1, 1});
         
         Array<?> result = op.process(array);
-        assertEquals(2, result.dimensionality());
+        assertEquals(2, result.ndims());
         assertEquals(array.size(0), result.size(0));
         assertEquals(array.size(1), result.size(1));
 
@@ -47,7 +47,7 @@ public class SliceTest
         Slice op = new Slice(new int[]{0, 1}, new int[]{1, 1, 1});
         
         Array<UInt8> res = op.createView(array);
-        assertEquals(2, res.dimensionality());
+        assertEquals(2, res.ndims());
         assertEquals(array.size(0), res.size(0));
         assertEquals(array.size(1), res.size(1));
 
@@ -69,7 +69,7 @@ public class SliceTest
         Slice op = new Slice(new int[]{2, 1}, new int[]{1, 1, 1});
         
         Array<UInt8> res = op.createView(array);
-        assertEquals(2, res.dimensionality());
+        assertEquals(2, res.ndims());
         assertEquals(array.size(2), res.size(0));
         assertEquals(array.size(1), res.size(1));
 
@@ -91,7 +91,7 @@ public class SliceTest
         Slice op = new Slice(new int[]{0, 1}, new int[]{1, 1, 1});
         
         Float32VectorArray result = (Float32VectorArray) op.process(array);
-        assertEquals(2, result.dimensionality());
+        assertEquals(2, result.ndims());
         assertEquals(array.size(0), result.size(0));
         assertEquals(array.size(1), result.size(1));
 
@@ -108,7 +108,7 @@ public class SliceTest
         Slice op = new Slice(new int[]{0, 1}, new int[]{1, 1, 1});
         
         Array<?> result = op.process(array);
-        assertEquals(2, result.dimensionality());
+        assertEquals(2, result.ndims());
         assertEquals(array.size(0), result.size(0));
         assertEquals(array.size(1), result.size(1));
 

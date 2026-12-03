@@ -566,7 +566,7 @@ public final class Vector3D implements Vector, Numeric<Vector3D>
      * @return the value 3
      */
     @Override
-    public int dimensionality()
+    public int ndims()
     {
         return 3;
     }

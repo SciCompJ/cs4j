@@ -509,7 +509,7 @@ public interface Int32Array extends IntArray<Int32>
          * @see net.sci.array.Array#dimensionality()
          */
         @Override
-        public int dimensionality()
+        public int ndims()
         {
             return newDims.length;
         }

@@ -145,9 +145,9 @@ public interface Complex64Array extends ComplexArray<Complex64>
         // Implementation of the Array interface
 
         @Override
-        public int dimensionality()
+        public int ndims()
         {
-            return array.dimensionality();
+            return array.ndims();
         }
 
         @Override

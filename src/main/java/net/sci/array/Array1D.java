@@ -161,7 +161,7 @@ public abstract class Array1D<T> implements Array<T>
 	 * @see net.sci.array.Array#dimensionality()
 	 */
 	@Override
-	public int dimensionality()
+	public int ndims()
 	{
 		return 1;
 	}
@@ -267,7 +267,7 @@ public abstract class Array1D<T> implements Array<T>
 		protected Wrapper(Array<T> array)
 		{
 			super(0);
-			if (array.dimensionality() < 1)
+			if (array.ndims() < 1)
 			{
 				throw new IllegalArgumentException("Requires an array with at least one dimensions");
 			}

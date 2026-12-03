@@ -217,7 +217,7 @@ public class BallBinaryDilation extends AlgoStub implements ArrayOperator
     public BinaryArray processBinary(BinaryArray array)
     {
         // switch to appropriate computing method according to dimensionality
-        int nd = array.dimensionality();
+        int nd = array.ndims();
         return switch (nd)
         {
             case 2 -> processBinary2d(BinaryArray2D.wrap(array));

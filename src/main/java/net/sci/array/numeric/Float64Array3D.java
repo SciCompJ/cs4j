@@ -260,7 +260,7 @@ public abstract class Float64Array3D extends ScalarArray3D<Float64> implements F
         public Wrapper(Float64Array array)
         {
             super(0, 0, 0);
-            if (array.dimensionality() != 3)
+            if (array.ndims() != 3)
             {
                 throw new IllegalArgumentException("Requires an array of dimensionality equal to 3.");
             }

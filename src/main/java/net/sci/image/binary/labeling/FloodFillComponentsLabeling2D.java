@@ -161,11 +161,11 @@ public class FloodFillComponentsLabeling2D extends AlgoStub implements Component
     @Override
     public int processBinary(BinaryArray array, IntArray<?> labelMap)
     {
-        if (array.dimensionality() != 2)
+        if (array.ndims() != 2)
         {
             throw new IllegalArgumentException("Requires a BinaryArray of dimensionality 2");
         }
-        if (labelMap.dimensionality() != 2)
+        if (labelMap.ndims() != 2)
         {
             throw new IllegalArgumentException("Requires a Label Map of dimensionality 2");
         }
@@ -202,7 +202,7 @@ public class FloodFillComponentsLabeling2D extends AlgoStub implements Component
         {
             throw new IllegalArgumentException("Requires a BinaryArray instance");
         }
-        if (array.dimensionality() != 2)
+        if (array.ndims() != 2)
         {
             throw new IllegalArgumentException("Requires a BinaryArray of dimensionality 2");
         }
@@ -215,7 +215,7 @@ public class FloodFillComponentsLabeling2D extends AlgoStub implements Component
     {
         if (!(array instanceof BinaryArray)) 
             return false;
-        if (array.dimensionality() != 2)
+        if (array.ndims() != 2)
             return false;
         return true;
     }

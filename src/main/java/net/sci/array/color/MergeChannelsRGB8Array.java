@@ -228,9 +228,9 @@ public class MergeChannelsRGB8Array implements RGB8Array, Array.View<RGB8>
     }
     
     @Override
-    public int dimensionality()
+    public int ndims()
     {
-        return redChannel.dimensionality();
+        return redChannel.ndims();
     }
 
     @Override

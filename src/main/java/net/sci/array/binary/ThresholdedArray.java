@@ -132,9 +132,9 @@ public class ThresholdedArray implements BinaryArray, Array.View<Binary>
      * @see net.sci.array.Array#dimensionality()
      */
     @Override
-    public int dimensionality()
+    public int ndims()
     {
-        return array.dimensionality();
+        return array.ndims();
     }
     
     /* (non-Javadoc)

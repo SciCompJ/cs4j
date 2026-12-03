@@ -27,7 +27,7 @@ public class SqueezeTest
         Squeeze op = new Squeeze();
         UInt8Array res = (UInt8Array) op.process(array);
         
-        assertEquals(1, res.dimensionality());
+        assertEquals(1, res.ndims());
         assertEquals(10, res.size(0));
     }
 
@@ -43,7 +43,7 @@ public class SqueezeTest
         Squeeze op = new Squeeze();
         UInt8Array res = (UInt8Array) op.process(array);
         
-        assertEquals(1, res.dimensionality());
+        assertEquals(1, res.ndims());
         assertEquals(10, res.size(0));
     }
 
@@ -59,7 +59,7 @@ public class SqueezeTest
         Squeeze op = new Squeeze();
         UInt8Array res = (UInt8Array) op.process(array);
         
-        assertEquals(1, res.dimensionality());
+        assertEquals(1, res.ndims());
         assertEquals(10, res.size(0));
     }
 
@@ -75,7 +75,7 @@ public class SqueezeTest
         Squeeze op = new Squeeze();
         UInt8Array res = (UInt8Array) op.process(array);
         
-        assertEquals(3, res.dimensionality());
+        assertEquals(3, res.ndims());
         assertEquals(5, res.size(0));
         assertEquals(4, res.size(1));
         assertEquals(3, res.size(2));

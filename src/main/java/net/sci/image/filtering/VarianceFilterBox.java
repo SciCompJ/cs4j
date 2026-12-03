@@ -42,8 +42,8 @@ public final class VarianceFilterBox extends AlgoStub implements ImageArrayOpera
 
     public void processScalar(ScalarArray<?> source, ScalarArray<?> target)
     {
-        int nd1 = source.dimensionality();
-        int nd2 = target.dimensionality();
+        int nd1 = source.ndims();
+        int nd2 = target.ndims();
         if (nd1 != nd2)
         {
             throw new IllegalArgumentException("Both arrays must have the same dimensionality");
@@ -81,11 +81,11 @@ public final class VarianceFilterBox extends AlgoStub implements ImageArrayOpera
 	public void processScalarNd(ScalarArray<?> source, ScalarArray<?> target)
 	{
 		// get array size (for cropping)
-		int nd = source.dimensionality();
+		int nd = source.ndims();
 		int[] sizes = source.size();
 		
 		// get first two radiuses
-		if (this.diameters.length < source.dimensionality())
+		if (this.diameters.length < source.ndims())
 		{
 			throw new RuntimeException("Requires at least as many diameters as array dimensionality");
 		}

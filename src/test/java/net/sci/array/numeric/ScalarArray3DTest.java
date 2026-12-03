@@ -30,7 +30,7 @@ public class ScalarArray3DTest
         ScalarArray3D<?> array = ScalarArray3D.wrapScalar3d(array0);
         
         assertTrue(array instanceof ScalarArray3D);
-        assertEquals(array.dimensionality(), 3);
+        assertEquals(array.ndims(), 3);
         assertEquals(array.size(0), 5);
         assertEquals(array.size(1), 4);
         assertEquals(array.size(2), 3);

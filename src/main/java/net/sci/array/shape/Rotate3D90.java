@@ -76,7 +76,7 @@ public class Rotate3D90 extends AlgoStub implements ArrayOperator
 	@Override
 	public <T> Array<?> process(Array<T> array)
 	{
-		if (array.dimensionality() == 3)
+		if (array.ndims() == 3)
 		{
 			return process3d(Array3D.wrap(array));		
         }
@@ -378,6 +378,6 @@ public class Rotate3D90 extends AlgoStub implements ArrayOperator
 	@Override
 	public boolean canProcess(Array<?> array)
 	{
-		return array.dimensionality() == 3;
+		return array.ndims() == 3;
 	}
 }

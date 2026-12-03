@@ -89,7 +89,7 @@ public class MaximaImposition extends AlgoStub
      */
     public ScalarArray<?> processScalar(ScalarArray<?> array, BinaryArray maxima)
     {
-        return switch (array.dimensionality())
+        return switch (array.ndims())
         {
             case 2 -> processScalar2d(ScalarArray2D.wrap(array), BinaryArray2D.wrap(maxima));
             case 3 -> processScalar3d(ScalarArray3D.wrap(array), BinaryArray3D.wrap(maxima));
@@ -151,7 +151,7 @@ public class MaximaImposition extends AlgoStub
      */
     public ScalarArray<?> processScalarNd(ScalarArray<?> array, BinaryArray maxima)
     {
-        int nd = array.dimensionality();
+        int nd = array.ndims();
         Connectivity conn2 = this.conn != null ? Connectivity.convertDimensionality(this.conn, nd) : Connectivity.createOrtho(nd); 
         ScalarArray<?>[] data = initializeMarkerAndMask(array, maxima);
         new MorphologicalReconstructionHybridScalar(Type.BY_DILATION, conn2).processInPlace(data[0], data[1]);

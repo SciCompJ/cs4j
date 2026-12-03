@@ -28,11 +28,11 @@ public class Duplicate extends AlgoStub implements ArrayOperator
     @Override
     public <T> Array<?> process(Array<T> array)
     {
-        if (array.dimensionality() == 2)
+        if (array.ndims() == 2)
         {
             return process2d(Array2D.wrap(array));
         }
-        else if (array.dimensionality() == 3)
+        else if (array.ndims() == 3)
         {
             return process3d(Array3D.wrap(array));
         }

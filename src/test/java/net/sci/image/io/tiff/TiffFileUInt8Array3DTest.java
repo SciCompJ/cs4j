@@ -32,7 +32,7 @@ public class TiffFileUInt8Array3DTest
         
         TiffFileUInt8Array3D array = TiffFileUInt8Array3D.open(fileName, ifdList);
         
-        assertEquals(3, array.dimensionality());
+        assertEquals(3, array.ndims());
         assertEquals(128, array.size(0));
         assertEquals(128, array.size(1));
         assertEquals( 27, array.size(2));
@@ -57,7 +57,7 @@ public class TiffFileUInt8Array3DTest
         
         TiffFileUInt8Array3D array = TiffFileUInt8Array3D.open(fileName, ifdList);
         
-        assertEquals(3, array.dimensionality());
+        assertEquals(3, array.ndims());
         assertEquals(128, array.size(0));
         assertEquals(128, array.size(1));
         assertEquals( 27, array.size(2));

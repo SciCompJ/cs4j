@@ -85,6 +85,6 @@ public class BinaryFillHoles2D extends AlgoStub implements ArrayOperator
     
     public boolean canProcess(Array<?> array)
     {
-        return array instanceof BinaryArray && array.dimensionality() == 3;
+        return array instanceof BinaryArray && array.ndims() == 3;
     }
 }

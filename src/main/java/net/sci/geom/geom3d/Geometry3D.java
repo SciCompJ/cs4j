@@ -82,7 +82,7 @@ public interface Geometry3D extends Geometry
      * Returns dimensionality equals to 3.
      */
     @Override
-    public default int dimensionality()
+    public default int ndims()
     {
         return 3;
     }

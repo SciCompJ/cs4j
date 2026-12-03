@@ -74,7 +74,7 @@ public class DownSample extends AlgoStub implements ScalarArrayOperator
     @Override
     public ScalarArray<?> processScalar(ScalarArray<?> array)
     {
-        return switch(array.dimensionality())
+        return switch(array.ndims())
         {
             case 2 -> processScalar2d(ScalarArray2D.wrapScalar2d(array));
             case 3 -> processScalar3d(ScalarArray3D.wrapScalar3d(array));

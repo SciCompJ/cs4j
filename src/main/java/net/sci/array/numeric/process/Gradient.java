@@ -61,7 +61,7 @@ public class Gradient extends AlgoStub implements ArrayOperator
         // check dimensionality of inputs
         checkArrayDimensions(source, target);
 
-        int nd = source.dimensionality();
+        int nd = source.ndims();
         for (int d = 0; d < nd; d++)
         {
             FiniteDifferences diffOp = new FiniteDifferences(d);
@@ -85,9 +85,9 @@ public class Gradient extends AlgoStub implements ArrayOperator
 
     private void checkArrayDimensions(ScalarArray<?> source, VectorArray<?,?> target)
     {
-        if (target.channelCount() != source.dimensionality())
+        if (target.channelCount() != source.ndims())
         {
-            throw new IllegalArgumentException("Target array must have at least " + source.dimensionality() + " channels");
+            throw new IllegalArgumentException("Target array must have at least " + source.ndims() + " channels");
         }
         if (!ArrayUtils.isSameSize(source, target))
         {
@@ -104,7 +104,7 @@ public class Gradient extends AlgoStub implements ArrayOperator
      */
     public VectorArray<?,?> processScalar(ScalarArray<?> array)
     {
-        return processScalar(array, factory.create(array.size(), array.dimensionality()));
+        return processScalar(array, factory.create(array.size(), array.ndims()));
     }
     
     /* (non-Javadoc)
@@ -121,7 +121,7 @@ public class Gradient extends AlgoStub implements ArrayOperator
         
         // allocate memory for result
         ScalarArray<?> source = (ScalarArray<?>) array;
-        VectorArray<?,?> target = factory.create(source.size(), source.dimensionality());
+        VectorArray<?,?> target = factory.create(source.size(), source.ndims());
         
         processScalar(source, target);
         

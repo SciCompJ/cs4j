@@ -29,7 +29,7 @@ public class Float64ArrayTest
         Float64Array array64 = Float64Array.convert(array);
         
         // array size should not change
-        assertEquals(2, array64.dimensionality());
+        assertEquals(2, array64.ndims());
         assertEquals(8, array64.size(0));
         assertEquals(6, array64.size(1));
         
@@ -52,7 +52,7 @@ public class Float64ArrayTest
         Float64Array array64 = Float64Array.wrap(array);
         
         // array size should not change
-        assertEquals(2, array64.dimensionality());
+        assertEquals(2, array64.ndims());
         assertEquals(8, array64.size(0));
         assertEquals(6, array64.size(1));
         

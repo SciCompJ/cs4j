@@ -316,7 +316,7 @@ public abstract class VectorArray2D<V extends Vector<V, S>, S extends Scalar<S>>
         protected Wrapper(VectorArray<V,S> array)
         {
             super(0, 0);
-            if (array.dimensionality() < 2)
+            if (array.ndims() < 2)
             {
                 throw new IllegalArgumentException("Requires an array with at least two dimensions");
             }

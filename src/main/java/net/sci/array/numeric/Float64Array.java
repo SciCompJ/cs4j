@@ -485,7 +485,7 @@ public interface Float64Array extends ScalarArray<Float64>
          * @see net.sci.array.Array#dimensionality()
          */
         @Override
-        public int dimensionality()
+        public int ndims()
         {
             return newDims.length;
         }

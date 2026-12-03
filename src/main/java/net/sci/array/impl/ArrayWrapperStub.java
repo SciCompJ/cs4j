@@ -57,8 +57,8 @@ public abstract class ArrayWrapperStub<T> implements Array.View<T>
     }
     
     @Override
-    public int dimensionality()
+    public int ndims()
     {
-        return array.dimensionality();
+        return array.ndims();
     }
 }

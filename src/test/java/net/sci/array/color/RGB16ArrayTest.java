@@ -26,7 +26,7 @@ public class RGB16ArrayTest
     {
         RGB16Array array = RGB16Array.create(5, 4, 3);
         assertNotNull(array);
-        assertEquals(3, array.dimensionality());
+        assertEquals(3, array.ndims());
         assertEquals(5, array.size(0));
         assertEquals(4, array.size(1));
         assertEquals(3, array.size(2));
@@ -61,7 +61,7 @@ public class RGB16ArrayTest
         UInt16Array view = array.createUInt16View();
         
         assertNotNull(view);
-        assertEquals(3, view.dimensionality());
+        assertEquals(3, view.ndims());
         assertEquals(5, view.size(0));
         assertEquals(4, view.size(1));
         assertEquals(3, view.size(2));

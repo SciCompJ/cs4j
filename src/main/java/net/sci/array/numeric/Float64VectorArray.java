@@ -447,9 +447,9 @@ public interface Float64VectorArray extends VectorArray<Float64Vector, Float64>
         }
 
         @Override
-        public int dimensionality()
+        public int ndims()
         {
-            return array.dimensionality();
+            return array.ndims();
         }
     }
 }

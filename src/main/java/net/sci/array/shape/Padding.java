@@ -275,7 +275,7 @@ public class Padding extends AlgoStub implements ArrayOperator
     @Override
     public <T> Array<?> process(Array<T> array)
     {
-        int nd = array.dimensionality();
+        int nd = array.ndims();
         if (this.padSizes.length != nd) throw new RuntimeException("Dimension of extents and array must be consistent");
         
         int[] newDims = new int[nd];
@@ -370,9 +370,9 @@ public class Padding extends AlgoStub implements ArrayOperator
         }
 
         @Override
-        public int dimensionality()
+        public int ndims()
         {
-            return array.dimensionality();
+            return array.ndims();
         }
 
         @Override
@@ -399,13 +399,13 @@ public class Padding extends AlgoStub implements ArrayOperator
         
         PaddedArray(Array<T> array, int pad, T padValue)
         {
-            this(array, repInt(pad, array.dimensionality()), repInt(pad, array.dimensionality()), padValue);
+            this(array, repInt(pad, array.ndims()), repInt(pad, array.ndims()), padValue);
         }
         
         PaddedArray(Array<T> array, int[] padBefore, int[] padAfter, T padValue)
         {
             // check dimensions
-            int nd = array.dimensionality();
+            int nd = array.ndims();
             if (padBefore.length != nd || padAfter.length != nd)
             {
                 throw new IllegalArgumentException("Padding value arrays must have same length as array dimensionlity: " + nd);
@@ -445,7 +445,7 @@ public class Padding extends AlgoStub implements ArrayOperator
         }
 
         @Override
-        public int dimensionality()
+        public int ndims()
         {
             return padBefore.length;
         }
@@ -492,7 +492,7 @@ public class Padding extends AlgoStub implements ArrayOperator
         
         PaddedScalarArray(ScalarArray<S> array, int pad, double padValue)
         {
-            this(array, repInt(pad, array.dimensionality()), repInt(pad, array.dimensionality()), padValue);
+            this(array, repInt(pad, array.ndims()), repInt(pad, array.ndims()), padValue);
         }
         
         PaddedScalarArray(ScalarArray<S> array, int[] padBefore, int[] padAfter, double padValue)
@@ -543,13 +543,13 @@ public class Padding extends AlgoStub implements ArrayOperator
         
         PaddedBinaryArray(BinaryArray array, int pad, boolean padValue)
         {
-            this(array, repInt(pad, array.dimensionality()), repInt(pad, array.dimensionality()), padValue);
+            this(array, repInt(pad, array.ndims()), repInt(pad, array.ndims()), padValue);
         }
         
         PaddedBinaryArray(BinaryArray array, int[] padBefore, int[] padAfter, boolean padValue)
         {
             // check dimensions
-            int nd = array.dimensionality();
+            int nd = array.ndims();
             if (padBefore.length != nd || padAfter.length != nd)
             {
                 throw new IllegalArgumentException("Padding value arrays must have same length as array dimensionlity: " + nd);
@@ -589,7 +589,7 @@ public class Padding extends AlgoStub implements ArrayOperator
         }   
         
         @Override
-        public int dimensionality()
+        public int ndims()
         {
             return padBefore.length;
         }

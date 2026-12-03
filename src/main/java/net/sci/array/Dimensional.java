@@ -19,5 +19,5 @@ public interface Dimensional
 	 * 
 	 * @return the number of dimensions of this entity.
 	 */
-	public int dimensionality();
+	public int ndims();
 }

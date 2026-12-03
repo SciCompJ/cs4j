@@ -62,7 +62,7 @@ public class FileMappedFloat32Array3DTest
     {
         FileMappedFloat32Array3D array = createFileMapped3D_XYZRamp654_msb();
         
-        assertEquals(3, array.dimensionality());
+        assertEquals(3, array.ndims());
         assertEquals(6, array.size(0));
         assertEquals(5, array.size(1));
         assertEquals(4, array.size(2));
@@ -80,7 +80,7 @@ public class FileMappedFloat32Array3DTest
     {
         FileMappedFloat32Array3D array = createFileMapped3D_XYZRamp654_lsb();
         
-        assertEquals(3, array.dimensionality());
+        assertEquals(3, array.ndims());
         assertEquals(6, array.size(0));
         assertEquals(5, array.size(1));
         assertEquals(4, array.size(2));
@@ -100,7 +100,7 @@ public class FileMappedFloat32Array3DTest
         
         Float32Array2D slice = array.slice(3);
         
-        assertEquals(2, slice.dimensionality());
+        assertEquals(2, slice.ndims());
         assertEquals(6, slice.size(0));
         assertEquals(5, slice.size(1));
         
@@ -118,7 +118,7 @@ public class FileMappedFloat32Array3DTest
         
         Float32Array2D slice = array.slice(3);
         
-        assertEquals(2, slice.dimensionality());
+        assertEquals(2, slice.ndims());
         assertEquals(6, slice.size(0));
         assertEquals(5, slice.size(1));
         
@@ -138,7 +138,7 @@ public class FileMappedFloat32Array3DTest
         Float32Array3D dup = array.duplicate();
         dup.setValue(3, 2, 1, 45.6);
         
-        assertEquals(3, dup.dimensionality());
+        assertEquals(3, dup.ndims());
         assertEquals(6, dup.size(0));
         assertEquals(5, dup.size(1));
         assertEquals(4, dup.size(2));
@@ -161,7 +161,7 @@ public class FileMappedFloat32Array3DTest
         Float32Array3D dup = array.duplicate();
         dup.setValue(3, 2, 1, 45.6);
         
-        assertEquals(3, dup.dimensionality());
+        assertEquals(3, dup.ndims());
         assertEquals(6, dup.size(0));
         assertEquals(5, dup.size(1));
         assertEquals(4, dup.size(2));

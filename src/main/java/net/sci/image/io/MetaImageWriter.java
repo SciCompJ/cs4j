@@ -255,7 +255,7 @@ public class MetaImageWriter extends AlgoStub implements ImageWriter
 
     private void writeUInt8Data(BufferedOutputStream bos, UInt8Array array) throws IOException
     {
-        if (array.dimensionality() == 3)
+        if (array.ndims() == 3)
         {
             UInt8Array3D array3d = UInt8Array3D.wrap(array);
             int sizeX = array3d.size(0);
@@ -275,7 +275,7 @@ public class MetaImageWriter extends AlgoStub implements ImageWriter
             }
             this.fireProgressChanged(this, 1, 1);
         }
-        else if (array.dimensionality() == 2)
+        else if (array.ndims() == 2)
         {
             UInt8Array2D array2d = UInt8Array2D.wrap(array);
             int sizeX = array2d.size(0);
@@ -312,7 +312,7 @@ public class MetaImageWriter extends AlgoStub implements ImageWriter
      */
     private void writeBinaryData(BufferedOutputStream bos, BinaryArray array) throws IOException
     {
-        if (array.dimensionality() == 3)
+        if (array.ndims() == 3)
         {
             BinaryArray3D array3d = BinaryArray3D.wrap(array);
             int sizeX = array3d.size(0);
@@ -332,7 +332,7 @@ public class MetaImageWriter extends AlgoStub implements ImageWriter
             }
             this.fireProgressChanged(this, 1, 1);
         }
-        else if (array.dimensionality() == 2)
+        else if (array.ndims() == 2)
         {
             BinaryArray2D array2d = BinaryArray2D.wrap(array);
             int sizeX = array2d.size(0);
@@ -358,7 +358,7 @@ public class MetaImageWriter extends AlgoStub implements ImageWriter
     
     private void writeUInt16Data(BufferedOutputStream bos, UInt16Array array) throws IOException
     {
-        if (array.dimensionality() == 3)
+        if (array.ndims() == 3)
         {
             UInt16Array3D array3d = UInt16Array3D.wrap(array);
             int sizeX = array3d.size(0);
@@ -378,7 +378,7 @@ public class MetaImageWriter extends AlgoStub implements ImageWriter
             }
             this.fireProgressChanged(this, 1, 1);
         }
-        else if (array.dimensionality() == 2)
+        else if (array.ndims() == 2)
         {
             UInt16Array2D array2d = UInt16Array2D.wrap(array);
             int sizeX = array2d.size(0);

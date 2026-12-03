@@ -223,7 +223,7 @@ public class BinaryRegion3D implements BinaryRegion
     // Implementation of the Dimensional interface
 
     @Override
-    public int dimensionality()
+    public int ndims()
     {
         return 3;
     }

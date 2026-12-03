@@ -64,7 +64,7 @@ public abstract class ArrayND<T> implements Array<T>
 	 * @see net.sci.array.Array#getDimension()
 	 */
 	@Override
-	public int dimensionality()
+	public int ndims()
 	{
 		return this.sizes.length;
 	}
@@ -101,7 +101,7 @@ public abstract class ArrayND<T> implements Array<T>
     public String toString()
     {
         StringBuilder sb = new StringBuilder("(" + this.size(0));
-        for (int i = 1; i < this.dimensionality(); i++)
+        for (int i = 1; i < this.ndims(); i++)
         {
             sb.append(" x " + this.size(i));
         }

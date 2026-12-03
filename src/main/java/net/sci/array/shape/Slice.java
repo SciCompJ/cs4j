@@ -131,7 +131,7 @@ public class Slice extends AlgoStub implements ArrayOperator
 	private int[] computeOutputArraySize(Array<?> inputArray)
 	{
 		// number of dimensions of new array
-		int nd = inputArray.dimensionality();
+		int nd = inputArray.ndims();
 		int nd2 = this.dims.length;
 		
 		if (nd2 > nd)
@@ -154,8 +154,8 @@ public class Slice extends AlgoStub implements ArrayOperator
         checkTargetSize(source, target);
 
         // array dimensions
-        int nd = source.dimensionality();
-        int nd2 = target.dimensionality();
+        int nd = source.ndims();
+        int nd2 = target.ndims();
 
         // create position pointer for source image
         int[] srcPos = new int[nd];
@@ -179,8 +179,8 @@ public class Slice extends AlgoStub implements ArrayOperator
 	    checkTargetSize(source, target);
 	    
         // array dimensions
-        int nd = source.dimensionality();
-        int nd2 = target.dimensionality();
+        int nd = source.ndims();
+        int nd2 = target.ndims();
 
         // create position pointer for source image
         int[] srcPos = new int[nd];
@@ -202,7 +202,7 @@ public class Slice extends AlgoStub implements ArrayOperator
 	private void checkTargetSize(Array<?> source, Array<?> target)
 	{
 	    int[] expDims = computeOutputArraySize(source);
-	    if (target.dimensionality() != expDims.length)
+	    if (target.ndims() != expDims.length)
 	    {
 	        throw new IllegalArgumentException("Requires output array with " + expDims.length + " dimensions");
 	    }

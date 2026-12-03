@@ -41,7 +41,7 @@ public class Kymograph3D extends AlgoStub implements ImageArrayOperator
     @Override
     public <T> Array<?> process(Array<T> array)
     {
-        if (array.dimensionality() != 3)
+        if (array.ndims() != 3)
         {
             throw new IllegalArgumentException("Requires an array of dimensionality 3");
         }
@@ -98,7 +98,7 @@ public class Kymograph3D extends AlgoStub implements ImageArrayOperator
     
     public boolean canProcess(Array<?> array)
     {
-        if (array.dimensionality() != 3)
+        if (array.ndims() != 3)
             return false;
         return array instanceof ScalarArray;
     }

@@ -127,9 +127,9 @@ public class FileListUInt8ImageSeries extends UInt8Array3D
         {
             throw new RuntimeException("Requires an image containing UInt8 data, not " + sliceData.elementClass());
         }
-        if (sliceData.dimensionality() != 2)
+        if (sliceData.ndims() != 2)
         {
-            throw new RuntimeException("Requires an image containing array with dimensionality 2, not " + sliceData.dimensionality());
+            throw new RuntimeException("Requires an image containing array with dimensionality 2, not " + sliceData.ndims());
         }
         
         // keep data

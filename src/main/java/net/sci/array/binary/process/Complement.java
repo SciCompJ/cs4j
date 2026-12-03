@@ -36,7 +36,7 @@ public class Complement extends AlgoStub
     public BinaryArray process(BinaryArray array)
     {
         // Dispatch to specialized methods depending on array dimensionality
-        return switch (array.dimensionality())
+        return switch (array.ndims())
         {
             case 2 -> process2d(BinaryArray2D.wrap(array));
             case 3 -> process3d(BinaryArray3D.wrap(array));

@@ -57,7 +57,7 @@ public interface Transform3D extends Transform
     public double[][] jacobian(Point3D point);
     
     @Override
-    public default int dimensionality()
+    public default int ndims()
     {
         return 3;
     }

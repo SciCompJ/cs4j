@@ -142,7 +142,7 @@ public class SlicedUInt8Array3D extends UInt8Array3D
         // check slices dimensionality
         for (UInt8Array slice : slices)
         {
-            if (slice.dimensionality() < 2)
+            if (slice.ndims() < 2)
             {
                 throw new IllegalArgumentException("Slices must have two dimensions");
             }

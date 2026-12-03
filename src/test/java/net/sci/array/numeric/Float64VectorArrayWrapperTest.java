@@ -29,7 +29,7 @@ public class Float64VectorArrayWrapperTest
         
         Float64VectorArray wrap = Float64VectorArray.wrap(array);
         
-        assertEquals(2, wrap.dimensionality());
+        assertEquals(2, wrap.ndims());
         assertEquals(8, wrap.size(0));
         assertEquals(6, wrap.size(1));
 

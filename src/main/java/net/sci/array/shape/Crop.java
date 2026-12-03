@@ -156,7 +156,7 @@ public class Crop extends AlgoStub implements ArrayOperator
 
     public <T> Array<?> processNd(Array<T> array)
     {
-        int nd = array.dimensionality();
+        int nd = array.ndims();
         if (minIndices.length != nd || sizes.length != nd)
         {
             throw new RuntimeException("min indices and size arrays must have length of " + nd);
@@ -171,12 +171,12 @@ public class Crop extends AlgoStub implements ArrayOperator
 
     public <T> Array<T> process(Array<T> source, Array<T> target)
     {
-        int nd = source.dimensionality();
+        int nd = source.ndims();
         if (minIndices.length != nd || sizes.length != nd)
         {
             throw new RuntimeException("min indices and size arrays must have length of " + nd);
         }
-        if (target.dimensionality() != nd)
+        if (target.ndims() != nd)
         {
             throw new RuntimeException("Source and target arrays musthave same dimensionality");
         }
@@ -208,7 +208,7 @@ public class Crop extends AlgoStub implements ArrayOperator
     public <T> Array<T> createView(Array<T> array)
     {
         int nd = sizes.length;
-        if (array.dimensionality() != nd)
+        if (array.ndims() != nd)
         {
             throw new IllegalArgumentException("Input array must have dimensionality " + nd);
         }

@@ -182,7 +182,7 @@ public class MorphologicalReconstruction
      */
     public static final ScalarArray<?> fillHoles(ScalarArray<?> array)
     {
-        return switch (array.dimensionality())
+        return switch (array.ndims())
         {
             case 2 -> fillHoles2d(ScalarArray2D.wrap(array));
             case 3 -> fillHoles3d(ScalarArray3D.wrap(array));
@@ -308,7 +308,7 @@ public class MorphologicalReconstruction
         Array<?> mask = maskImage.getData();
         
         // basic check-up
-        if (marker.dimensionality() != mask.dimensionality())
+        if (marker.ndims() != mask.ndims())
         {
             throw new IllegalArgumentException("Both images must have same dimensionality");
         }
@@ -350,7 +350,7 @@ public class MorphologicalReconstruction
         Array<?> mask = maskImage.getData();
         
         // basic check-up
-        if (marker.dimensionality() != mask.dimensionality())
+        if (marker.ndims() != mask.ndims())
         {
             throw new IllegalArgumentException("Both images must have same dimensionality");
         }
@@ -388,12 +388,12 @@ public class MorphologicalReconstruction
      */
     public final static ScalarArray<?> reconstructByDilation(ScalarArray<?> marker, ScalarArray<?> mask)
     {
-        if (marker.dimensionality() != mask.dimensionality())
+        if (marker.ndims() != mask.ndims())
         {
             throw new RuntimeException("Requires marker and mask arrays to have the same dimensionality.");
         }
         
-        return switch (marker.dimensionality())
+        return switch (marker.ndims())
         {
             case 2 -> reconstructByDilation2d(ScalarArray2D.wrap(marker), ScalarArray2D.wrap(mask));
             case 3 -> reconstructByDilation3d(ScalarArray3D.wrap(marker), ScalarArray3D.wrap(mask));
@@ -413,12 +413,12 @@ public class MorphologicalReconstruction
      */
     public final static ScalarArray<?> reconstructByErosion(ScalarArray<?> marker, ScalarArray<?> mask)
     {
-        if (marker.dimensionality() != mask.dimensionality())
+        if (marker.ndims() != mask.ndims())
         {
             throw new RuntimeException("Requires marker and mask arrays to have the same dimensionality.");
         }
         
-        return switch (marker.dimensionality())
+        return switch (marker.ndims())
         {
             case 2 -> reconstructByErosion2d(ScalarArray2D.wrap(marker), ScalarArray2D.wrap(mask));
             case 3 -> reconstructByErosion3d(ScalarArray3D.wrap(marker), ScalarArray3D.wrap(mask));

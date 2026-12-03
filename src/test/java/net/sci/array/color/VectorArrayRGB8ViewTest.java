@@ -23,7 +23,7 @@ public class VectorArrayRGB8ViewTest
         VectorArray2D<?,?> array = createTestArray();
         RGB8Array view = new VectorArrayRGB8View(array, 3, 0, 255, 6, 0, 255, 9, 0, 255);
         
-        assertEquals(2, view.dimensionality());
+        assertEquals(2, view.ndims());
         assertEquals(20, view.size(0));
         assertEquals(15, view.size(1));
 

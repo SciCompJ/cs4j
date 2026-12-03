@@ -97,7 +97,7 @@ public class ConvertToUInt8 extends AlgoStub implements ArrayOperator
     public UInt8Array processScalar(ScalarArray<?> array)
     {
         // dispatch processing according to dimensionality
-        return switch (array.dimensionality())
+        return switch (array.ndims())
         {
             case 2 -> processScalar2d(ScalarArray2D.wrapScalar2d(array));
             case 3 -> processScalar3d(ScalarArray3D.wrapScalar3d(array));
@@ -176,7 +176,7 @@ public class ConvertToUInt8 extends AlgoStub implements ArrayOperator
     public UInt8Array processScalar(ScalarArray<?> array, double minValue, double maxValue)
     {
         // dispatch processing according to dimensionality
-        int nd = array.dimensionality();
+        int nd = array.ndims();
         if (nd == 2)
         {
             return processScalar2d(ScalarArray2D.wrapScalar2d(array), minValue, maxValue);
@@ -256,7 +256,7 @@ public class ConvertToUInt8 extends AlgoStub implements ArrayOperator
     {
         // dispatch processing according to dimensionality, allowing to monitor
         // the progression of the conversion
-        int nd = array.dimensionality();
+        int nd = array.ndims();
         if (nd == 2)
         {
             return processRGB8_2d(RGB8Array2D.wrap(array));

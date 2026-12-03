@@ -36,7 +36,7 @@ public class BoxFilterTest
 		ScalarArray<?> result = (ScalarArray<?>) filter.process(array);
 		
 		assertTrue(result instanceof ScalarArray);
-		assertEquals(2, result.dimensionality());
+		assertEquals(2, result.ndims());
 		
 		assertEquals(10, result.getValue(new int[] {3, 3}), .01);
 	}
@@ -53,7 +53,7 @@ public class BoxFilterTest
 		Array<?> result = filter.process(array);
 		
 		assertTrue(result instanceof ScalarArray);
-		assertEquals(3, result.dimensionality());
+		assertEquals(3, result.ndims());
 	}
 
 	@Test
@@ -74,7 +74,7 @@ public class BoxFilterTest
 		Array<?> result = filter.process(array);
 		
 		assertTrue(result instanceof RGB8Array2D);
-		assertEquals(2, result.dimensionality());
+		assertEquals(2, result.ndims());
 	}
 
     @Test
@@ -88,7 +88,7 @@ public class BoxFilterTest
         
         Array2D<Vector2D> result = Array2D.wrap(filter.processNumeric(array));
         
-        assertEquals(2, result.dimensionality());
+        assertEquals(2, result.ndims());
         Vector2D v_4_3 = result.get(4, 3);
         assertTrue(new Vector2D(2, -1).almostEquals(v_4_3, 0.01));
     }

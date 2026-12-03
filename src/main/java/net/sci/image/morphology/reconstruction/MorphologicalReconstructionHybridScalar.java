@@ -275,11 +275,11 @@ public class MorphologicalReconstructionHybridScalar extends AlgoStub
         Connectivity conn = this.connectivity;
         if (conn == null)
         {
-            conn = Connectivity.createOrtho(result.dimensionality());
+            conn = Connectivity.createOrtho(result.ndims());
         }
-        if (conn.dimensionality() != mask.dimensionality())
+        if (conn.ndims() != mask.ndims())
         {
-            throw new IllegalArgumentException("Connectivity must have same dimensionality as marker and mask, currently " + conn.dimensionality());
+            throw new IllegalArgumentException("Connectivity must have same dimensionality as marker and mask, currently " + conn.ndims());
         }
         
         if (result instanceof IntArray && mask instanceof IntArray)

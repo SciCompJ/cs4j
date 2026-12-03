@@ -25,7 +25,7 @@ public class IntArrayTest
         
         IntArray<UInt16> result = IntArray.wrap(array);
         
-        assertEquals( 2, result.dimensionality());
+        assertEquals( 2, result.ndims());
         assertEquals(10, result.size(0));
         assertEquals( 5, result.size(1));
         assertEquals( 0, result.getInt(new int[] {0, 0}));
@@ -50,7 +50,7 @@ public class IntArrayTest
         
         IntArray<UInt16> result = wrap.newInstance(new int[] {5, 4, 3});
         
-        assertEquals(3, result.dimensionality());
+        assertEquals(3, result.ndims());
         assertEquals(5, result.size(0));
         assertEquals(4, result.size(1));
         assertEquals(3, result.size(2));
@@ -70,7 +70,7 @@ public class IntArrayTest
         
         IntArray<UInt16> result = wrap.newInstance(new int[] {5, 4, 3});
         
-        assertEquals(3, result.dimensionality());
+        assertEquals(3, result.ndims());
         assertEquals(5, result.size(0));
         assertEquals(4, result.size(1));
         assertEquals(3, result.size(2));

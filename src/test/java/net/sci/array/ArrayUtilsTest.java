@@ -33,7 +33,7 @@ public class ArrayUtilsTest
         
         Array<?> res = ArrayUtils.convert(array, uint8 -> new Float32(values[uint8.intValue()]));
         
-        assertEquals(2, res.dimensionality());
+        assertEquals(2, res.ndims());
         assertEquals(array.size(0), res.size(0));
         assertEquals(array.size(1), res.size(1));
         assertTrue(res.elementInstanceOf(Float32.class));

@@ -143,7 +143,7 @@ public class SlicedFloat32Array3D extends Float32Array3D
         // check slices dimensionality
         for (Float32Array slice : slices)
         {
-            if (slice.dimensionality() < 2)
+            if (slice.ndims() < 2)
             {
                 throw new IllegalArgumentException("Slices must have two dimensions");
             }

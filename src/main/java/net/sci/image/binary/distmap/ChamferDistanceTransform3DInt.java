@@ -166,7 +166,7 @@ public class ChamferDistanceTransform3DInt extends AlgoStub implements DistanceT
     @Override
     public Result computeResult(BinaryArray array)
     {
-        if (array.dimensionality() != 3) throw new IllegalArgumentException("Requires an array of dimensionity 3");
+        if (array.ndims() != 3) throw new IllegalArgumentException("Requires an array of dimensionity 3");
         BinaryArray3D array3d = BinaryArray3D.wrap(array);
         
         // Allocate result array

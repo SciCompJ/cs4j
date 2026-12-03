@@ -29,7 +29,7 @@ public class NormTest
         Norm algo = new Norm();
         ScalarArray<?> res = algo.process(array);
         
-        assertEquals(2, res.dimensionality());
+        assertEquals(2, res.ndims());
         assertEquals(5, res.size(0));
         assertEquals(4, res.size(1));
         assertEquals(0.0, res.getValue(new int[] {0, 0}), 0.01);
@@ -51,7 +51,7 @@ public class NormTest
         
         algo.processVectorArray(array, output);
         
-        assertEquals(2, output.dimensionality());
+        assertEquals(2, output.ndims());
         assertEquals(5, output.size(0));
         assertEquals(4, output.size(1));
         assertEquals(0.0, output.getValue(new int[] {0, 0}), 0.01);

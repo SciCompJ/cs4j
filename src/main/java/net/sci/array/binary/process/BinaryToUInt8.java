@@ -52,7 +52,7 @@ public class BinaryToUInt8 extends AlgoStub implements ScalarArrayOperator
     public UInt8Array processBinary(BinaryArray array)
     {
         // Dispatch to specialized methods depending on array dimensionality
-        return switch (array.dimensionality())
+        return switch (array.ndims())
         {
             case 2 -> processBinary2d(BinaryArray2D.wrap(array));
             case 3 -> processBinary3d(BinaryArray3D.wrap(array));

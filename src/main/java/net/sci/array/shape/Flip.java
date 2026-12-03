@@ -138,7 +138,7 @@ public class Flip extends AlgoStub implements ArrayOperator
      */
     public <T1 extends T2, T2> void processNd(Array<T1> input, Array<T2> output)
     {
-        int nd = input.dimensionality();
+        int nd = input.ndims();
         int sizeDim = input.size(this.dim);
         int[] pos2 = new int[nd];
 
@@ -167,7 +167,7 @@ public class Flip extends AlgoStub implements ArrayOperator
      */
     public <T1 extends T2, T2> void process(Array<T1> input, Array<T2> output)
     {
-        switch(input.dimensionality())
+        switch(input.ndims())
         {
             case 2 -> process2d(Array2D.wrap(input), Array2D.wrap(output));
             case 3 -> process3d(Array3D.wrap(input), Array3D.wrap(output));

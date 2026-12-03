@@ -46,7 +46,7 @@ public class Gradient extends MorphologicalFilter
     
     public ScalarArray<?> processScalar(ScalarArray<?> array)
     {
-        int nd = array.dimensionality();
+        int nd = array.ndims();
         if (nd == 2)
         {
             return processScalar2d(ScalarArray2D.wrapScalar2d(array));

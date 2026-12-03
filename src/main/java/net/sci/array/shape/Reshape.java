@@ -46,7 +46,7 @@ public class Reshape extends AlgoStub implements ArrayOperator
             }
             
             // convert linear index into coordinates into original array 
-            int[] res = new int[array.dimensionality()];
+            int[] res = new int[array.ndims()];
             for (int d = res.length - 1; d > 0; d--)
             {
                 long numel = cumDims[d - 1];

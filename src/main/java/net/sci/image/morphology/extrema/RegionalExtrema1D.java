@@ -181,7 +181,7 @@ public class RegionalExtrema1D extends AlgoStub implements ImageArrayOperator, S
     public BinaryArray1D processScalar(ScalarArray<?> array)
     {
         // check input validity
-        if (array.dimensionality() != 1)
+        if (array.ndims() != 1)
         {
             throw new RuntimeException("Requires a 1-dimensional array as input");
         }

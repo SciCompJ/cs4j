@@ -367,7 +367,7 @@ public abstract class BinaryArray2D extends IntArray2D<Binary> implements Binary
         protected Wrapper(BinaryArray array)
         {
             super(0, 0);
-            if (array.dimensionality() < 2)
+            if (array.ndims() < 2)
             {
                 throw new IllegalArgumentException("Requires an array with at least two dimensions");
             }

@@ -550,7 +550,7 @@ public interface VectorArray<V extends Vector<V, S>, S extends Scalar<S>> extend
         {
             PositionIterator iter = PositionIterator.of(VectorArray.this);
             // keep an array of coordinates to avoid repetitive allocation of array
-            int[] pos = new int[dimensionality()];
+            int[] pos = new int[ndims()];
 
             @Override
             public void forward()

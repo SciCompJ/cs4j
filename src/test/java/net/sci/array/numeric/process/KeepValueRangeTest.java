@@ -30,7 +30,7 @@ public class KeepValueRangeTest
         KeepValueRange algo = new KeepValueRange(50, 150); 
         ScalarArray<?> res = algo.processScalar(array);
         
-        assertEquals(2, res.dimensionality());
+        assertEquals(2, res.ndims());
         assertEquals(array.size(0), res.size(0));
         assertEquals(array.size(1), res.size(1));
         
@@ -55,7 +55,7 @@ public class KeepValueRangeTest
         KeepValueRange algo = new KeepValueRange(50, 150); 
         ScalarArray<?> res = algo.processScalar(array);
         
-        assertEquals(3, res.dimensionality());
+        assertEquals(3, res.ndims());
         assertEquals(array.size(0), res.size(0));
         assertEquals(array.size(1), res.size(1));
         assertEquals(array.size(2), res.size(2));

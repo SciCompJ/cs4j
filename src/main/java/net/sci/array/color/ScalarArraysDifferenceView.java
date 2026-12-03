@@ -99,8 +99,8 @@ import net.sci.array.numeric.impl.ScalarArrayUInt8View;
      {
          if (!ArrayUtils.isSameDimensionality(array1, array2))
          {
-             int d1 = array1.dimensionality();
-             int d2 = array2.dimensionality();
+             int d1 = array1.ndims();
+             int d2 = array2.ndims();
              throw new IllegalArgumentException(String.format("Both arrays must have same dimensionality (here, %d and %d)", d1, d2));
          }
          if (!ArrayUtils.isSameSize(array1, array2))
@@ -211,9 +211,9 @@ import net.sci.array.numeric.impl.ScalarArrayUInt8View;
       * @see net.sci.array.Array#dimensionality()
       */
      @Override
-     public int dimensionality()
+     public int ndims()
      {
-         return this.array1.dimensionality();
+         return this.array1.ndims();
      }
 
      /* (non-Javadoc)

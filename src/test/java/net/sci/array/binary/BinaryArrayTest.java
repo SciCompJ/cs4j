@@ -33,7 +33,7 @@ public class BinaryArrayTest
         BinaryArray binaryArray = BinaryArray.convert(array);
         
         // array size should not change
-        assertEquals(2, binaryArray.dimensionality());
+        assertEquals(2, binaryArray.ndims());
         assertEquals(8, binaryArray.size(0));
         assertEquals(6, binaryArray.size(1));
         
@@ -56,7 +56,7 @@ public class BinaryArrayTest
         BinaryArray binaryArray = BinaryArray.wrap(array);
         
         // array size should not change
-        assertEquals(2, binaryArray.dimensionality());
+        assertEquals(2, binaryArray.ndims());
         assertEquals(8, binaryArray.size(0));
         assertEquals(6, binaryArray.size(1));
         
@@ -105,7 +105,7 @@ public class BinaryArrayTest
         // create a view corresponding to the transpose of the array
         BinaryArray view = array.reshapeView(new int[] {6, 8}, pos -> new int[] {pos[1], pos[0]});
         
-        assertEquals(2, view.dimensionality());
+        assertEquals(2, view.ndims());
         assertEquals(6, view.size(0));
         assertEquals(8, view.size(1));
         

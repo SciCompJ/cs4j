@@ -86,7 +86,7 @@ public class SubSample extends AlgoStub implements ArrayOperator
     {
         int[] dims = outputArraySize(array);
         
-        int nd = array.dimensionality();
+        int nd = array.ndims();
         boolean expand = this.steps.length == 1 && nd > 1;
         
         final int[] steps = expand ? repeatValue(this.steps[0], nd) : this.steps;
@@ -111,7 +111,7 @@ public class SubSample extends AlgoStub implements ArrayOperator
 	@Override
 	public <T> Array<T> process(Array<T> array)
 	{
-	    int nd = array.dimensionality();
+	    int nd = array.ndims();
 	    
         checkStepArrayLength(nd);
         int[] steps = ensureArrayLength(this.steps, nd);
@@ -206,6 +206,6 @@ public class SubSample extends AlgoStub implements ArrayOperator
         }
         
         // check dimensionality consistency
-        return this.steps.length == array.dimensionality();
+        return this.steps.length == array.ndims();
     }
 }

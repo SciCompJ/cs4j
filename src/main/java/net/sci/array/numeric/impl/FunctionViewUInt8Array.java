@@ -90,7 +90,7 @@ public class FunctionViewUInt8Array implements UInt8Array
     }
     
     @Override
-    public int dimensionality()
+    public int ndims()
     {
         return this.dims.length;
     }

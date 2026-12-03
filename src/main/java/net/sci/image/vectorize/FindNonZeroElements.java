@@ -62,11 +62,11 @@ public class FindNonZeroElements
             @SuppressWarnings({ "unchecked", "rawtypes" })
             ScalarArray<?> scalarArray = ScalarArray.wrap((Array<? extends Scalar>) array);
             
-            return switch (scalarArray.dimensionality())
+            return switch (scalarArray.ndims())
             {
                 case 2 -> process2d(ScalarArray2D.wrap(scalarArray));
                 case 3 -> process3d(ScalarArray3D.wrap(scalarArray));
-                default -> throw new IllegalArgumentException("Implemented only for 2D and 3D arrays, not: " + scalarArray.dimensionality());
+                default -> throw new IllegalArgumentException("Implemented only for 2D and 3D arrays, not: " + scalarArray.ndims());
             };
         }
         else

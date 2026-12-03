@@ -57,7 +57,7 @@ public class IsodataThresholdTest
         
         BinaryArray result = algo.process(array);
         
-        assertEquals(2, result.dimensionality());
+        assertEquals(2, result.ndims());
         assertEquals(array.size(0), result.size(0));
         assertEquals(array.size(1), result.size(1));
     }

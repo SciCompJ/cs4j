@@ -81,7 +81,7 @@ public class BinaryMask extends AlgoStub
             throw new IllegalArgumentException("Both arrays must have same size");
         }
         
-        return switch (array.dimensionality())
+        return switch (array.ndims())
         {
             case 2 -> process2d(array, mask);
             case 3 -> process3d(array, mask);

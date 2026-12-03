@@ -91,7 +91,7 @@ public class PermuteDimensions extends AlgoStub implements ArrayOperator
     @Override
     public <T> Array<T> process(Array<T> array)
     {
-        if (array.dimensionality() != dimOrder.length)
+        if (array.ndims() != dimOrder.length)
         {
             throw new IllegalArgumentException("Requires an array with " + dimOrder.length + " dimensions");
         }
@@ -131,11 +131,11 @@ public class PermuteDimensions extends AlgoStub implements ArrayOperator
      */
     public <T> Array<?> createView(Array<T> array)
     {
-        if (array.dimensionality() > dimOrder.length)
+        if (array.ndims() > dimOrder.length)
         {
             throw new IllegalArgumentException(String.format(
                     "Requires an array of dimensionality %d, not %d",
-                    dimOrder.length, array.dimensionality()));
+                    dimOrder.length, array.ndims()));
         }
 
         int[] newDims = computeOutputArraySize(array);
@@ -171,6 +171,6 @@ public class PermuteDimensions extends AlgoStub implements ArrayOperator
     @Override
     public boolean canProcess(Array<?> array)
     {
-        return array.dimensionality() == dimOrder.length;
+        return array.ndims() == dimOrder.length;
     }
 }

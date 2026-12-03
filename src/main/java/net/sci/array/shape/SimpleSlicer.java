@@ -45,7 +45,7 @@ public class SimpleSlicer extends AlgoStub implements ArrayOperator
 	public static final <T> void getSlice(Array<? extends T> source, Array<? super T> target, int dim, int sliceIndex)
 	{
 		// create position pointer for source image
-		int nd = target.dimensionality();
+		int nd = target.ndims();
 		int[] srcPos = new int[nd + 1];
 		srcPos[dim] = sliceIndex;
 
@@ -65,7 +65,7 @@ public class SimpleSlicer extends AlgoStub implements ArrayOperator
 			int dim1, int dim2, int[] refPos)
 	{
 		// check dimensionality
-		int nd = array.dimensionality();
+		int nd = array.ndims();
 		if (dim1 >= nd || dim2 >= nd)
 		{
 			throw new IllegalArgumentException("slicing dimensions must be lower than input array dimension");
@@ -204,7 +204,7 @@ public class SimpleSlicer extends AlgoStub implements ArrayOperator
 	private int[] computeOutputArraySize(Array<?> inputArray)
 	{
 		// number of dimensions of new array
-		int nd = inputArray.dimensionality() - 1;
+		int nd = inputArray.ndims() - 1;
 		
 		if (dim > nd)
 		{
@@ -230,7 +230,7 @@ public class SimpleSlicer extends AlgoStub implements ArrayOperator
         checkTargetSize(source, target);
 
         // create position pointer for source image
-		int nd = target.dimensionality();
+		int nd = target.ndims();
 		int[] srcPos = new int[nd + 1];
 		srcPos[this.dim] = this.index;
 
@@ -250,7 +250,7 @@ public class SimpleSlicer extends AlgoStub implements ArrayOperator
 	    checkTargetSize(source, target);
 	    
 		// create position pointer for source image
-		int nd = target.dimensionality();
+		int nd = target.ndims();
 		int[] srcPos = new int[nd + 1];
 		srcPos[this.dim] = this.index;
 
@@ -269,7 +269,7 @@ public class SimpleSlicer extends AlgoStub implements ArrayOperator
 	private void checkTargetSize(Array<?> source, Array<?> target)
 	{
 	    int[] expDims = computeOutputArraySize(source);
-	    if (target.dimensionality() != expDims.length)
+	    if (target.ndims() != expDims.length)
 	    {
 	        throw new IllegalArgumentException("Requires output array with " + expDims.length + " dimensions");
 	    }

@@ -30,7 +30,7 @@ public class Convolution1DTest
         
         ScalarArray2D<?> res = ScalarArray2D.wrap(opGradX.processScalar(array));
         
-        assertEquals(2, res.dimensionality());
+        assertEquals(2, res.ndims());
         assertEquals(array.size(0), res.size(0));
         assertEquals(array.size(1), res.size(1));
         
@@ -60,7 +60,7 @@ public class Convolution1DTest
         
         ScalarArray2D<?> res = ScalarArray2D.wrap(opGradY.processScalar(array));
         
-        assertEquals(2, res.dimensionality());
+        assertEquals(2, res.ndims());
         assertEquals(array.size(0), res.size(0));
         assertEquals(array.size(1), res.size(1));
         
@@ -90,7 +90,7 @@ public class Convolution1DTest
         
         ScalarArray3D<?> res = ScalarArray3D.wrap(op.processScalar(array));
         
-        assertEquals(3, res.dimensionality());
+        assertEquals(3, res.ndims());
         assertEquals(array.size(0), res.size(0));
         assertEquals(array.size(1), res.size(1));
         assertEquals(array.size(2), res.size(2));
@@ -123,7 +123,7 @@ public class Convolution1DTest
         
         ScalarArray3D<?> res = ScalarArray3D.wrap(op.processScalar(array));
         
-        assertEquals(3, res.dimensionality());
+        assertEquals(3, res.ndims());
         assertEquals(array.size(0), res.size(0));
         assertEquals(array.size(1), res.size(1));
         assertEquals(array.size(2), res.size(2));
@@ -156,7 +156,7 @@ public class Convolution1DTest
         
         ScalarArray3D<?> res = ScalarArray3D.wrap(op.processScalar(array));
         
-        assertEquals(3, res.dimensionality());
+        assertEquals(3, res.ndims());
         assertEquals(array.size(0), res.size(0));
         assertEquals(array.size(1), res.size(1));
         assertEquals(array.size(2), res.size(2));

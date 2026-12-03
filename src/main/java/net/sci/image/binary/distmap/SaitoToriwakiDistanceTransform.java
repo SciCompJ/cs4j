@@ -91,8 +91,8 @@ public class SaitoToriwakiDistanceTransform extends AlgoStub implements ArrayOpe
         
         // retrieve spatial calibration
         Calibration calib = image.getCalibration();
-        double[] spacings = new double[array.dimensionality()];
-        for (int d = 0; d < array.dimensionality(); d++)
+        double[] spacings = new double[array.ndims()];
+        for (int d = 0; d < array.ndims(); d++)
         {
             spacings[d] = calib.getAxis(d).getSpacing();
         }
@@ -128,12 +128,12 @@ public class SaitoToriwakiDistanceTransform extends AlgoStub implements ArrayOpe
         ScalarArray<?> output = factory.create(array.size());
         
         // dispatch processing according to dimensionality
-        double distMax = switch (array.dimensionality())
+        double distMax = switch (array.ndims())
         {
             case 2 -> distanceMapSquared2d(BinaryArray2D.wrap(array), ScalarArray2D.wrapScalar2d(output), spacings);
             case 3 -> distanceMapSquared3d(BinaryArray3D.wrap(array), ScalarArray3D.wrapScalar3d(output), spacings);
             default -> throw new RuntimeException(
-                    "Unable to manage binary arrays with dimension " + array.dimensionality());
+                    "Unable to manage binary arrays with dimension " + array.ndims());
         };
 
         // convert squared distance to distance
@@ -554,11 +554,11 @@ public class SaitoToriwakiDistanceTransform extends AlgoStub implements ArrayOpe
         }
         
         BinaryArray binaryArray = BinaryArray.wrap(array); 
-        return switch (array.dimensionality())
+        return switch (array.ndims())
         {
             case 2 -> process2d(BinaryArray2D.wrap(binaryArray));
             case 3 -> process3d(BinaryArray3D.wrap(binaryArray));
-            default -> throw new RuntimeException("Unable to manage binary arrays with dimension " + array.dimensionality());
+            default -> throw new RuntimeException("Unable to manage binary arrays with dimension " + array.ndims());
         };
     }
 

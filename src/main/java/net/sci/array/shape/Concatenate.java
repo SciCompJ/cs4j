@@ -33,7 +33,7 @@ public class Concatenate
     
     public <T> Array<T> process(Array<T> array1, Array<? extends T> array2)
     {
-        int nd = Math.max(array1.dimensionality(), dim + 1);
+        int nd = Math.max(array1.ndims(), dim + 1);
         int[] newDims = new int[nd];
         for (int d = 0; d < nd; d++)
         {
@@ -49,8 +49,8 @@ public class Concatenate
             else
             {
                 // For the dimension of concatenation, simply add the size of each array
-                int size =  array1.dimensionality() > d ? array1.size(d) : 1;
-                size += array2.dimensionality() > d ? array2.size(d) : 1;
+                int size =  array1.ndims() > d ? array1.size(d) : 1;
+                size += array2.ndims() > d ? array2.size(d) : 1;
                 newDims[d] = size;
             }
         }
@@ -60,7 +60,7 @@ public class Concatenate
 
         int[] offset = new int[nd];
         ArrayUtils.copy(array1, result, offset);
-        offset[this.dim] = array1.dimensionality() > this.dim ? array1.size(this.dim) : 1;
+        offset[this.dim] = array1.ndims() > this.dim ? array1.size(this.dim) : 1;
         ArrayUtils.copy(array2, result, offset);
                 
         return result;

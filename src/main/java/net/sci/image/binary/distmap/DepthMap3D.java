@@ -41,7 +41,7 @@ public class DepthMap3D extends AlgoStub implements ArrayOperator
     public <T> ScalarArray<?> process(Array<T> array)
     {
         // check conditions
-        if (array.dimensionality() != 3)
+        if (array.ndims() != 3)
         {
             throw new RuntimeException("Requires array with dimensionality 3");
         }
@@ -131,7 +131,7 @@ public class DepthMap3D extends AlgoStub implements ArrayOperator
     
     public boolean canProcess(Array<?> array)
     {
-        if (array.dimensionality() != 3) return false;
+        if (array.ndims() != 3) return false;
         if (array.elementClass() != Binary.class) return false;
         return true;
     }

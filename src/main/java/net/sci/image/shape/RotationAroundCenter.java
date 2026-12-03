@@ -139,7 +139,7 @@ public class RotationAroundCenter extends AlgoStub implements ImageArrayOperator
     @Override
     public <T> Array<?> process(Array<T> array)
     {
-        if (array.dimensionality() != 2)
+        if (array.ndims() != 2)
         {
             throw new IllegalArgumentException("Requires an array of dimensionality 2");
         }
@@ -166,7 +166,7 @@ public class RotationAroundCenter extends AlgoStub implements ImageArrayOperator
     
     public boolean canProcess(Array<?> array)
     {
-        if (array.dimensionality() != 2)
+        if (array.ndims() != 2)
             return false;
         return array instanceof ScalarArray || array instanceof VectorArray;
     }

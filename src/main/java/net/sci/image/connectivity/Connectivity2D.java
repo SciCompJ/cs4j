@@ -143,7 +143,7 @@ public interface Connectivity2D extends Connectivity
         int[] offset0 = new int[] {0, 0};
         
         ArrayList<int[]> offsets = new ArrayList<int[]>(4);
-        int nd = Math.min(conn.dimensionality(), 2);
+        int nd = Math.min(conn.ndims(), 2);
         for (int[] offset : conn.offsets())
         {
             // create new 2D offset
@@ -240,7 +240,7 @@ public interface Connectivity2D extends Connectivity
     // Default implementation of the Dimensional interface
 
     @Override
-    public default int dimensionality()
+    public default int ndims()
     {
         return 2;
     }

@@ -119,11 +119,11 @@ public class KillBorders extends AlgoStub implements ArrayOperator
     @Override
     public <T> ScalarArray<?> process(Array<T> array)
     {
-        if (array instanceof ScalarArray && array.dimensionality() == 2)
+        if (array instanceof ScalarArray && array.ndims() == 2)
         {
             return processScalar2d(ScalarArray2D.wrap((ScalarArray<?>) array));
         }
-        else if (array instanceof ScalarArray && array.dimensionality() == 3)
+        else if (array instanceof ScalarArray && array.ndims() == 3)
         {
             return processScalar3d(ScalarArray3D.wrap((ScalarArray<?>) array));
         }
@@ -135,6 +135,6 @@ public class KillBorders extends AlgoStub implements ArrayOperator
     
     public boolean canProcess(Array<?> array)
     {
-        return array instanceof ScalarArray<?> && (array.dimensionality() == 2 || array.dimensionality() == 3);
+        return array instanceof ScalarArray<?> && (array.ndims() == 2 || array.ndims() == 3);
     }
 }

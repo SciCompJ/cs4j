@@ -96,7 +96,7 @@ public interface Connectivity3D extends Connectivity
         int[] offset0 = new int[] {0, 0, 0};
 
         ArrayList<int[]> offsets = new ArrayList<int[]>();
-        int nd = Math.min(conn.dimensionality(), 3);
+        int nd = Math.min(conn.ndims(), 3);
         for (int[] offset : conn.offsets())
         {
             // create new 3D offset
@@ -196,7 +196,7 @@ public interface Connectivity3D extends Connectivity
     // Default implementation of the Dimensional interface
 
     @Override
-    public default int dimensionality()
+    public default int ndims()
     {
         return 3;
     }

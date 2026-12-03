@@ -46,7 +46,7 @@ public class BinaryImage3DBoundaryMesh extends AlgoStub
      */
     public Mesh3D process(Array<?> array)
     {
-        if (array.dimensionality() != 3)
+        if (array.ndims() != 3)
         {
             throw new RuntimeException("Requires a 3D array as input");
         }

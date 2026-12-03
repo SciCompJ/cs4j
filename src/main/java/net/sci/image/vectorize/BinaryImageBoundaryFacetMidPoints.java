@@ -53,12 +53,12 @@ public class BinaryImageBoundaryFacetMidPoints extends AlgoStub
         }
         
         BinaryArray binaryArray = BinaryArray.wrap(array);
-        return switch(binaryArray.dimensionality())
+        return switch(binaryArray.ndims())
         {
             case 2 -> processBinary2d(BinaryArray2D.wrap(binaryArray));
             case 3 -> processBinary3d(BinaryArray3D.wrap(binaryArray));
             default -> throw new RuntimeException(
-                    "Can not process array with dimensionality " + binaryArray.dimensionality());
+                    "Can not process array with dimensionality " + binaryArray.ndims());
         };
     }
     
