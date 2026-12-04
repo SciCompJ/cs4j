@@ -5,6 +5,7 @@ package net.sci.image.segmentation;
 
 
 import net.sci.algo.AlgoStub;
+import net.sci.array.ArrayUtils;
 import net.sci.array.binary.BinaryArray;
 import net.sci.array.binary.BinaryArray2D;
 import net.sci.array.binary.BinaryArray3D;
@@ -64,11 +65,41 @@ public class ValueThreshold extends AlgoStub implements ImageArrayOperator, Scal
         this.upperThreshold = upperThreshold;
     }
 
-	public void processScalar(ScalarArray<?> source, BinaryArray target)
+    /**
+     * Computes threshold on each element of the first array, puts the result in
+     * the second input argument, and returns the reference to the binary array.
+     * If second argument is null, a new array is created and returned.
+     * 
+     * @param source
+     *            the array containing the scalar values to threshold
+     * @param target
+     *            the reference to the output array
+     * @throws IllegalArgumentException
+     *             if arrays do not have same number of dimensions
+     * @throws IllegalArgumentException
+     *             if arrays do not have same shape
+     */
+	public BinaryArray processScalar(ScalarArray<?> source, BinaryArray target)
 	{
+	    if (target == null)
+	    {
+	        target = BinaryArray.create(source.shape());
+	    }
+	    
+	    // check input validity
+        if (!ArrayUtils.isSameDimension(source, target))
+        {
+            throw new IllegalArgumentException("Input arrays must have same dimensionality");
+        }
+        if (!ArrayUtils.isSameShape(source, target))
+        {
+            throw new IllegalArgumentException("Input arrays must have same size");
+        }
+        
+        // Dispatch to specialized methods depending on array dimensionality
 	    switch (source.ndims())
 	    {
-            case 2:
+            case 2 -> 
             {
                 if (this.upperThreshold)
                 {
@@ -78,9 +109,8 @@ public class ValueThreshold extends AlgoStub implements ImageArrayOperator, Scal
                 {
                     lowerThreshold2d(ScalarArray2D.wrapScalar2d(source), BinaryArray2D.wrap(target));
                 }
-                break;
             }   
-            case 3:
+            case 3 ->
             {
                 if (this.upperThreshold)
                 {
@@ -90,9 +120,8 @@ public class ValueThreshold extends AlgoStub implements ImageArrayOperator, Scal
                 {
                     lowerThreshold3d(ScalarArray3D.wrapScalar3d(source), BinaryArray3D.wrap(target));
                 }
-                break;
             }   
-            default:
+            default ->
             {
                 if (this.upperThreshold)
                 {
@@ -104,6 +133,8 @@ public class ValueThreshold extends AlgoStub implements ImageArrayOperator, Scal
                 }
             }
 	    }
+	    
+	    return target;
 	}
 	
     private void upperThreshold2d(ScalarArray2D<?> source, BinaryArray2D target)
