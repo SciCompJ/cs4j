@@ -68,13 +68,13 @@ public interface Float64VectorArray extends VectorArray<Float64Vector, Float64>
     }
     
     /**
-     * Encapsulates the specified array into a new Float64VectorArray, by
-     * creating a Wrapper if necessary. If the original array is already an
-     * instance of Float64VectorArray, it is returned.
+     * Encapsulates the specified array into a new {@code Float64VectorArray},
+     * by creating a {@code Wrapper} if necessary. If the original array is
+     * already an instance of {@code Float64VectorArray}, it is returned.
      * 
      * @param array
-     *            the original array
-     * @return a Float64VectorArray view of the original array
+     *            the original array of vector data
+     * @return a {@code Float64VectorArray} view of the original array
      */
     @SuppressWarnings("unchecked")
     public static Float64VectorArray wrap(Array<?> array)
@@ -83,7 +83,7 @@ public interface Float64VectorArray extends VectorArray<Float64Vector, Float64>
         {
             return (Float64VectorArray) array;
         }
-        if (Float64Vector.class.isAssignableFrom(array.elementClass()))
+        if (array.elementInstanceOf(Float64Vector.class))
         {
             return new Wrapper((Array<Float64Vector>) array);
         }
@@ -370,8 +370,8 @@ public interface Float64VectorArray extends VectorArray<Float64Vector, Float64>
 
     /**
      * Utility class that implements a view on a channel of a
-     * <code>Float64VectorArray</code> array as a an instance of
-     * <code>Float64Array</code>.
+     * {@code Float64VectorArray} array as a an instance of
+     * {@code Float64Array}.
      * 
      * The view is able to modify values of the original array.
      *

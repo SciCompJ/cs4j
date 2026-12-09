@@ -69,13 +69,13 @@ public interface Float32VectorArray extends VectorArray<Float32Vector, Float32>
     }
     
     /**
-     * Encapsulates the specified array into a new Float32VectorArray, by
-     * creating a Wrapper if necessary. If the original array is already an
-     * instance of Float32VectorArray, it is returned.
+     * Encapsulates the specified array into a new {@code Float32VectorArray},
+     * by creating a {@code Wrapper} if necessary. If the original array is
+     * already an instance of {@code Float32VectorArray}, it is returned.
      * 
      * @param array
-     *            the original array
-     * @return a Float32VectorArray view of the original array
+     *            the original array  of vector data
+     * @return a {@code Float32VectorArray} view of the original array
      */
     @SuppressWarnings("unchecked")
     public static Float32VectorArray wrap(Array<?> array)
@@ -84,7 +84,7 @@ public interface Float32VectorArray extends VectorArray<Float32Vector, Float32>
         {
             return (Float32VectorArray) array;
         }
-        if (Float32Vector.class.isAssignableFrom(array.elementClass()))
+        if (array.elementInstanceOf(Float32Vector.class))
         {
             return new Wrapper((Array<Float32Vector>) array);
         }

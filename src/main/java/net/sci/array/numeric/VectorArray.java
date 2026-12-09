@@ -596,28 +596,28 @@ public interface VectorArray<V extends Vector<V, S>, S extends Scalar<S>> extend
     
     /**
      * Specialization of the Array Factory for generating instances of
-     * VectorArray. Provides a new method for creating arrays with specified
-     * dimension and number of components.
+     * {@code VectorArray}. Provides a new method for creating arrays with
+     * specified dimension and number of components.
      * 
      * @param <V>
      *            the type of the vector
      * @param <S>
      *            the type of the elements contained by this vector
-     *           
+     * 
      */
     public interface Factory<V extends Vector<V, S>, S extends Scalar<S>> extends Array.Factory<V>
     {
         /**
-         * Creates a new VectorArray with the specified dimensions and number of
-         * components (optional operation). Note that for some specialization of
-         * VectorArray, the number of components may be fixed, and this method
-         * may throw an exception.
+         * Creates a new {@code VectorArray} with the specified dimensions and
+         * number of components (optional operation). Note that for some
+         * specialization of {@code VectorArray}, the number of components may
+         * be fixed, and this method may throw an exception.
          * 
          * @param dims
          *            the dimensions of the array to be created
          * @param nComponents
          *            the number of components of the vectors
-         * @return a new instance of VectorArray
+         * @return a new instance of {@code VectorArray}
          */
         public VectorArray<V,S> create(int[] dims, int nComponents);
     }
@@ -655,8 +655,7 @@ public interface VectorArray<V extends Vector<V, S>, S extends Scalar<S>> extend
          * implementation.
          * 
          * @param values
-         *            a pre-allocated array with {@code getVectorLength()}
-         *            elements.
+         *            a pre-allocated array with {@code Vector.size()} elements.
          * @return the reference to the values array.
          */
         public default double[] getValues(double[] values)
@@ -824,13 +823,13 @@ public interface VectorArray<V extends Vector<V, S>, S extends Scalar<S>> extend
         }
 
         @Override
-        public net.sci.array.numeric.VectorArray.Factory<V, S> factory()
+        public VectorArray.Factory<V, S> factory()
         {
             return new net.sci.array.numeric.VectorArray.Factory<V,S>() 
             {
 
                 @Override
-                public Array<V> create(int[] dims, V value)
+                public VectorArray<V, S> create(int[] dims, V value)
                 {
                     return VectorArray.wrap(array.newInstance(dims));
                 }
