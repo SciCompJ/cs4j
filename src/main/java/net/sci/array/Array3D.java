@@ -9,6 +9,7 @@ import java.util.List;
 import java.util.Locale;
 
 import net.sci.array.impl.BufferedGenericArray3D;
+import net.sci.array.impl.PositionIterator3D;
 import net.sci.array.numeric.TriFunction;
 
 /**
@@ -326,7 +327,7 @@ public abstract class Array3D<T> implements Array<T>
         {
             public java.util.Iterator<int[]> iterator()
             {
-                return new PositionIterator3D();
+                return new PositionIterator3D(size0, size1, size2);
             }
         };
     }
@@ -352,78 +353,6 @@ public abstract class Array3D<T> implements Array<T>
 
     // =============================================================
     // Inner classes
-
-	/**
-     * Iterator over the positions of a 3D array.
-     * 
-     * @author dlegland
-     *
-     */
-    private class PositionIterator3D implements PositionIterator
-    {
-        int posX = -1;
-        int posY = 0;
-        int posZ = 0;
-        
-        public PositionIterator3D()
-        {
-        }
-        
-        @Override
-        public void forward()
-        {
-            posX++;
-            if (posX == size0)
-            {
-                posX = 0;
-                posY++;
-                if (posY == size1)
-                {
-                    posY = 0;
-                    posZ++;
-                }
-            }
-        }
-        
-        @Override
-        public int[] get()
-        {
-            return new int[] { posX, posY, posZ };
-        }
-        
-        public int get(int dim)
-        {
-            return switch (dim)
-            {
-                case 0 -> posX;
-                case 1 -> posY;
-                case 2 -> posZ;
-                default -> throw new IllegalArgumentException("Requires dimension beween 0 and 2");
-            };
-        }
-        
-        @Override
-        public int[] get(int[] pos)
-        {
-            pos[0] = posX;
-            pos[1] = posY;
-            pos[2] = posZ;
-            return pos;
-        }
-
-        @Override
-        public boolean hasNext()
-        {
-            return posX < size0 - 1 || posY < size1 - 1 || posZ < size2 - 1;
-        }
-        
-        @Override
-        public int[] next()
-        {
-            forward();
-            return new int[] { posX, posY, posZ };
-        }
-    }
     
     private static class Wrapper<T> extends Array3D<T> implements Array.View<T>
     {

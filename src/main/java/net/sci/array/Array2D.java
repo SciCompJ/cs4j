@@ -10,6 +10,7 @@ import java.util.Locale;
 import java.util.function.BiFunction;
 
 import net.sci.array.impl.BufferedGenericArray2D;
+import net.sci.array.impl.PositionIterator2D;
 
 /**
  * Base implementation for 2D arrays.
@@ -283,7 +284,7 @@ public abstract class Array2D<T> implements Array<T>
         {
             public java.util.Iterator<int[]> iterator()
             {
-                return new PositionIterator2D();
+                return new PositionIterator2D(size0, size1);
             }
         };
     }
@@ -295,7 +296,6 @@ public abstract class Array2D<T> implements Array<T>
         return containsPosition(pos[0], pos[1]);
     }
 
-    
     
     // =============================================================
     // Override Object methods
@@ -309,74 +309,6 @@ public abstract class Array2D<T> implements Array<T>
 
     // =============================================================
     // Inner classes
-
-	/**
-     * Iterator over the positions of an array.
-     * 
-     * @author dlegland
-     *
-     */
-    private class PositionIterator2D implements PositionIterator
-    {
-        int posX = -1;
-        int posY = 0;
-        
-        public PositionIterator2D()
-        {
-        }
-        
-        @Override
-        public void forward()
-        {
-            posX++;
-            if (posX == size0)
-            {
-                posX = 0;
-                posY++;
-            }
-        }
-        
-        @Override
-        public int[] get()
-        {
-            return new int[] { posX, posY };
-        }
-        
-        public int get(int dim)
-        {
-            switch (dim)
-            {
-            case 0:
-                return posX;
-            case 1:
-                return posY;
-            default:
-                throw new IllegalArgumentException("Requires dimension beween 0 and 1");
-            }
-        }
-        
-        @Override
-        public boolean hasNext()
-        {
-            return posX < size0 - 1 || posY < size1 - 1;
-        }
-        
-        @Override
-        public int[] next()
-        {
-            forward();
-            return new int[] { posX, posY };
-        }
-    
-        @Override
-        public int[] get(int[] pos)
-        {
-            pos[0] = posX;
-            pos[1] = posY;
-            return pos;
-        }
-    }
-    
     private static class Wrapper<T> extends Array2D<T> implements Array.View<T>
     {
         private Array<T> array;
@@ -448,13 +380,9 @@ public abstract class Array2D<T> implements Array<T>
 				throw new RuntimeException("Can not create Array2D instance from " + this.array.getClass().getName() + " class.");
 			}
 			
+            // Fill new array with input array
 			Array2D<T> result = (Array2D <T>) tmp;
-			
-			// Fill new array with input array
-			for (int[] pos : result.positions())
-            {
-                result.set(pos, this.array.get(pos));
-            }
+			result.fill(pos -> this.array.get(pos));
             
 			return result;
 		}
@@ -470,6 +398,5 @@ public abstract class Array2D<T> implements Array<T>
 		{
 			return array.iterator();
 		}
-
 	}
 }

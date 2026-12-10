@@ -4,6 +4,8 @@
 package net.sci.array;
 
 import net.sci.array.impl.DefaultPositionIterator;
+import net.sci.array.impl.PositionIterator2D;
+import net.sci.array.impl.PositionIterator3D;
 
 /**
  * Iterator over the element positions within a multi-dimensional array. Can be
@@ -21,7 +23,12 @@ public interface PositionIterator extends java.util.Iterator<int[]>
      */
     public static PositionIterator of(int[] dims)
     {
-        return new DefaultPositionIterator(dims);
+        return switch (dims.length)
+        {
+            case 2 -> new PositionIterator2D(dims[0], dims[1]);
+            case 3 -> new PositionIterator3D(dims[0], dims[1], dims[2]);
+            default -> new DefaultPositionIterator(dims);
+        };
     }
     
     /**
@@ -33,7 +40,7 @@ public interface PositionIterator extends java.util.Iterator<int[]>
      */
     public static PositionIterator of(Array<?> array)
     {
-        return new DefaultPositionIterator(array.shape());
+        return of(array.shape());
     }
     
     /**
