@@ -4,6 +4,7 @@
 package net.sci.image;
 
 import java.io.PrintStream;
+import java.util.stream.Stream;
 
 import net.sci.axis.CategoricalAxis;
 import net.sci.geom.geom2d.Point2D;
@@ -402,17 +403,18 @@ public class Calibration
     // =============================================================
     // generic methods
 
+    /**
+     * Creates a deep copy of this {@code Calibration} instance.
+     * 
+     * @return a copy of this {@code Calibration}.
+     */
     public Calibration duplicate()
     {
         // create new Calibration object
-        int nd = this.axes.length;
-        Calibration res = new Calibration(nd);
+        Calibration res = new Calibration(this.axes.length);
         
         // duplicate direction axes
-        for (int d = 0; d < nd; d++)
-        {
-            res.axes[d] = this.axes[d].duplicate();
-        }
+        res.axes = duplicateAxes();
         
         // also duplicates channel axis
         res.channelAxis = this.channelAxis.duplicate();
@@ -421,21 +423,20 @@ public class Calibration
         return res;
     }
     
+    /**
+     * Creates a new array of {@code ImageAxis} containing copies of the
+     * meta-data associated to each image axis.
+     * 
+     * @return an array of {@code ImageAxis} containing the meta-data associated
+     *         to each image axis.
+     */
     public ImageAxis[] duplicateAxes()
     {
-        // create new Calibration object
-        int nd = this.axes.length;
-        ImageAxis[] res = new ImageAxis[nd];
-        
-        // duplicate direction axes
-        for (int d = 0; d < nd; d++)
-        {
-            res[d] = this.axes[d].duplicate();
-        }
-        
-        // return duplicated axes
-        return res;
+        return Stream.of(this.axes)
+                .map(ax -> ax.duplicate())
+                .toArray(ImageAxis[]::new);
     }
+    
     
     // =============================================================
     // debug methods

@@ -25,13 +25,14 @@ public class CategoricalAxis implements Axis
      * 
      * @param name
      *            the name of the axis
-     * @param levels
-     *            the list of unique levels describing axis
+     * @param itemNames
+     *            the list of item names axis. Item names are expected to be
+     *            unique, but no check-up is performed
      * @return a new instance of CategoricalAxis
      */
-    public static final CategoricalAxis create(String name, String[] levels)
+    public static final CategoricalAxis create(String name, String[] itemNames)
     {
-        return new CategoricalAxis(name, levels);
+        return new CategoricalAxis(name, itemNames);
     }
     
     
@@ -84,17 +85,25 @@ public class CategoricalAxis implements Axis
      * Returns the name a specific item within the axis.
      * 
      * @param index
-     *            the index of the category
-     * @return the name of the category for the given index
+     *            the index of the item
+     * @return the name of the item for the given index
      */
     public String itemName(int index)
     {
         return this.itemNames[index];
     }
     
-    public void setItemName(int index, String string)
+    /**
+     * Changes the name a specific item within the axis.
+     * 
+     * @param index
+     *            the index of the item
+     * @param itemName
+     *            the name of the item for the given index
+     */
+    public void setItemName(int index, String itemName)
     {
-        this.itemNames[index] = string;
+        this.itemNames[index] = itemName;
     }
     
     /**
@@ -108,6 +117,23 @@ public class CategoricalAxis implements Axis
     {
         if (this.itemNames == null) return null;
         return Arrays.copyOf(this.itemNames, this.itemNames.length);
+    }
+    
+    /**
+     * Changes the item names associated to this axis.
+     * 
+     * @param newNames
+     *            the new array of names.
+     * @throws IllegalArgumentException
+     *             if the size of array does not match axis item count
+     */
+    public void setItemNames(String[] newNames)
+    {
+        if (this.itemNames != null && this.itemNames.length != newNames.length)
+        {
+            throw new IllegalArgumentException("The length of the input string array must match the number of items of axis");
+        }
+        this.itemNames = Arrays.copyOf(newNames, newNames.length);
     }
     
 

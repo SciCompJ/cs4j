@@ -19,8 +19,6 @@ import net.sci.array.Array;
 import net.sci.array.ArrayOperator;
 import net.sci.array.ArrayUtils;
 import net.sci.array.binary.Binary;
-import net.sci.array.color.RGB16;
-import net.sci.array.color.RGB8;
 import net.sci.image.io.ImageIOImageReader;
 import net.sci.image.io.MetaImageReader;
 import net.sci.image.io.TiffImageReader;
@@ -177,6 +175,14 @@ public class Image
     {
         this(data);
         
+        // try to propagate type of parent image
+        if (parent.type.isCompatibleWith(this.data) && this.data.elementClass() != Binary.class)
+        {
+            // update type and refresh calibration
+            this.type = parent.type;
+            this.type.setupCalibration(this);
+        }
+        
         // additional processing to take into account parent image
         copyMetaData(parent);
         copyDisplaySettings(parent);
@@ -234,6 +240,12 @@ public class Image
         {
             this.calibration.axes = parent.calibration.duplicateAxes();
         }
+        
+        // also duplicate channel axis if appropriate
+        if (type == parent.type)
+        {
+            this.calibration.channelAxis = parent.calibration.channelAxis.duplicate();
+        }
     }
     
     private void copyDisplaySettings(Image parent)
@@ -243,19 +255,15 @@ public class Image
         // intensity nor distance)
         if (parent.type.isCompatibleWith(this.data) && this.data.elementClass() != Binary.class)
         {
-            // update type and refresh calibration
-            this.type = parent.type;
-            this.type.setupCalibration(this);
+//            // update type and refresh calibration
+//            this.type = parent.type;
+//            this.type.setupCalibration(this);
             
             if (this.type == ImageType.COLOR)
             {
                 // Additional processing to propagate settings only if same data
                 // type
-                if (this.data.elementClass() == RGB8.class && parent.data.elementClass() == RGB8.class)
-                {
-                    this.displaySettings = parent.displaySettings.duplicate();
-                }
-                if (this.data.elementClass() == RGB16.class && parent.data.elementClass() == RGB16.class)
+                if (this.data.elementClass() == parent.data.elementClass())
                 {
                     this.displaySettings = parent.displaySettings.duplicate();
                 }

@@ -17,7 +17,6 @@ import net.sci.array.ArrayOperator;
  */
 public class Duplicate extends AlgoStub implements ArrayOperator
 {
-
     /**
      * Default empty constructor.
      */
@@ -28,18 +27,12 @@ public class Duplicate extends AlgoStub implements ArrayOperator
     @Override
     public <T> Array<?> process(Array<T> array)
     {
-        if (array.ndims() == 2)
+        return switch (array.ndims())
         {
-            return process2d(Array2D.wrap(array));
-        }
-        else if (array.ndims() == 3)
-        {
-            return process3d(Array3D.wrap(array));
-        }
-        else
-        {
-            return array.duplicate();
-        }
+            case 2 -> process2d(Array2D.wrap(array));
+            case 3 -> process3d(Array3D.wrap(array));
+            default -> array.duplicate();
+        };
     }
     
     private <T> Array2D<T> process2d(Array2D<T> array)
