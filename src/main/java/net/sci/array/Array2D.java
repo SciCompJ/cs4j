@@ -309,94 +309,91 @@ public abstract class Array2D<T> implements Array<T>
 
     // =============================================================
     // Inner classes
+    
     private static class Wrapper<T> extends Array2D<T> implements Array.View<T>
     {
         private Array<T> array;
-        
+
         protected Wrapper(Array<T> array)
         {
             super(0, 0);
             if (array.ndims() < 2)
             {
-                throw new IllegalArgumentException("Requires an array with at least two dimensions");
+                throw new IllegalArgumentException(
+                        "Requires an array with at least two dimensions");
             }
             this.array = array;
             this.size0 = array.size(0);
             this.size1 = array.size(1);
         }
-        
+
         @Override
         public T get(int x, int y)
         {
             // set value at specified position
-            return this.array.get(new int[] {x, y});
+            return this.array.get(new int[] { x, y });
         }
 
         @Override
         public void set(int x, int y, T value)
         {
             // set value at specified position
-            this.array.set(new int[] {x, y}, value);
+            this.array.set(new int[] { x, y }, value);
         }
 
         @Override
         public Collection<Array<?>> parentArrays()
         {
             return List.of(array);
-        }	
-        
+        }
+
         @Override
-		public Array<T> newInstance(int... dims)
-		{
-			return this.array.newInstance(dims);
-		}
+        public Array<T> newInstance(int... dims)
+        {
+            return this.array.newInstance(dims);
+        }
 
-		@Override
-		public Factory<T> factory()
-		{
-			return this.array.factory();
-		}
+        @Override
+        public Factory<T> factory()
+        {
+            return this.array.factory();
+        }
 
-		@Override
-		public T get(int[] pos)
-		{
-			// return value from specified position
-			return this.array.get(pos);
-		}
+        @Override
+        public T get(int[] pos)
+        {
+            // return value from specified position
+            return this.array.get(pos);
+        }
 
-		@Override
-		public void set(int[] pos, T value)
-		{
-			// set value at specified position
-			this.array.set(pos, value);
-		}
+        @Override
+        public void set(int[] pos, T value)
+        {
+            // set value at specified position
+            this.array.set(pos, value);
+        }
 
-		@Override
-		public Array2D<T> duplicate()
-		{
-			Array<T> tmp = this.array.newInstance(this.size0, this.size1);
-			if (!(tmp instanceof Array2D))
-			{
-				throw new RuntimeException("Can not create Array2D instance from " + this.array.getClass().getName() + " class.");
-			}
-			
+        @Override
+        public Array2D<T> duplicate()
+        {
+            Array2D<T> res = Array2D.wrap(this.array.newInstance(this.size0, this.size1));
+
             // Fill new array with input array
-			Array2D<T> result = (Array2D <T>) tmp;
-			result.fill(pos -> this.array.get(pos));
-            
-			return result;
-		}
-		
-		@Override
-		public Class<T> elementClass()
-		{
-			return array.elementClass();
-		}
-		
-		@Override
-		public Array.Iterator<T> iterator()
-		{
-			return array.iterator();
-		}
-	}
+            res.fill(pos -> this.array.get(pos));
+
+            return res;
+        }
+
+        @Override
+        public Class<T> elementClass()
+        {
+            return array.elementClass();
+        }
+
+        @Override
+        public Array.Iterator<T> iterator()
+        {
+            return array.iterator();
+        }
+    }
 }

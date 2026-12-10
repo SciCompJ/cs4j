@@ -446,20 +446,12 @@ public abstract class Array3D<T> implements Array<T>
         @Override
         public Array3D<T> duplicate()
         {
-            Array<T> tmp = this.array.newInstance(this.size0, this.size1, this.size2);
-            if (!(tmp instanceof Array3D))
-            {
-                throw new RuntimeException("Can not create Array3D instance from " + this.array.getClass().getName() + " class.");
-            }
-            
-            Array3D<T> result = (Array3D <T>) tmp;
+            Array3D<T> res = Array3D.wrap(this.array.newInstance(this.size0, this.size1, this.size2));
             
             // Fill new array with input array
-            for (int[] pos : result.positions())
-            {
-                result.set(pos, this.array.get(pos));
-            }
-            return result;
+            res.fill(pos -> this.array.get(pos));
+            
+            return res;
         }
         
         @Override

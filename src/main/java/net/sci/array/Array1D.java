@@ -261,19 +261,20 @@ public abstract class Array1D<T> implements Array<T>
     }
 
     private static class Wrapper<T> extends Array1D<T>
-	{
-		private Array<T> array;
-		
-		protected Wrapper(Array<T> array)
-		{
-			super(0);
-			if (array.ndims() < 1)
-			{
-				throw new IllegalArgumentException("Requires an array with at least one dimensions");
-			}
-			this.array = array;
-			this.size0 = array.size(0);
-		}
+    {
+        private Array<T> array;
+
+        protected Wrapper(Array<T> array)
+        {
+            super(0);
+            if (array.ndims() < 1)
+            {
+                throw new IllegalArgumentException(
+                        "Requires an array with at least one dimensions");
+            }
+            this.array = array;
+            this.size0 = array.size(0);
+        }
 
         @Override
         public T get(int x)
@@ -289,62 +290,56 @@ public abstract class Array1D<T> implements Array<T>
             this.array.set(new int[] {x}, value);
         }
 
-		@Override
-		public Array<T> newInstance(int... dims)
-		{
-			return this.array.newInstance(dims);
-		}
+        @Override
+        public Array<T> newInstance(int... dims)
+        {
+            return this.array.newInstance(dims);
+        }
 
-		@Override
-		public Factory<T> factory()
-		{
-			return this.array.factory();
-		}
+        @Override
+        public Factory<T> factory()
+        {
+            return this.array.factory();
+        }
 
-		@Override
-		public T get(int[] pos)
-		{
-			// return value from specified position
-			return this.array.get(pos);
-		}
+        @Override
+        public T get(int[] pos)
+        {
+            // return value from specified position
+            return this.array.get(pos);
+        }
 
-		@Override
-		public void set(int[] pos, T value)
-		{
-			// set value at specified position
-			this.array.set(pos, value);
-		}
+        @Override
+        public void set(int[] pos, T value)
+        {
+            // set value at specified position
+            this.array.set(pos, value);
+        }
 
-		@Override
-		public Array1D<T> duplicate()
-		{
-			Array<T> tmp = this.array.newInstance(this.size0);
-			if (!(tmp instanceof Array1D))
-			{
-				throw new RuntimeException("Can not create Array2D instance from " + this.array.getClass().getName() + " class.");
-			}
-			
-			Array1D<T> result = (Array1D <T>) tmp;
-			
-			// Fill new array with input array
-			for (int[] pos : result.positions())
+        @Override
+        public Array1D<T> duplicate()
+        {
+            Array1D<T> res = Array1D.wrap(this.array.newInstance(this.size0));
+
+            // Fill new array with input array
+            for (int i = 0; i < this.size0; i++)
             {
-                result.set(pos, this.array.get(pos));
+                res.set(i, this.get(i));
             }
-            
-			return result;
-		}
-		
-		@Override
-		public Class<T> elementClass()
-		{
-			return array.elementClass();
-		}
-		
-		@Override
-		public Array.Iterator<T> iterator()
-		{
-			return array.iterator();
-		}
-	}
+
+            return res;
+        }
+
+        @Override
+        public Class<T> elementClass()
+        {
+            return array.elementClass();
+        }
+
+        @Override
+        public Array.Iterator<T> iterator()
+        {
+            return array.iterator();
+        }
+    }
 }
