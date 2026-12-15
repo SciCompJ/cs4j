@@ -6,6 +6,7 @@ package net.sci.image;
 import java.awt.image.BufferedImage;
 import java.awt.image.IndexColorModel;
 import java.awt.image.WritableRaster;
+import java.util.stream.IntStream;
 
 import net.sci.array.Array;
 import net.sci.array.binary.Binary;
@@ -13,11 +14,13 @@ import net.sci.array.binary.BinaryArray;
 import net.sci.array.binary.BinaryArray2D;
 import net.sci.array.color.Color;
 import net.sci.array.color.ColorMap;
+import net.sci.array.color.ColorMapFactory;
 import net.sci.array.color.ColorMaps;
 import net.sci.array.color.RGB16;
 import net.sci.array.color.RGB16Array;
 import net.sci.array.color.RGB8;
 import net.sci.array.color.RGB8Array;
+import net.sci.array.numeric.Int;
 import net.sci.array.numeric.IntArray;
 import net.sci.array.numeric.IntArray2D;
 import net.sci.array.numeric.Scalar;
@@ -99,14 +102,10 @@ public interface ImageType
 
             // scalar images use display range and current LUT
             DisplaySettings settings = image.getDisplaySettings();
-            ColorMap lut = settings.getColorMap();
-            if (lut == null)
-            {
-                lut = ColorMaps.GRAY.createColorMap(256); 
-            }
+            ColorMap cmap = getColorMap(settings, ColorMaps.GRAY);
 
             // Computes the color model
-            IndexColorModel cm = createIndexColorModel(lut);  
+            IndexColorModel cm = createIndexColorModel(cmap);
 
             // scalar images use display range and current LUT
             // compute slope for intensity conversions
@@ -114,10 +113,9 @@ public interface ImageType
             double extent = displayRange[1] - displayRange[0];
             double val0 = displayRange[0];
             
+            // Create the AWT image
             int sizeX = array.size(0);
             int sizeY = array.size(1);
-            
-            // Create the AWT image
             BufferedImage bufImg = new BufferedImage(sizeX, sizeY, BufferedImage.TYPE_BYTE_INDEXED, cm);
             
             // Populate the raster
@@ -151,23 +149,14 @@ public interface ImageType
         @Override
         public void setupDisplaySettings(Image image)
         {
-            Class<?> dataClass = image.data.elementClass();
-            if (dataClass == UInt8.class)
+            image.displaySettings.displayRange = switch (image.data.sampleElement())
             {
-                image.displaySettings.displayRange = new double[] { 0, 255 };
-            }
-            else if (dataClass == UInt16.class)
-            {
-                image.displaySettings.displayRange = new double[] { 0, 65535 };
-            }
-            else if (ScalarArray.class.isAssignableFrom(dataClass))
-            {
-                image.displaySettings.displayRange = new double[] { 0, 1.0 };
-            }
-            else
-            {
-                throw new RuntimeException("Grayscale or intensity images require scalar array for data");
-            }        
+                case UInt8 uint -> new double[] { 0, 255 };
+                case UInt16 uint -> new double[] { 0, 65535 };
+                case Scalar<?> scalar -> new double[] { 0, 1.0 };
+                default -> throw new IllegalArgumentException(
+                        "Grayscale or intensity images require scalar array for data");
+            };
         }
 
         @Override
@@ -190,14 +179,15 @@ public interface ImageType
             // Check adequacy of array type with image type
             Array<?> array = image.getData();
             checkDimensionalityIs2(array);
-            // Check if the array contains RGB8 data
-            if (!(array instanceof ScalarArray))
+            
+            // Check if the array contains scalar data
+            if (!array.elementInstanceOf(Scalar.class))
             {
                 throw new RuntimeException("Grayscale or intensity images must refer to an array of UInt8");
             }
             
-            // convert to ScalarArray2D either by class cast or by wrapping
-            ScalarArray2D<?> array2d = ScalarArray2D.wrapScalar2d((ScalarArray<?>) array);
+            @SuppressWarnings({ "unchecked", "rawtypes" })
+            ScalarArray2D<?> array2d = ScalarArray2D.wrapScalar2d(ScalarArray.wrap((Array<Scalar>) array));
             
             return createAwtImage_scalar(array2d, image.getDisplaySettings());
         }
@@ -205,7 +195,7 @@ public interface ImageType
         @Override
         public boolean isCompatibleWith(Array<?> array)
         {
-            return Scalar.class.isAssignableFrom(array.elementClass());
+            return array.elementInstanceOf(Scalar.class);
         }
 
         @Override
@@ -218,11 +208,12 @@ public interface ImageType
         public void setupDisplaySettings(Image image)
         {
             Array<?> array = image.getData();
-            if (array instanceof IntArray)
+            if (array.elementInstanceOf(Int.class))
             {
                 // for integer arrays, use range defined by type
-                double minVal = ((IntArray<?>) array).typeMin().value();
-                double maxVal = ((IntArray<?>) array).typeMax().value();
+                Int<?> sample = (Int<?>) array.sampleElement();
+                double minVal = sample.typeMin().value();
+                double maxVal = sample.typeMax().value();
                 image.displaySettings.displayRange = new double[] { minVal, maxVal};
             }
             else
@@ -255,27 +246,21 @@ public interface ImageType
             {
                 throw new RuntimeException("Requires an image with array dimensionality equal to 2");
             }
-            if (!(array instanceof ScalarArray))
+            if (!array.elementInstanceOf(Scalar.class))
             {
                 throw new RuntimeException("Distance maps requires images containing an array of Scalars");
             }
-            ScalarArray2D<?> array2d = ScalarArray2D.wrapScalar2d((ScalarArray<?>) array);
+            @SuppressWarnings({ "unchecked", "rawtypes" })
+            ScalarArray2D<?> array2d = ScalarArray2D.wrapScalar2d(ScalarArray.wrap((Array<Scalar>) array));
+            
+            // Computes the color model from image LUT, creating a default one if necessary
             DisplaySettings settings = image.getDisplaySettings();
-            
-            // extract LUT from image, or create one otherwise
-            ColorMap lut = settings.getColorMap();
-            if (lut == null)
-            {
-                lut = ColorMaps.GRAY.createColorMap(255); 
-            }
+            ColorMap cmap = getColorMap(settings, ColorMaps.JET);
+            IndexColorModel cm = createIndexColorModel(cmap, settings.getBackgroundColor());  
     
-            // Computes the color model
-            IndexColorModel cm = createIndexColorModel(lut, settings.getBackgroundColor());  
-            
+            // Create the AWT image
             int sizeX = array.size(0);
             int sizeY = array.size(1);
-            
-            // Create the AWT image
             BufferedImage bufImg = new BufferedImage(sizeX, sizeY, BufferedImage.TYPE_BYTE_INDEXED, cm);
            
             // Populate the raster
@@ -323,6 +308,192 @@ public interface ImageType
         public String toString()
         {
             return "Distance";
+        }
+    };
+
+    /**
+     * Image type with values that vary above and below zero. Examples are
+     * deviations from a standard value, components of gradient vectors...
+     * 
+     * For floating point values, NaN values are considered as background.
+     */
+    public final static ImageType DIVERGING = new ImageType()
+    {
+        @Override
+        public BufferedImage createAwtImage(Image image)
+        {
+            // Check adequacy of array type with image type
+            Array<?> array = image.getData();
+            if (array.ndims() != 2)
+            {
+                throw new RuntimeException("Requires an image with array dimensionality equal to 2");
+            }
+            // Check if the array contains scalar data
+            if (!array.elementInstanceOf(Scalar.class))
+            {
+                throw new RuntimeException("Divergent images must contain scalar elements, not " + array.elementClass());
+            }
+            @SuppressWarnings({ "unchecked", "rawtypes" })
+            ScalarArray2D<?> array2d = ScalarArray2D.wrapScalar2d(ScalarArray.wrap((Array<Scalar>) array));
+            
+            // extract LUT from image, or create one otherwise
+            DisplaySettings settings = image.getDisplaySettings();
+            ColorMap cmap = getColorMap(settings, ColorMaps.BLUE_WHITE_RED);
+
+            // Computes the color model
+            IndexColorModel cm = createIndexColorModel(cmap, settings.backgroundColor);
+            
+            // Create the AWT image
+            int sizeX = array.size(0);
+            int sizeY = array.size(1);
+            BufferedImage bufImg = new BufferedImage(sizeX, sizeY, BufferedImage.TYPE_BYTE_INDEXED, cm);
+           
+            // Populate the raster
+            WritableRaster raster = bufImg.getRaster();
+            double v0 = settings.getDisplayRange()[0];
+            double v1 = settings.getDisplayRange()[1];
+            double range = (v1 - v0); 
+            for (int y = 0; y < sizeY; y++)
+            {
+                for (int x = 0; x < sizeX; x++)
+                {
+                    double value = array2d.getValue(x, y);
+                    int index = Double.isFinite(value) ? (int) Math.clamp((value - v0) * 255.0 / range, 0, 254) + 1 : 0;
+                    raster.setSample(x, y, 0, index);
+                }
+            }
+
+            return bufImg;
+        }
+
+        @Override
+        public boolean isCompatibleWith(Array<?> array)
+        {
+            return Scalar.class.isAssignableFrom(array.elementClass());
+        }
+
+        @Override
+        public void setupCalibration(Image image)
+        {
+            image.getCalibration().setChannelAxis(new CategoricalAxis("Value", new String[] { "Value" }));
+        }
+
+        @Override
+        public void setupDisplaySettings(Image image)
+        {
+            DisplaySettings settings = image.getDisplaySettings();
+            
+            // updates display range
+            Array<?> array = image.getData();
+            if (array.elementInstanceOf(Int.class))
+            {
+                // for integer arrays, use range defined by type
+                double maxVal = ((Int<?>) array.sampleElement()).typeMax().value();
+                image.displaySettings.displayRange = new double[] { -maxVal, maxVal};
+            }
+            else
+            {
+                // default value range for floating point values
+                image.displaySettings.displayRange = new double[] { 0.0, 1.0};
+            }
+            
+            // compute JET lut by default
+            settings.setColorMap(ColorMaps.BLUE_WHITE_RED.createColorMap(256));
+            // Display NaN values as green.
+            settings.setBackgroundColor(RGB8.GREEN);
+        }
+
+        @Override
+        public String toString()
+        {
+            return "Value";
+        }
+    };
+
+    /**
+     * Image type containing angle values. Values range within a finite
+     * interval, with a periodic or cyclic behavior: the minimal and maximal
+     * bounds of the interval correspond to the same value.
+     * 
+     * For floating point values, NaN values are considered as background.
+     */
+    public final static ImageType ANGLE = new ImageType()
+    {
+        @Override
+        public BufferedImage createAwtImage(Image image)
+        {
+            // Check adequacy of array type with image type
+            Array<?> array = image.getData();
+            if (array.ndims() != 2)
+            {
+                throw new RuntimeException("Requires an image with array dimensionality equal to 2");
+            }
+            // Check if the array contains scalar data
+            if (!array.elementInstanceOf(Scalar.class))
+            {
+                throw new RuntimeException("Angle images must contain scalar elements, not " + array.elementClass());
+            }
+            @SuppressWarnings({ "unchecked", "rawtypes" })
+            ScalarArray2D<?> array2d = ScalarArray2D.wrapScalar2d(ScalarArray.wrap((Array<Scalar>) array));
+            
+            // extract LUT from image, or create one otherwise
+            DisplaySettings settings = image.getDisplaySettings();
+            ColorMap cmap = getColorMap(settings, ColorMaps.HSV);
+            IndexColorModel cm = createIndexColorModel(cmap, settings.backgroundColor);
+
+            // Create the AWT image
+            int sizeX = array.size(0);
+            int sizeY = array.size(1);
+            BufferedImage bufImg = new BufferedImage(sizeX, sizeY, BufferedImage.TYPE_BYTE_INDEXED, cm);
+           
+            // Populate the raster
+            WritableRaster raster = bufImg.getRaster();
+            double v0 = settings.getDisplayRange()[0];
+            double v1 = settings.getDisplayRange()[1];
+            double range = (v1 - v0); 
+            for (int y = 0; y < sizeY; y++)
+            {
+                for (int x = 0; x < sizeX; x++)
+                {
+                    double value = array2d.getValue(x, y);
+                    int index = Double.isFinite(value) ? (int) Math.clamp((value - v0) * 255.0 / range, 0, 254) + 1 : 0;
+                    raster.setSample(x, y, 0, index);
+                }
+            }
+
+            return bufImg;
+        }
+
+        @Override
+        public boolean isCompatibleWith(Array<?> array)
+        {
+            return array.elementInstanceOf(Scalar.class);
+        }
+
+        @Override
+        public void setupCalibration(Image image)
+        {
+            image.getCalibration().setChannelAxis(new CategoricalAxis("Value", new String[] { "Angle" }));
+        }
+
+        @Override
+        public void setupDisplaySettings(Image image)
+        {
+            DisplaySettings settings = image.getDisplaySettings();
+            
+            // default value range for floating point values
+            image.displaySettings.displayRange = new double[] { 0.0, 1.0};
+            
+            // compute HSV lut by default
+            settings.setColorMap(ColorMaps.HSV.createColorMap(255));
+            // Display NaN values as black.
+            settings.setBackgroundColor(RGB8.BLACK);
+        }
+
+        @Override
+        public String toString()
+        {
+            return "Value";
         }
     };
 
@@ -431,14 +602,10 @@ public interface ImageType
             IntArray2D<?> intArray = IntArray2D.wrap((IntArray<?>) array);
 
             // extract LUT from image, or create one otherwise
-            ColorMap lut = image.getDisplaySettings().getColorMap();
-            if (lut == null)
-            {
-                lut = ColorMaps.GLASBEY_DARK.createColorMap(255); 
-            }
+            ColorMap cmap = getColorMap(image.getDisplaySettings(), ColorMaps.GLASBEY_DARK);
 
             // Computes the color model
-            IndexColorModel cm = createIndexColorModel(lut, image.getDisplaySettings().getBackgroundColor());  
+            IndexColorModel cm = createIndexColorModel(cmap, image.getDisplaySettings().getBackgroundColor());  
             
             int sizeX = array.size(0);
             int sizeY = array.size(1);
@@ -449,7 +616,7 @@ public interface ImageType
             
             // Populate the raster
             WritableRaster raster = bufImg.getRaster();
-            int nColors = lut.size() - 1;
+            int nColors = cmap.size() - 1;
             for (int y = 0; y < sizeY; y++)
             {
                 for (int x = 0; x < sizeX; x++)
@@ -660,12 +827,15 @@ public interface ImageType
             // Check adequacy of array type with image type
             Array<?> array = image.getData();
             checkDimensionalityIs2(array);
+
             // Check if the array contains Vector data
-            if (!(array instanceof VectorArray))
-            {
+            if (!array.elementInstanceOf(Vector.class)) 
+            { 
                 throw new RuntimeException("Vector images must refer to a VectorArray");
             }
-            ScalarArray2D<?> norm = ScalarArray2D.wrapScalar2d(VectorArray.norm((VectorArray<?,?>) array));
+            @SuppressWarnings({ "unchecked", "rawtypes" })
+            VectorArray vectorArray = VectorArray.wrap((Array<Vector>) array); 
+            ScalarArray2D<?> norm = ScalarArray2D.wrapScalar2d(VectorArray.norm(vectorArray));
             
             return createAwtImage_scalar(norm, image.getDisplaySettings());
         }
@@ -673,7 +843,7 @@ public interface ImageType
         @Override
         public boolean isCompatibleWith(Array<?> array)
         {
-            return array instanceof VectorArray; 
+            return array.elementInstanceOf(Vector.class); 
         }
 
         @Override
@@ -711,20 +881,23 @@ public interface ImageType
             // Check adequacy of array type with image type
             Array<?> array = image.getData();
             checkDimensionalityIs2(array);
+            
             // Check if the array contains Vector data
-            if (!(array instanceof VectorArray))
-            {
+            if (!array.elementInstanceOf(Vector.class)) 
+            { 
                 throw new RuntimeException("Vector images must refer to a VectorArray");
             }
-            ScalarArray2D<?> norm = ScalarArray2D.wrapScalar2d(VectorArray.norm((VectorArray<?,?>) array));
+            @SuppressWarnings({ "unchecked", "rawtypes" })
+            VectorArray vectorArray = VectorArray.wrap((Array<Vector>) array); 
             
+            ScalarArray2D<?> norm = ScalarArray2D.wrapScalar2d(VectorArray.norm(vectorArray));
             return createAwtImage_scalar(norm, image.getDisplaySettings());
         }
         
         @Override
         public boolean isCompatibleWith(Array<?> array)
         {
-            return array instanceof VectorArray; 
+            return array.elementInstanceOf(Vector.class); 
         }
 
         @Override
@@ -732,20 +905,15 @@ public interface ImageType
         {
             // check image data type
             Array<?> array = image.getData();
-            if (!(array instanceof VectorArray))
-            {
-                throw new RuntimeException("Image to calibrate must refer to an array of Vector");
+            if (!array.elementInstanceOf(Vector.class)) 
+            { 
+                throw new RuntimeException("Vector images must refer to a VectorArray");
             }
             
-            // compute name of channels
-            int nChannels = ((VectorArray<?,?>) array).channelCount();
-            String[] channelNames = new String[nChannels];
-            int nDigits = (int) Math.ceil(Math.log10(nChannels));
-            String pattern = "G%0" + nDigits + "d";
-            for (int c = 0; c < nChannels; c++)
-            {
-                channelNames[c] = String.format(pattern, c);
-            }
+            // compute channel names
+            @SuppressWarnings("rawtypes")
+            int nChannels = ((Vector) array.sampleElement()).size();
+            String[] channelNames = buildChannelNames(nChannels, "G%%0%dd");
             
             // update calibration
             image.calibration.channelAxis = new CategoricalAxis("Dimensions", channelNames);
@@ -778,13 +946,14 @@ public interface ImageType
             Array<?> array = image.getData();
             checkDimensionalityIs2(array);
             // Check if the array contains Vector data
-            if (!Vector.class.isAssignableFrom(array.elementClass()))
+            if (!array.elementInstanceOf(Vector.class)) 
             {
                 throw new RuntimeException("Vector images must refer to a VectorArray");
             }
             @SuppressWarnings({ "unchecked", "rawtypes" })
-            ScalarArray2D<?> norm = ScalarArray2D.wrapScalar2d(VectorArray.norm(VectorArray.wrap((Array<? extends Vector>) array)));
-            
+            VectorArray vectorArray = VectorArray.wrap((Array<Vector>) array); 
+
+            ScalarArray2D<?> norm = ScalarArray2D.wrapScalar2d(VectorArray.norm(vectorArray));
             return createAwtImage_scalar(norm, image.getDisplaySettings());
         }
         
@@ -797,7 +966,7 @@ public interface ImageType
         @Override
         public boolean isCompatibleWith(Array<?> array)
         {
-            return array instanceof VectorArray; 
+            return array.elementInstanceOf(Vector.class); 
         }
 
         @Override
@@ -805,20 +974,14 @@ public interface ImageType
         {
             // check image data type
             Array<?> array = image.getData();
-            if (!Vector.class.isAssignableFrom(array.elementClass()))
+            if (!array.elementInstanceOf(Vector.class))
             {
                 throw new RuntimeException("Image to calibrate must refer to an array of Vector");
             }
             
-            // compute name of channels
+            // compute channel names
             int nChannels = ((Vector<?,?>) array.sampleElement()).size();
-            String[] channelNames = new String[nChannels];
-            int nDigits = (int) Math.ceil(Math.log10(nChannels));
-            String pattern = "C%0" + nDigits + "d";
-            for (int c = 0; c < nChannels; c++)
-            {
-                channelNames[c] = String.format(pattern, c);
-            }
+            String[] channelNames = buildChannelNames(nChannels, "C%%0%dd");
             
             // update calibration
             image.calibration.channelAxis = new CategoricalAxis("Channels", channelNames);
@@ -832,200 +995,6 @@ public interface ImageType
     };
     
     /**
-     * Image type with values that vary around zero. Examples are deviations
-     * from a standard value, components of gradient vectors...
-     * 
-     * For floating point values, NaN values are considered as background.
-     */
-    public final static ImageType DIVERGING = new ImageType()
-    {
-        @Override
-        public BufferedImage createAwtImage(Image image)
-        {
-            // Check adequacy of array type with image type
-            Array<?> array = image.getData();
-            if (array.ndims() != 2)
-            {
-                throw new RuntimeException("Requires an image with array dimensionality equal to 2");
-            }
-            if (!(array instanceof ScalarArray))
-            {
-                throw new RuntimeException("Divergent images must contain an array of Scalars");
-            }
-            ScalarArray2D<?> array2d = ScalarArray2D.wrapScalar2d((ScalarArray<?>) array);
-            DisplaySettings settings = image.getDisplaySettings();
-            
-            // extract LUT from image, or create one otherwise
-            ColorMap lut = settings.getColorMap();
-            if (lut == null)
-            {
-                lut = ColorMaps.BLUE_WHITE_RED.createColorMap(255); 
-            }
-
-            // Computes the color model
-            IndexColorModel cm = createIndexColorModel(lut, settings.backgroundColor);
-            
-            int sizeX = array.size(0);
-            int sizeY = array.size(1);
-            
-            // Create the AWT image
-            BufferedImage bufImg = new BufferedImage(sizeX, sizeY, BufferedImage.TYPE_BYTE_INDEXED, cm);
-           
-            // Populate the raster
-            WritableRaster raster = bufImg.getRaster();
-            double v0 = settings.getDisplayRange()[0];
-            double v1 = settings.getDisplayRange()[1];
-            double range = (v1 - v0); 
-            for (int y = 0; y < sizeY; y++)
-            {
-                for (int x = 0; x < sizeX; x++)
-                {
-                    double value = array2d.getValue(x, y);
-                    int index = Double.isFinite(value) ? (int) Math.clamp((value - v0) * 255.0 / range, 0, 254) + 1 : 0;
-                    raster.setSample(x, y, 0, index);
-                }
-            }
-
-            return bufImg;
-        }
-
-        @Override
-        public boolean isCompatibleWith(Array<?> array)
-        {
-            return Scalar.class.isAssignableFrom(array.elementClass());
-        }
-
-        @Override
-        public void setupCalibration(Image image)
-        {
-            image.getCalibration().setChannelAxis(new CategoricalAxis("Value", new String[] { "Value" }));
-        }
-
-        @Override
-        public void setupDisplaySettings(Image image)
-        {
-            DisplaySettings settings = image.getDisplaySettings();
-            
-            // updates display range
-            Array<?> array = image.getData();
-            if (array instanceof IntArray)
-            {
-                // for integer arrays, use range defined by type
-                double maxVal = ((IntArray<?>) array).typeMax().value();
-                image.displaySettings.displayRange = new double[] { -maxVal, maxVal};
-            }
-            else
-            {
-                // default value range for floating point values
-                image.displaySettings.displayRange = new double[] { 0.0, 1.0};
-            }
-            
-            // compute JET lut by default
-            settings.setColorMap(ColorMaps.BLUE_WHITE_RED.createColorMap(256));
-            // Display NaN values as green.
-            settings.setBackgroundColor(RGB8.GREEN);
-        }
-
-        @Override
-        public String toString()
-        {
-            return "Value";
-        }
-    };
-
-    /**
-     * Image type containing angle values. Values range within a finite
-     * interval, with a periodic or cyclic behavior: the minimal and maximal
-     * bounds of the interval correspond to the same value.
-     * 
-     * For floating point values, NaN values are considered as background.
-     */
-    public final static ImageType ANGLE = new ImageType()
-    {
-        @Override
-        public BufferedImage createAwtImage(Image image)
-        {
-            // Check adequacy of array type with image type
-            Array<?> array = image.getData();
-            if (array.ndims() != 2)
-            {
-                throw new RuntimeException("Requires an image with array dimensionality equal to 2");
-            }
-            if (!(array instanceof ScalarArray))
-            {
-                throw new RuntimeException("Divergent images must contain an array of Scalars");
-            }
-            ScalarArray2D<?> array2d = ScalarArray2D.wrapScalar2d((ScalarArray<?>) array);
-            DisplaySettings settings = image.getDisplaySettings();
-            
-            // extract LUT from image, or create one otherwise
-            ColorMap lut = settings.getColorMap();
-            if (lut == null)
-            {
-                lut = ColorMaps.HSV.createColorMap(255); 
-            }
-
-            // Computes the color model
-            IndexColorModel cm = createIndexColorModel(lut, settings.backgroundColor);
-            
-            int sizeX = array.size(0);
-            int sizeY = array.size(1);
-            
-            // Create the AWT image
-            BufferedImage bufImg = new BufferedImage(sizeX, sizeY, BufferedImage.TYPE_BYTE_INDEXED, cm);
-           
-            // Populate the raster
-            WritableRaster raster = bufImg.getRaster();
-            double v0 = settings.getDisplayRange()[0];
-            double v1 = settings.getDisplayRange()[1];
-            double range = (v1 - v0); 
-            for (int y = 0; y < sizeY; y++)
-            {
-                for (int x = 0; x < sizeX; x++)
-                {
-                    double value = array2d.getValue(x, y);
-                    int index = Double.isFinite(value) ? (int) Math.clamp((value - v0) * 255.0 / range, 0, 254) + 1 : 0;
-                    raster.setSample(x, y, 0, index);
-                }
-            }
-
-            return bufImg;
-        }
-
-        @Override
-        public boolean isCompatibleWith(Array<?> array)
-        {
-            return Scalar.class.isAssignableFrom(array.elementClass());
-        }
-
-        @Override
-        public void setupCalibration(Image image)
-        {
-            image.getCalibration().setChannelAxis(new CategoricalAxis("Value", new String[] { "Angle" }));
-        }
-
-        @Override
-        public void setupDisplaySettings(Image image)
-        {
-            DisplaySettings settings = image.getDisplaySettings();
-            
-            // default value range for floating point values
-            image.displaySettings.displayRange = new double[] { 0.0, 1.0};
-            
-            // compute HSV lut by default
-            settings.setColorMap(ColorMaps.HSV.createColorMap(255));
-            // Display NaN values as black.
-            settings.setBackgroundColor(RGB8.BLACK);
-        }
-
-        @Override
-        public String toString()
-        {
-            return "Value";
-        }
-    };
-
-    /**
      * An Unknown image type.
      */
     public final static ImageType UNKNOWN = new ImageType()
@@ -1037,16 +1006,13 @@ public interface ImageType
             Array<?> array = image.getData();
             checkDimensionalityIs2(array);
             
-            // Computes 'empty' color model
-            byte[] red = new byte[256];
-            byte[] green = new byte[256];
-            byte[] blue = new byte[256];
-            IndexColorModel cm = new IndexColorModel(8, 256, red, green, blue);  
-
+            // Computes default color model
+            ColorMap lut = ColorMaps.GRAY.createColorMap(256);
+            IndexColorModel cm = createIndexColorModel(lut);
+            
+            // Create the AWT image
             int sizeX = array.size(0);
             int sizeY = array.size(1);
-
-            // Create the AWT image
             BufferedImage bufImg = new BufferedImage(sizeX, sizeY, BufferedImage.TYPE_BYTE_INDEXED, cm);
 
             // Populate the raster with value 0
@@ -1140,22 +1106,46 @@ public interface ImageType
         }
     }
     
+    /**
+     * Creates an array of {@code String} describing channel names, based on the
+     * number of channels and a string pattern. The base String pattern is
+     * intended to be combined with channel name to generate a valid string
+     * pattern. For example, the base pattern {@code "C%%0%dd"} is a valid
+     * pattern, as it may generate "secondary" patterns {@code "C%02d"} or
+     * {@code "C%03d"}, depending on the number of channels.
+     * 
+     * 
+     * @param nChannels
+     *            the number of channels
+     * @param basePattern
+     *            the string pattern used to build the pattern for channel
+     *            names, such as {@code "C%%0%dd"} or {@code "channel-%%0%dd"}
+     * @return an array of channel names
+     */
+    private static  String[] buildChannelNames(int nChannels, String basePattern)
+    {
+        int nDigits = (int) Math.ceil(Math.log10(nChannels));
+        String pattern = String.format(basePattern, nDigits);
+        return IntStream.range(0, nChannels)
+                .mapToObj(c -> String.format(pattern, c))
+                .toArray(String[]::new);
+    }
     
     /**
-     * Factorization of the method used by grayscale and intensity images. Also used by vector image after co
+     * Factorization of the method used by various intensity images types. Also
+     * used by vector image after computation of norm. Uses a special processing
+     * to associated non-finite values with first color in the colormap.
      * 
-     * @param image
+     * @param array
      *            the image to convert
-     * @return and instance of awt BufferedImage that can be displayed
+     * @param settings
+     *            the display settings containing display range and colormap
+     * @return and instance of AWT BufferedImage that can be displayed
      */
     private static BufferedImage createAwtImage_scalar(ScalarArray2D<?> array, DisplaySettings settings)
     {
-        // extract LUT from image, or create one otherwise
-        ColorMap lut = settings.getColorMap();
-        if (lut == null)
-        {
-            lut = ColorMaps.GRAY.createColorMap(256); 
-        }
+        // extract LUT from settings, or create one otherwise
+        ColorMap lut = getColorMap(settings, ColorMaps.GRAY);
 
         // Computes the color model
         IndexColorModel cm = createIndexColorModel(lut);  
@@ -1166,10 +1156,9 @@ public interface ImageType
         // compute slope for intensity conversions
         double extent = displayRange[1] - displayRange[0];
 
+        // Create the AWT image
         int sizeX = array.size(0);
         int sizeY = array.size(1);
-
-        // Create the AWT image
         BufferedImage bufImg = new BufferedImage(sizeX, sizeY, BufferedImage.TYPE_BYTE_INDEXED, cm);
 
         // Populate the raster
@@ -1179,19 +1168,33 @@ public interface ImageType
             for (int x = 0; x < sizeX; x++)
             {
                 double value = array.getValue(x, y);
-                if (!Double.isFinite(value))
+                if (Double.isFinite(value))
                 {
-                    continue;
+                    int index = (int) Math.min(Math.max(255 * (value - displayRange[0]) / extent, 0), 255);
+                    raster.setSample(x, y, 0, index); 
                 }
-                int index = (int) Math.min(Math.max(255 * (value - displayRange[0]) / extent, 0), 255);
-
-                raster.setSample(x, y, 0, index); 
             }
         }
 
         return bufImg;
     }
 
+    /**
+     * Returns the colormap associated to the specified display settings, or
+     * create a new one if the colormap is null.
+     * 
+     * @param settings
+     *            the display settings to retrieve the colormap from
+     * @param defaultColorMap
+     *            the factory used to create a default colormap
+     * @return a valid colormap
+     */
+    private static ColorMap getColorMap(DisplaySettings settings, ColorMapFactory defaultColorMap)
+    {
+        ColorMap lut = settings.getColorMap();
+        return lut != null ? lut : defaultColorMap.createColorMap(256);
+    }
+    
     /**
      * Convert the specified colormap into an IndexColorModel.
      * 
