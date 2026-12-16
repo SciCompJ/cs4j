@@ -8,10 +8,48 @@ The library provides several features:
 * management of data tables with plotting facilities
 * a basic geometry kernel for 2D/3D geometric computing
 
-The library is composed of several modules with clear perimeters.
+
 The number of dependencies is kept as low as possible. 
 
+Starting from release 0.5.0, a [user manual](https://github.com/SciCompJ/cs4j/releases/download/v0.5.0/cs4j-manual-0.5.0.pdf) is available as pdf.
+Some example files are provided in the [cs4j-examples](https://github.com/SciCompJ/cs4j-examples) project.
+
 The library is at the basis of the development of the [Imago application](https://github.com/SciCompJ/Imago).
+
+## Features overview
+
+The library is composed of several modules with clear perimeters.
+- **Multi-dimensional Arrays** (`net.sci.array.*` and `net.sci.array.numeric.*`):
+  - Generic and typed multi-dimensional containers (`Array`, `Array2D`, `Array3D`, `UInt8Array2D`, `Float32Array`, `BinaryArray2D`, etc.),
+  - views/wrappers (`wrap(...)`),
+  - reshape operations: downsample, crop, slice, flip...
+  - various type conversions.
+- **Native data types for arrays**: 
+  - Scalar type: `UInt8`, `UInt16`, `Int16`, `Int32`, `Float32`, `Float64`, `Binary`
+  - Vector type: `Float32Vector`, `Float64Vector`
+  - Color type: `RGB8`, `RGB16`
+  - Complex types: `Complex64`
+- **Numerical Array Processing** (`net.sci.array.numeric.process.*`):
+  - linear/non-linear filtering (Smoothing, derivatives...)
+  - mathematical operations on numerical arrays.
+- **Image Processing & Analysis** (`net.sci.image.*`): 
+  - `Image` wrapper (pairing `Array` data with spatial calibration/metadata), 
+  - I/O (`net.sci.image.io`): `Image.readImage`, Tiff images, common formats, 
+  - Filtering (`net.sci.image.filering`): `GaussianFilter`, `GradientFilter`, 
+  - Segmentation (`net.sci.image.segmentation`): `OtsuThreshold`, `watershed`, 
+  - Mathematical morphology (`Erosion`, `Dilation`, `Opening`, `Closing`, `WhiteTopHat`...), 
+  - Binary images operators (`net.sci.image.binary`): Connected component labeling, Distance transform (euclidean + chamfer distance map), geodesic distance transform, fast morphological filters
+  - Label map images management (`net.sci.image.label`)
+  - Image analysis: 
+	- histogram, line profile
+    - region morphometry: `EquivalentEllipse2D`, `GeodesicDiameter2D`.
+    - texture analysis: `GrayLevelCoocurrenceMatrix`, `GrayscaleGranulometry`.
+  - extraction of geometric primitives (`net.sci.image.vectorize`): polygons, 3D marching cubes, find spots.
+- **Data Tables** (`net.sci.table.*`): Tabular data structures (`Table`), readers/writers (`DelimitedTableWriter`), and plotting facilities.
+- **Geometry Kernel** (`net.sci.geom.*`):
+  -  2D/3D geometric primitives: 2D/3D points, 2D/3D vectors, lines, ellipses...
+  -  polygons, polylines, convex hull computation 
+  -  3D polygon meshes processing...
 
 ## Installation
 
