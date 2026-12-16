@@ -123,6 +123,26 @@ public class DisplaySettings
         this.channelDisplayRanges = displayRange;
     }
     
+    /**
+     * Sets the display ranges associated to the specified channel of the
+     * multi-channel image.
+     * 
+     * @param channelIndex
+     *            the index of the channel to update
+     * @param displayRange
+     *            the display ranges associated to each channel, as an array of
+     *            double with two elements
+     * @throws RuntimeException
+     *             if the inner field {@code channelDisplayRanges} is not
+     *             initialized or is too small
+     */
+    public void setDisplayRange(int channelIndex, double[] displayRange)
+    {
+        if (channelDisplayRanges == null) throw new RuntimeException("Display range of channels must have been initialized");
+        if (channelDisplayRanges.length <= channelIndex) throw new RuntimeException("Channel index larger than size of display range array: " + channelIndex);
+        this.channelDisplayRanges[channelIndex] = displayRange;
+    }
+    
     public ColorMap getColorMap()
     {
         return this.colorMap;
